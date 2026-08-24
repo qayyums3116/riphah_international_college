@@ -1,7 +1,7 @@
 'use client';
 
 // ============================================================================
-// Concordia College — Teacher Portal (spec §5)
+// Riphah International College — Teacher Portal (spec §5)
 //
 // Teacher access is restricted to the classes and subjects allocated to them
 // by the Academic Office. This portal exposes EXACTLY these 7 modules:
@@ -15,15 +15,15 @@
 //   7. teacher-timetable       — weekly grid (view-only)
 //
 // Design language (matches academic-portal / admissions-portal / student-portal):
-//   • Flat, restrained — grayscale + a single orange (#F26522) accent.
+//   • Flat, restrained — grayscale + a single orange (#1E50A2) accent.
 //   • Orange ONLY for primary actions, active states, and the small section
 //     accent line. Never on icon tiles, never as a card background.
 //   • No gradients, no glassmorphism, no colored icon tiles, no framer-motion.
 //   • White cards on 1px gray borders, rounded-xl, subtle shadow on hover.
 //   • Tables: uppercase muted headers, hover row tint, subtle status badges.
-//   • Buttons: h-9 px-4 text-sm rounded-lg — primary = #F26522, secondary = border-gray-200.
-//   • Inputs: h-10 rounded-lg border-gray-200 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12.
-//   • Section accent: `h-0.5 w-8 bg-[#F26522] rounded-full mb-3` above each page title.
+//   • Buttons: h-9 px-4 text-sm rounded-lg — primary = #1E50A2, secondary = border-gray-200.
+//   • Inputs: h-10 rounded-lg border-gray-200 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12.
+//   • Section accent: `h-0.5 w-8 bg-[#1E50A2] rounded-full mb-3` above each page title.
 // ============================================================================
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -122,8 +122,8 @@ type AttendanceStatus = 'Present' | 'Absent' | 'Late';
 
 // ─────────────────────────── Shared constants ───────────────────────────
 
-const PRIMARY = '#F26522';
-const PRIMARY_DARK = '#D4541E';
+const PRIMARY = '#1E50A2';
+const PRIMARY_DARK = '#163C7C';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -140,11 +140,11 @@ const FEEDBACK_CATEGORIES = [
 
 // Shared input className — keeps every input visually consistent.
 const inputCls =
-  'h-10 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12 outline-none transition-colors';
+  'h-10 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12 outline-none transition-colors';
 const selectTriggerCls =
-  'h-10 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm text-[#1A1A1A] focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12 outline-none transition-colors';
+  'h-10 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm text-[#1A1A1A] focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12 outline-none transition-colors';
 const btnPrimary =
-  'inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#F26522] hover:bg-[#D4541E] text-white font-medium text-sm h-9 px-4 transition-colors disabled:opacity-60 disabled:cursor-not-allowed';
+  'inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#1E50A2] hover:bg-[#163C7C] text-white font-medium text-sm h-9 px-4 transition-colors disabled:opacity-60 disabled:cursor-not-allowed';
 const btnSecondary =
   'inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 font-medium text-sm h-9 px-4 transition-colors disabled:opacity-60';
 
@@ -163,7 +163,7 @@ function PageHeader({
   return (
     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
       <div className="min-w-0">
-        <div className="h-0.5 w-8 bg-[#F26522] rounded-full mb-3" />
+        <div className="h-0.5 w-8 bg-[#1E50A2] rounded-full mb-3" />
         <h1 className="text-2xl font-bold text-[#1A1A1A] tracking-tight">{title}</h1>
         {subtitle && <p className="text-sm text-gray-500 mt-1">{subtitle}</p>}
       </div>
@@ -187,8 +187,8 @@ function StatCard({
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-3 sm:p-4 transition-all hover:shadow-md hover:border-gray-300 hover:-translate-y-0.5 active:scale-[0.98] group min-h-[88px] sm:min-h-[104px] flex flex-col justify-between">
       <div className="flex items-start justify-between">
-        <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-[#FFF4ED] grid place-items-center shrink-0 group-hover:bg-[#F26522] transition-colors">
-          <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#F26522] group-hover:text-white transition-colors" />
+        <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-[#FFF4ED] grid place-items-center shrink-0 group-hover:bg-[#1E50A2] transition-colors">
+          <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#1E50A2] group-hover:text-white transition-colors" />
         </div>
       </div>
       <div className="min-w-0 mt-1.5">
@@ -276,7 +276,7 @@ function Field({
     <div>
       <Label className="text-xs font-semibold text-gray-700 mb-1.5 block">
         {label}
-        {required && <span className="text-[#F26522] ml-0.5">*</span>}
+        {required && <span className="text-[#1E50A2] ml-0.5">*</span>}
       </Label>
       {children}
       {hint && <p className="text-[11px] text-gray-400 mt-1">{hint}</p>}
@@ -560,7 +560,7 @@ function TeacherDashboard({
             action={
               <button
                 onClick={() => onNavigate('teacher-timetable')}
-                className="text-[11px] font-medium text-gray-500 hover:text-[#F26522] inline-flex items-center gap-1"
+                className="text-[11px] font-medium text-gray-500 hover:text-[#1E50A2] inline-flex items-center gap-1"
               >
                 Full week <ChevronRight className="h-3 w-3" />
               </button>
@@ -615,16 +615,16 @@ function TeacherDashboard({
               <button
                 key={a.id}
                 onClick={() => onNavigate(a.id)}
-                className="w-full flex items-center gap-3 p-3 rounded-lg border border-gray-100 hover:border-[#F26522]/30 hover:bg-[#FFF0E8]/40 transition-colors text-left group"
+                className="w-full flex items-center gap-3 p-3 rounded-lg border border-gray-100 hover:border-[#1E50A2]/30 hover:bg-[#EAF1FB]/40 transition-colors text-left group"
               >
                 <div className="h-9 w-9 rounded-lg bg-gray-50 group-hover:bg-white border border-gray-100 flex items-center justify-center shrink-0">
-                  <a.icon className="h-4 w-4 text-gray-500 group-hover:text-[#F26522]" />
+                  <a.icon className="h-4 w-4 text-gray-500 group-hover:text-[#1E50A2]" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-medium text-[#1A1A1A]">{a.label}</div>
                   <div className="text-[11px] text-gray-500">{a.desc}</div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-[#F26522] shrink-0" />
+                <ChevronRight className="h-4 w-4 text-gray-300 group-hover:text-[#1E50A2] shrink-0" />
               </button>
             ))}
           </div>
@@ -639,7 +639,7 @@ function TeacherDashboard({
           action={
             <button
               onClick={() => onNavigate('teacher-classes')}
-              className="text-[11px] font-medium text-gray-500 hover:text-[#F26522] inline-flex items-center gap-1"
+              className="text-[11px] font-medium text-gray-500 hover:text-[#1E50A2] inline-flex items-center gap-1"
             >
               View all <ChevronRight className="h-3 w-3" />
             </button>
@@ -1182,7 +1182,7 @@ function TeacherAttendance({
                     onClick={() => toggleMark(s.id)}
                     className={cn(
                       'shrink-0 h-9 w-24 rounded-lg text-sm font-bold text-white transition-colors shadow-sm',
-                      absent ? 'bg-rose-600 hover:bg-rose-700' : 'bg-[#F26522] hover:bg-[#D4541E]',
+                      absent ? 'bg-rose-600 hover:bg-rose-700' : 'bg-[#1E50A2] hover:bg-[#163C7C]',
                     )}
                     title={absent ? 'Absent — click to mark Present' : 'Present — click to mark Absent'}
                   >
@@ -1527,7 +1527,7 @@ function TeacherResults({
                             'h-9 w-28 rounded-lg border bg-white px-3 text-sm text-right tabular-nums outline-none transition-colors ml-auto block',
                             outOfRange
                               ? 'border-rose-300 focus:border-rose-400 focus:ring-2 focus:ring-rose-100'
-                              : 'border-gray-200 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12',
+                              : 'border-gray-200 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12',
                           )}
                         />
                       </TableCell>
@@ -1788,7 +1788,7 @@ function TeacherFeedback({
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="e.g. Consistently completes homework on time and shows strong understanding of algebra. Could participate more in class discussions."
                 rows={5}
-                className="w-full rounded-lg border border-gray-200 bg-white text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12 outline-none resize-none"
+                className="w-full rounded-lg border border-gray-200 bg-white text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12 outline-none resize-none"
               />
             </Field>
             <div className="flex justify-end">
@@ -1830,7 +1830,7 @@ function TeacherFeedback({
                 </div>
               </div>
               <div className="mt-3">
-                <span className="inline-flex items-center rounded-md border bg-[#FFF0E8] text-[#F26522] border-[#F26522]/20 px-2 py-0.5 text-[11px] font-medium">
+                <span className="inline-flex items-center rounded-md border bg-[#EAF1FB] text-[#1E50A2] border-[#1E50A2]/20 px-2 py-0.5 text-[11px] font-medium">
                   {category}
                 </span>
               </div>
@@ -1865,7 +1865,7 @@ function TeacherFeedback({
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-sm font-semibold text-[#1A1A1A]">{h.studentName}</span>
-                    <span className="text-[10px] font-medium text-[#F26522] bg-[#FFF0E8] border border-[#F26522]/20 rounded px-1.5 py-0.5">
+                    <span className="text-[10px] font-medium text-[#1E50A2] bg-[#EAF1FB] border border-[#1E50A2]/20 rounded px-1.5 py-0.5">
                       {h.category}
                     </span>
                     <span className="text-[11px] text-gray-400">· {h.className}</span>
@@ -2000,7 +2000,7 @@ function TeacherAnnouncements({
                 onChange={(e) => setMsg(e.target.value)}
                 placeholder="Write your announcement…"
                 rows={5}
-                className="w-full rounded-lg border border-gray-200 bg-white text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12 outline-none resize-none"
+                className="w-full rounded-lg border border-gray-200 bg-white text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12 outline-none resize-none"
               />
             </Field>
             <button
@@ -2181,13 +2181,13 @@ function TeacherTimetable({ user }: { user: any }) {
                       key={d}
                       className={cn(
                         'p-2 text-left text-[10px] font-semibold uppercase tracking-wider border-b',
-                        d === today ? 'text-[#F26522]' : 'text-gray-500',
+                        d === today ? 'text-[#1E50A2]' : 'text-gray-500',
                       )}
                     >
                       {d.slice(0, 3)}
                       <span className="hidden sm:inline"> {d.slice(3)}</span>
                       {d === today && (
-                        <span className="ml-1.5 inline-block h-1 w-1 rounded-full bg-[#F26522] align-middle" />
+                        <span className="ml-1.5 inline-block h-1 w-1 rounded-full bg-[#1E50A2] align-middle" />
                       )}
                     </th>
                   ))}
@@ -2221,7 +2221,7 @@ function TeacherTimetable({ user }: { user: any }) {
                             className={cn(
                               'h-14 rounded-md border p-2 flex flex-col justify-center',
                               d === today
-                                ? 'border-[#F26522]/30 bg-[#FFF0E8]/60'
+                                ? 'border-[#1E50A2]/30 bg-[#EAF1FB]/60'
                                 : 'border-gray-200 bg-white',
                             )}
                           >
@@ -2249,7 +2249,7 @@ function TeacherTimetable({ user }: { user: any }) {
       {!loading && resolvedRows.length > 0 && (
         <div className="flex items-center gap-4 text-[11px] text-gray-500">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#F26522]/20 border border-[#F26522]/40" />{' '}
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#1E50A2]/20 border border-[#1E50A2]/40" />{' '}
             Today
           </span>
           <span className="inline-flex items-center gap-1.5">

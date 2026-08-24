@@ -1,4 +1,4 @@
-// Concordia College — FCM bridge (client side) — v4.0.0
+// Riphah International College — FCM bridge (client side) — v4.0.0
 //
 // This module runs INSIDE the web app (inside the WebView). It bridges the
 // native Flutter shell (which holds the FCM token) with the backend (which

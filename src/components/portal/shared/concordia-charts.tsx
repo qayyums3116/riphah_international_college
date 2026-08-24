@@ -1,18 +1,18 @@
 'use client';
 
 // ─────────────────────────────────────────────────────────────
-// Concordia College — Recharts wrappers for dashboard analytics
+// Riphah International College — Recharts wrappers for dashboard analytics
 //
 // Lightweight, responsive chart components that use the already-
-// installed `recharts` library. All charts use the Concordia
+// installed `recharts` library. All charts use the Riphah
 // orange brand color as the primary accent.
 // ─────────────────────────────────────────────────────────────
 
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, LineChart, Line, CartesianGrid, PieChart, Pie, Cell, Legend } from 'recharts';
 
-const BRAND_ORANGE = '#F26522';
-const BRAND_ORANGE_LIGHT = 'rgba(242, 101, 34, 0.2)';
-const COLORS = ['#F26522', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#6366f1', '#14b8a6'];
+const BRAND_ORANGE = '#1E50A2';
+const BRAND_ORANGE_LIGHT = 'rgba(30, 80, 162, 0.2)';
+const COLORS = ['#1E50A2', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#6366f1', '#14b8a6'];
 
 // ── Bar Chart (e.g. monthly collection, enrollments per month) ──
 export function SimpleBarChart(props: {

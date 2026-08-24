@@ -16,7 +16,7 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    title: "Concordia College Portal",
+    title: "Riphah International College Portal",
     category: "Education ERP",
     description:
       "A multi-role campus management platform — admissions, attendance, fees, academics, HR & finance — with a Flutter mobile companion app.",

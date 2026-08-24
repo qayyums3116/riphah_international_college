@@ -151,7 +151,7 @@ const SCHEMA_STATEMENTS: string[] = [
 
   // NOTE: legacy tables (diary, sms_log, complaints, library_books,
   // transport_routes, course_materials, royalty_settings, royalty_invoices)
-  // are intentionally NOT created here — they are unused by the Concordia
+  // are intentionally NOT created here — they are unused by the Riphah
   // spec and were bloating the schema. Existing rows (if any) are left
   // alone; the tables themselves are dropped below to reclaim space.
 
@@ -304,7 +304,7 @@ const DATA_MIGRATION_STATEMENTS: string[] = [
 ];
 
 // === One-time cleanup statements — drop unused legacy tables ===
-// (These tables are not in the Concordia spec and only bloat the DB.)
+// (These tables are not in the Riphah spec and only bloat the DB.)
 const CLEANUP_DROP_TABLES: string[] = [
   `DROP TABLE IF EXISTS Post`,            // Prisma demo table — orphaned
   `DROP TABLE IF EXISTS User`,            // Prisma demo table — orphaned (conflicts with users!)
@@ -382,7 +382,7 @@ export async function initDB() {
       }
     }
 
-    // ── Step 3+4 combined: seed super admin + Concordia (if missing) ──
+    // ── Step 3+4 combined: seed super admin + Riphah (if missing) ──
     // Single query checks both at once (previously 2 sequential SELECTs).
     const seedCheck = await db.execute({
       sql: `SELECT
@@ -402,10 +402,10 @@ export async function initDB() {
     }
 
     if (!hasConcordia) {
-      const adminPwd = process.env.SEED_PASSWORD_ADMIN || 'concordia123';
-      const admissionsPwd = process.env.SEED_PASSWORD_ADMISSIONS || 'concordia123';
-      const accountantPwd = process.env.SEED_PASSWORD_ACCOUNTANT || 'concordia123';
-      const academicPwd = process.env.SEED_PASSWORD_ACADEMIC || 'concordia123';
+      const adminPwd = process.env.SEED_PASSWORD_ADMIN || 'riphah123';
+      const admissionsPwd = process.env.SEED_PASSWORD_ADMISSIONS || 'riphah123';
+      const accountantPwd = process.env.SEED_PASSWORD_ACCOUNTANT || 'riphah123';
+      const academicPwd = process.env.SEED_PASSWORD_ACADEMIC || 'riphah123';
       if (process.env.NODE_ENV === 'production' && !process.env.SEED_PASSWORD_ADMIN) {
         console.warn('[security] SEED_PASSWORD_* env vars not set — using dev fallback passwords in production. Set them in Vercel project settings immediately.');
       }
@@ -413,33 +413,33 @@ export async function initDB() {
       try {
         await db.batch([
           { sql: `INSERT OR IGNORE INTO institutes (id, name, short, city, country, plan, status, adminName, adminEmail, branches, students, staff, revenue, color, domain, blocked) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            args: ['I-DEMO', 'Concordia College', 'CC', 'Lahore', 'Pakistan', 'Premium', 'Active', 'Concordia Admin', 'admin@concordia.edu.pk', 1, 0, 4, 0, 'orange', 'edu', 0] },
+            args: ['I-DEMO', 'Riphah International College', 'RIC', 'Lahore', 'Pakistan', 'Premium', 'Active', 'Riphah Admin', 'admin@riphah.edu.pk', 1, 0, 4, 0, 'blue', 'edu', 0] },
           { sql: `INSERT OR IGNORE INTO branches (id, instituteId, name, city, manager, managerEmail, students, teachers, status, blocked) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            args: ['B-DEMO', 'I-DEMO', 'Main Campus', 'Lahore', 'Concordia Admin', 'admin@concordia.edu.pk', 0, 0, 'Active', 0] },
+            args: ['B-DEMO', 'I-DEMO', 'Harbanspura Campus', 'Lahore', 'Riphah Admin', 'admin@riphah.edu.pk', 0, 0, 'Active', 0] },
           { sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, status, title, mustChangePassword, blocked, instituteId, branchId) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            args: ['U-CONCORDIA-ADMIN', 'Concordia Admin', 'admin@concordia.edu.pk', adminPwd, 'admin', 'Active', 'College Administrator', 0, 0, 'I-DEMO', 'B-DEMO'] },
+            args: ['U-CONCORDIA-ADMIN', 'Riphah Admin', 'admin@riphah.edu.pk', adminPwd, 'admin', 'Active', 'College Administrator', 0, 0, 'I-DEMO', 'B-DEMO'] },
           { sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, status, title, mustChangePassword, blocked, instituteId, branchId) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            args: ['U-CONCORDIA-ADMISSIONS', 'Admission Office', 'admissions@concordia.edu.pk', admissionsPwd, 'admissions', 'Active', 'Admission Officer', 0, 0, 'I-DEMO', 'B-DEMO'] },
+            args: ['U-CONCORDIA-ADMISSIONS', 'Admission Office', 'admissions@riphah.edu.pk', admissionsPwd, 'admissions', 'Active', 'Admission Officer', 0, 0, 'I-DEMO', 'B-DEMO'] },
           { sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, status, title, mustChangePassword, blocked, instituteId, branchId) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            args: ['U-CONCORDIA-ACCOUNTANT', 'Accountant', 'accountant@concordia.edu.pk', accountantPwd, 'accountant', 'Active', 'Chief Accountant', 0, 0, 'I-DEMO', 'B-DEMO'] },
+            args: ['U-CONCORDIA-ACCOUNTANT', 'Accountant', 'accountant@riphah.edu.pk', accountantPwd, 'accountant', 'Active', 'Chief Accountant', 0, 0, 'I-DEMO', 'B-DEMO'] },
           { sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, status, title, mustChangePassword, blocked, instituteId, branchId) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            args: ['U-CONCORDIA-ACADEMIC', 'Academic Office', 'academics@concordia.edu.pk', academicPwd, 'academic', 'Active', 'Academic Coordinator', 0, 0, 'I-DEMO', 'B-DEMO'] },
+            args: ['U-CONCORDIA-ACADEMIC', 'Academic Office', 'academics@riphah.edu.pk', academicPwd, 'academic', 'Active', 'Academic Coordinator', 0, 0, 'I-DEMO', 'B-DEMO'] },
         ]);
       } catch {
         // Fallback to individual inserts
         const inserts = [
           { sql: `INSERT OR IGNORE INTO institutes (id, name, short, city, country, plan, status, adminName, adminEmail, branches, students, staff, revenue, color, domain, blocked) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            args: ['I-DEMO', 'Concordia College', 'CC', 'Lahore', 'Pakistan', 'Premium', 'Active', 'Concordia Admin', 'admin@concordia.edu.pk', 1, 0, 4, 0, 'orange', 'edu', 0] },
+            args: ['I-DEMO', 'Riphah International College', 'RIC', 'Lahore', 'Pakistan', 'Premium', 'Active', 'Riphah Admin', 'admin@riphah.edu.pk', 1, 0, 4, 0, 'blue', 'edu', 0] },
           { sql: `INSERT OR IGNORE INTO branches (id, instituteId, name, city, manager, managerEmail, students, teachers, status, blocked) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            args: ['B-DEMO', 'I-DEMO', 'Main Campus', 'Lahore', 'Concordia Admin', 'admin@concordia.edu.pk', 0, 0, 'Active', 0] },
+            args: ['B-DEMO', 'I-DEMO', 'Harbanspura Campus', 'Lahore', 'Riphah Admin', 'admin@riphah.edu.pk', 0, 0, 'Active', 0] },
           { sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, status, title, mustChangePassword, blocked, instituteId, branchId) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            args: ['U-CONCORDIA-ADMIN', 'Concordia Admin', 'admin@concordia.edu.pk', adminPwd, 'admin', 'Active', 'College Administrator', 0, 0, 'I-DEMO', 'B-DEMO'] },
+            args: ['U-CONCORDIA-ADMIN', 'Riphah Admin', 'admin@riphah.edu.pk', adminPwd, 'admin', 'Active', 'College Administrator', 0, 0, 'I-DEMO', 'B-DEMO'] },
           { sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, status, title, mustChangePassword, blocked, instituteId, branchId) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            args: ['U-CONCORDIA-ADMISSIONS', 'Admission Office', 'admissions@concordia.edu.pk', admissionsPwd, 'admissions', 'Active', 'Admission Officer', 0, 0, 'I-DEMO', 'B-DEMO'] },
+            args: ['U-CONCORDIA-ADMISSIONS', 'Admission Office', 'admissions@riphah.edu.pk', admissionsPwd, 'admissions', 'Active', 'Admission Officer', 0, 0, 'I-DEMO', 'B-DEMO'] },
           { sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, status, title, mustChangePassword, blocked, instituteId, branchId) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            args: ['U-CONCORDIA-ACCOUNTANT', 'Accountant', 'accountant@concordia.edu.pk', accountantPwd, 'accountant', 'Active', 'Chief Accountant', 0, 0, 'I-DEMO', 'B-DEMO'] },
+            args: ['U-CONCORDIA-ACCOUNTANT', 'Accountant', 'accountant@riphah.edu.pk', accountantPwd, 'accountant', 'Active', 'Chief Accountant', 0, 0, 'I-DEMO', 'B-DEMO'] },
           { sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, status, title, mustChangePassword, blocked, instituteId, branchId) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            args: ['U-CONCORDIA-ACADEMIC', 'Academic Office', 'academics@concordia.edu.pk', academicPwd, 'academic', 'Active', 'Academic Coordinator', 0, 0, 'I-DEMO', 'B-DEMO'] },
+            args: ['U-CONCORDIA-ACADEMIC', 'Academic Office', 'academics@riphah.edu.pk', academicPwd, 'academic', 'Active', 'Academic Coordinator', 0, 0, 'I-DEMO', 'B-DEMO'] },
         ];
         for (const s of inserts) { try { await db.execute(s); } catch {} }
       }
@@ -476,15 +476,15 @@ export async function initDB() {
       }
     }
 
-    // ── Step 6: re-brand institute + branch to Concordia (idempotent) ──
+    // ── Step 6: re-brand institute + branch to Riphah (idempotent) ──
     try {
       await db.batch([
-        { sql: `UPDATE institutes SET name = 'Concordia College', short = 'CC', color = 'orange', students = 0, staff = 4, revenue = 0 WHERE id = 'I-DEMO'`, args: [] },
-        { sql: `UPDATE branches SET name = 'Main Campus', manager = 'Concordia Admin', managerEmail = 'admin@concordia.edu.pk', students = 0, teachers = 0 WHERE id = 'B-DEMO'`, args: [] },
+        { sql: `UPDATE institutes SET name = 'Riphah International College', short = 'RIC', color = 'blue', students = 0, staff = 4, revenue = 0 WHERE id = 'I-DEMO'`, args: [] },
+        { sql: `UPDATE branches SET name = 'Harbanspura Campus', manager = 'Riphah Admin', managerEmail = 'admin@riphah.edu.pk', students = 0, teachers = 0 WHERE id = 'B-DEMO'`, args: [] },
       ]);
     } catch {
-      try { await db.execute({ sql: `UPDATE institutes SET name = 'Concordia College', short = 'CC', color = 'orange', students = 0, staff = 4, revenue = 0 WHERE id = 'I-DEMO'`, args: [] }); } catch {}
-      try { await db.execute({ sql: `UPDATE branches SET name = 'Main Campus', manager = 'Concordia Admin', managerEmail = 'admin@concordia.edu.pk', students = 0, teachers = 0 WHERE id = 'B-DEMO'`, args: [] }); } catch {}
+      try { await db.execute({ sql: `UPDATE institutes SET name = 'Riphah International College', short = 'RIC', color = 'blue', students = 0, staff = 4, revenue = 0 WHERE id = 'I-DEMO'`, args: [] }); } catch {}
+      try { await db.execute({ sql: `UPDATE branches SET name = 'Harbanspura Campus', manager = 'Riphah Admin', managerEmail = 'admin@riphah.edu.pk', students = 0, teachers = 0 WHERE id = 'B-DEMO'`, args: [] }); } catch {}
     }
   })();
   return initPromise;

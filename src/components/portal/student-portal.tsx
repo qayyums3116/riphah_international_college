@@ -1,7 +1,7 @@
 'use client';
 
 // ============================================================================
-// Concordia College — Student Portal (spec §6.1 + §6.2)
+// Riphah International College — Student Portal (spec §6.1 + §6.2)
 //
 // The Student role has VIEW-ONLY access to their own academic data. They
 // receive notifications of: results, announcements, attendance, date sheets.
@@ -21,14 +21,14 @@
 //   7. student-announcements   — notices targeted at students
 //
 // Design language (matches teacher-portal / academic / admissions portals):
-//   • Flat, restrained — grayscale + a single orange (#F26522) accent.
+//   • Flat, restrained — grayscale + a single orange (#1E50A2) accent.
 //   • Orange ONLY for primary actions, active states, the small section
 //     accent line, the today's timetable column tint, and small inline
 //     progress bars. Never on icon tiles, never as a card background.
 //   • No gradients, no glassmorphism, no colored icon tiles, no framer-motion.
 //   • White cards on 1px gray borders, rounded-xl, subtle shadow on hover.
 //   • Tables: uppercase muted headers, hover row tint, subtle status badges.
-//   • Section accent: `h-0.5 w-8 bg-[#F26522] rounded-full mb-3` above each title.
+//   • Section accent: `h-0.5 w-8 bg-[#1E50A2] rounded-full mb-3` above each title.
 // ============================================================================
 
 import { useEffect, useMemo, useState } from 'react';
@@ -112,7 +112,7 @@ function PageHeader({
   return (
     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
       <div className="min-w-0">
-        <div className="h-0.5 w-8 bg-[#F26522] rounded-full mb-3" />
+        <div className="h-0.5 w-8 bg-[#1E50A2] rounded-full mb-3" />
         <h1 className="text-2xl font-bold text-[#1A1A1A] tracking-tight">{title}</h1>
         {subtitle && <p className="text-sm text-gray-500 mt-1">{subtitle}</p>}
       </div>
@@ -139,7 +139,7 @@ function StatCard({
   accent?: 'emerald' | 'amber' | 'red' | 'sky' | 'primary';
 }) {
   const accentMap = {
-    primary: { chip: 'bg-[#FFF4ED]', icon: 'text-[#F26522]', hoverChip: 'bg-[#F26522]', hoverIcon: 'text-white', border: 'hover:border-[#F26522]/30' },
+    primary: { chip: 'bg-[#FFF4ED]', icon: 'text-[#1E50A2]', hoverChip: 'bg-[#1E50A2]', hoverIcon: 'text-white', border: 'hover:border-[#1E50A2]/30' },
     emerald: { chip: 'bg-emerald-50', icon: 'text-emerald-600', hoverChip: 'bg-emerald-500', hoverIcon: 'text-white', border: 'hover:border-emerald-200' },
     amber:   { chip: 'bg-amber-50',   icon: 'text-amber-600',   hoverChip: 'bg-amber-500',   hoverIcon: 'text-white', border: 'hover:border-amber-200' },
     red:     { chip: 'bg-red-50',     icon: 'text-red-600',     hoverChip: 'bg-red-500',     hoverIcon: 'text-white', border: 'hover:border-red-200' },
@@ -361,7 +361,7 @@ const gradeTone = (grade?: string) => {
 };
 
 /** Orange-tinted bar — only place we let the accent appear in a data row. */
-const barTone = (_pct: number) => 'bg-[#F26522]';
+const barTone = (_pct: number) => 'bg-[#1E50A2]';
 
 // ───────────────────────── Small shared components ─────────────────────────
 
@@ -424,7 +424,7 @@ function ScopeBadge({ scope, classLabel }: { scope?: string; classLabel?: string
   const s = (scope || 'all').toLowerCase();
   if (s === 'class') {
     return (
-      <span className="inline-flex items-center rounded-md border border-[#F26522]/20 bg-[#FFF0E8] px-2 py-0.5 text-[11px] font-medium text-[#F26522]">
+      <span className="inline-flex items-center rounded-md border border-[#1E50A2]/20 bg-[#EAF1FB] px-2 py-0.5 text-[11px] font-medium text-[#1E50A2]">
         {classLabel ? `Class · ${classLabel}` : 'Class'}
       </span>
     );
@@ -564,7 +564,7 @@ function StudentSyllabus({ user }: { user: any }) {
       <PageHeader title="Syllabus" subtitle="Today's topics your teachers posted — tap a subject to see what was covered." />
 
       {loading ? (
-        <div className="rounded-xl border border-gray-200 bg-white p-6"><Loader2 className="h-5 w-5 animate-spin text-[#F26522]" /></div>
+        <div className="rounded-xl border border-gray-200 bg-white p-6"><Loader2 className="h-5 w-5 animate-spin text-[#1E50A2]" /></div>
       ) : entries.length === 0 ? (
         <EmptyState icon={FileText} title="No syllabus yet" desc="When your teachers post today's topic, it will appear here by subject." />
       ) : openSubject ? (
@@ -577,7 +577,7 @@ function StudentSyllabus({ user }: { user: any }) {
             {openList.map((e) => (
               <div key={e.id} className="rounded-lg border border-gray-100 p-3">
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="text-xs font-semibold text-[#F26522]">{e.date}</span>
+                  <span className="text-xs font-semibold text-[#1E50A2]">{e.date}</span>
                   {e.teacherName && <span className="text-[11px] text-gray-400">{e.teacherName}</span>}
                 </div>
                 <p className="text-sm text-gray-700 whitespace-pre-wrap">{e.content}</p>
@@ -591,10 +591,10 @@ function StudentSyllabus({ user }: { user: any }) {
             <button
               key={subject}
               onClick={() => setOpenSubject(subject)}
-              className="text-left rounded-xl border border-gray-200 bg-white p-4 hover:shadow-md hover:border-[#F26522]/40 transition-all"
+              className="text-left rounded-xl border border-gray-200 bg-white p-4 hover:shadow-md hover:border-[#1E50A2]/40 transition-all"
             >
               <div className="flex items-center justify-between mb-2">
-                <div className="h-10 w-10 rounded-lg bg-[#F26522]/10 grid place-items-center"><FileText className="h-5 w-5 text-[#F26522]" /></div>
+                <div className="h-10 w-10 rounded-lg bg-[#1E50A2]/10 grid place-items-center"><FileText className="h-5 w-5 text-[#1E50A2]" /></div>
                 <ChevronRight className="h-4 w-4 text-gray-300" />
               </div>
               <p className="text-sm font-bold text-gray-900">{subject}</p>
@@ -726,17 +726,17 @@ function StudentDashboard({ user }: { user: any }) {
     sky:     { chip: 'bg-sky-50 border-sky-100',         icon: 'text-sky-600',     hover: 'group-hover:bg-sky-100 group-hover:border-sky-200' },
     amber:   { chip: 'bg-amber-50 border-amber-100',     icon: 'text-amber-600',   hover: 'group-hover:bg-amber-100 group-hover:border-amber-200' },
     violet:  { chip: 'bg-violet-50 border-violet-100',   icon: 'text-violet-600',  hover: 'group-hover:bg-violet-100 group-hover:border-violet-200' },
-    primary: { chip: 'bg-[#FFF4ED] border-[#FDE8D5]',    icon: 'text-[#F26522]',   hover: 'group-hover:bg-[#FFF0E8] group-hover:border-[#F26522]/20' },
+    primary: { chip: 'bg-[#FFF4ED] border-[#FDE8D5]',    icon: 'text-[#1E50A2]',   hover: 'group-hover:bg-[#EAF1FB] group-hover:border-[#1E50A2]/20' },
   };
 
   return (
     <div className="space-y-6 animate-in fade-in-0 duration-200">
       {/* Welcome banner — v4.1.0: gradient left accent + avatar initial + attendance-based motivational badge. */}
       <div className="rounded-xl border border-gray-200 bg-white p-6 sm:p-8 relative overflow-hidden">
-        <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#F26522] to-orange-300" />
+        <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#1E50A2] to-orange-300" />
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
-            <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-gradient-to-br from-[#F26522] to-orange-400 grid place-items-center shrink-0 shadow-sm shadow-[#F26522]/20">
+            <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-gradient-to-br from-[#1E50A2] to-orange-400 grid place-items-center shrink-0 shadow-sm shadow-[#1E50A2]/20">
               <span className="text-lg sm:text-xl font-bold text-white">{firstName.charAt(0).toUpperCase()}</span>
             </div>
             <div className="min-w-0">
@@ -813,19 +813,19 @@ function StudentDashboard({ user }: { user: any }) {
       {!loading && feeSummary.count > 0 && (
         <button
           onClick={() => setActiveModule('student-fees')}
-          className="group w-full text-left rounded-xl border border-gray-200 bg-white p-5 hover:border-[#F26522]/40 hover:shadow-sm transition-all"
+          className="group w-full text-left rounded-xl border border-gray-200 bg-white p-5 hover:border-[#1E50A2]/40 hover:shadow-sm transition-all"
         >
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <div className="h-9 w-9 rounded-lg bg-[#FFF4ED] border border-[#FDE8D5] grid place-items-center">
-                <Receipt className="h-[18px] w-[18px] text-[#F26522]" />
+                <Receipt className="h-[18px] w-[18px] text-[#1E50A2]" />
               </div>
               <div>
                 <h3 className="text-sm font-semibold text-[#1A1A1A]">{isParent ? "Ward's Fees" : 'My Fees'}</h3>
                 <p className="text-xs text-gray-500">{feeSummary.count} invoice(s) · {feeSummary.pendingCount} pending</p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-400 group-hover:text-[#F26522] transition-colors">
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-400 group-hover:text-[#1E50A2] transition-colors">
               View all <ArrowRight className="h-3 w-3" />
             </span>
           </div>
@@ -858,7 +858,7 @@ function StudentDashboard({ user }: { user: any }) {
                 announcementCount > 0 ? (
                   <button
                     onClick={() => setActiveModule('student-announcements')}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-[#F26522] transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-[#1E50A2] transition-colors"
                   >
                     View all
                     <ArrowRight className="h-3 w-3" />
@@ -899,12 +899,12 @@ function StudentDashboard({ user }: { user: any }) {
                           {relativeTime(a.createdAt)}
                         </span>
                       </div>
-                      <div className="text-sm font-semibold text-[#1A1A1A] group-hover:text-[#F26522] transition-colors truncate">
+                      <div className="text-sm font-semibold text-[#1A1A1A] group-hover:text-[#1E50A2] transition-colors truncate">
                         {a.title}
                       </div>
                       <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{a.message}</p>
                     </div>
-                    <ArrowRight className="h-3.5 w-3.5 text-gray-300 group-hover:text-[#F26522] transition-colors shrink-0 mt-1" />
+                    <ArrowRight className="h-3.5 w-3.5 text-gray-300 group-hover:text-[#1E50A2] transition-colors shrink-0 mt-1" />
                   </div>
                 </button>
               ))}
@@ -922,7 +922,7 @@ function StudentDashboard({ user }: { user: any }) {
                 results.length > 0 ? (
                   <button
                     onClick={() => setActiveModule('student-results')}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-[#F26522] transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-[#1E50A2] transition-colors"
                   >
                     All
                     <ArrowRight className="h-3 w-3" />
@@ -1606,7 +1606,7 @@ function ReportCardItem({ rc }: { rc: any }) {
           <div className="min-w-0 text-left">
             <div className="flex items-center gap-2 flex-wrap mb-1.5">
               {rc.term && (
-                <span className="inline-flex items-center rounded-md border border-[#F26522]/20 bg-[#FFF0E8] px-2 py-0.5 text-[11px] font-medium text-[#F26522]">
+                <span className="inline-flex items-center rounded-md border border-[#1E50A2]/20 bg-[#EAF1FB] px-2 py-0.5 text-[11px] font-medium text-[#1E50A2]">
                   {rc.term}
                 </span>
               )}
@@ -1987,7 +1987,7 @@ function StudentTimetable({ user }: { user: any }) {
         action={
           !loading && !error && items.length > 0 ? (
             <div className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 h-9">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F26522]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1E50A2]" />
               <span className="text-[11px] uppercase tracking-wider text-gray-500 font-medium">
                 Today
               </span>
@@ -2028,13 +2028,13 @@ function StudentTimetable({ user }: { user: any }) {
                         key={d}
                         className={cn(
                           'text-left text-[11px] uppercase tracking-wider font-semibold pb-3 px-2',
-                          isToday ? 'text-[#F26522]' : 'text-gray-400',
+                          isToday ? 'text-[#1E50A2]' : 'text-gray-400',
                         )}
                       >
                         {d.slice(0, 3)}
                         <span className="hidden sm:inline"> {d.slice(3)}</span>
                         {isToday && (
-                          <span className="ml-1.5 inline-flex h-1 w-1 rounded-full bg-[#F26522] align-middle" />
+                          <span className="ml-1.5 inline-flex h-1 w-1 rounded-full bg-[#1E50A2] align-middle" />
                         )}
                       </th>
                     );
@@ -2067,7 +2067,7 @@ function StudentTimetable({ user }: { user: any }) {
                                 className={cn(
                                   'h-[60px] rounded-lg border border-dashed grid place-items-center',
                                   isToday
-                                    ? 'border-[#F26522]/15 bg-[#FFF0E8]/30'
+                                    ? 'border-[#1E50A2]/15 bg-[#EAF1FB]/30'
                                     : 'border-gray-100',
                                 )}
                               >
@@ -2095,8 +2095,8 @@ function TimetableCell({ entry, isToday }: { entry: any; isToday?: boolean }) {
       className={cn(
         'rounded-lg border bg-white p-2.5 transition-all min-h-[60px]',
         isToday
-          ? 'border-[#F26522]/40 hover:border-[#F26522] hover:shadow-sm'
-          : 'border-gray-200 hover:border-[#F26522]/40 hover:shadow-sm',
+          ? 'border-[#1E50A2]/40 hover:border-[#1E50A2] hover:shadow-sm'
+          : 'border-gray-200 hover:border-[#1E50A2]/40 hover:shadow-sm',
       )}
     >
       <div className="text-xs font-semibold text-[#1A1A1A] truncate leading-tight">

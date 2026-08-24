@@ -269,7 +269,7 @@ export function StudentImportDialog({
       <DialogContent className="max-w-5xl max-h-[88vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <FileSpreadsheet className="h-5 w-5 text-[#F26522]" />
+            <FileSpreadsheet className="h-5 w-5 text-[#1E50A2]" />
             Import Students from Excel
           </DialogTitle>
           <DialogDescription>
@@ -285,10 +285,10 @@ export function StudentImportDialog({
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="w-full rounded-xl border-2 border-dashed border-gray-300 hover:border-[#F26522] hover:bg-[#FFF7F2] transition-colors p-10 flex flex-col items-center justify-center gap-3 text-center"
+              className="w-full rounded-xl border-2 border-dashed border-gray-300 hover:border-[#1E50A2] hover:bg-[#FFF7F2] transition-colors p-10 flex flex-col items-center justify-center gap-3 text-center"
             >
               {parsing ? (
-                <Loader2 className="h-10 w-10 text-[#F26522] animate-spin" />
+                <Loader2 className="h-10 w-10 text-[#1E50A2] animate-spin" />
               ) : (
                 <Upload className="h-10 w-10 text-gray-400" />
               )}
@@ -362,7 +362,7 @@ export function StudentImportDialog({
                   type="checkbox"
                   checked={generateInstallments}
                   onChange={(e) => setGenerateInstallments(e.target.checked)}
-                  className="h-4 w-4 mt-0.5 accent-[#F26522]"
+                  className="h-4 w-4 mt-0.5 accent-[#1E50A2]"
                 />
                 <div className="flex-1">
                   <p className="text-sm font-semibold text-gray-900">Generate fee installments automatically</p>
@@ -397,7 +397,7 @@ export function StudentImportDialog({
                       className={`border-b border-gray-100 ${!r.include ? 'opacity-40' : ''} ${r.include && !r.program ? 'bg-amber-50/60' : ''}`}
                     >
                       <td className="py-1.5 pr-2">
-                        <input type="checkbox" checked={r.include} onChange={() => toggleRow(i)} className="h-4 w-4 accent-[#F26522]" />
+                        <input type="checkbox" checked={r.include} onChange={() => toggleRow(i)} className="h-4 w-4 accent-[#1E50A2]" />
                       </td>
                       <td className="py-1.5 pr-3 font-medium text-gray-900 whitespace-nowrap">{r.name}</td>
                       <td className="py-1.5 pr-3 text-gray-600 whitespace-nowrap">{r.fatherName || '—'}</td>
@@ -428,7 +428,7 @@ export function StudentImportDialog({
               <Button variant="ghost" onClick={reset} className="text-gray-600">
                 <ArrowLeft className="h-4 w-4 mr-1" /> Choose another file
               </Button>
-              <Button onClick={doImport} disabled={importing || included.length === 0} className="bg-[#F26522] hover:bg-[#D4541E] text-white">
+              <Button onClick={doImport} disabled={importing || included.length === 0} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white">
                 {importing ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <CheckCircle2 className="h-4 w-4 mr-1.5" />}
                 Import {included.length} student{included.length === 1 ? '' : 's'}
               </Button>
@@ -450,7 +450,7 @@ export function StudentImportDialog({
             </div>
             <div className="flex gap-2 mt-2">
               <Button variant="outline" onClick={reset}>Import another file</Button>
-              <Button onClick={close} className="bg-[#F26522] hover:bg-[#D4541E] text-white">Done</Button>
+              <Button onClick={close} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white">Done</Button>
             </div>
           </div>
         )}

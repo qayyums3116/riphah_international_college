@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { LifeBuoy, X, Send, Bot, User, Sparkles, Instagram, Linkedin } from 'lucide-react';
 
 // ═══════════════════════════════════════════════════════════════════════════
-// Concordia College — In-App Assistant ("Concordia Bot")
+// Riphah International College — In-App Assistant ("Riphah Bot")
 //
 // A fully hardcoded, offline chatbot. NO API calls, NO AI/LLM, NO network.
 // Every response is pre-written and matched by a keyword-scoring algorithm.
@@ -59,7 +59,7 @@ const KB: KBEntry[] = [
     id: 'owner-2',
     keywords: ['owner', 'your owner', 'my owner', 'who owns', 'whose owner', 'owner name', 'who is the owner'],
     question: 'Who is your owner?',
-    answer: `Faisal Khan is my official owner. He built me for Concordia College.\n\n${OWNER_LINKS}`,
+    answer: `Faisal Khan is my official owner. He built me for Riphah International College.\n\n${OWNER_LINKS}`,
     category: 'owner',
     intentBoost: ['who-is'],
   },
@@ -83,7 +83,7 @@ const KB: KBEntry[] = [
     keywords: ['what are you', 'who are you', 'your name', 'introduce yourself', 'about you', 'about yourself', 'what is your name', 'what can you do'],
     question: 'Who are you?',
     answer:
-      `I'm the Concordia Assistant — a built-in guide for the Concordia College portal. I can help you navigate any portal: Admin, Admissions, Accountant, Academic Office, Teacher, Student, and Parent. Just ask me how to do something and I'll point you to the right place.\n\nI was built by Faisal Khan — my official owner. 🎓\n\n${OWNER_LINKS}`,
+      `I'm the Riphah Assistant — a built-in guide for the Riphah International College portal. I can help you navigate any portal: Admin, Admissions, Accountant, Academic Office, Teacher, Student, and Parent. Just ask me how to do something and I'll point you to the right place.\n\nI was built by Faisal Khan — my official owner. 🎓\n\n${OWNER_LINKS}`,
     category: 'owner',
   },
 
@@ -93,7 +93,7 @@ const KB: KBEntry[] = [
     keywords: ['login', 'log in', 'sign in', 'signin', 'how to login', 'how to sign in', 'cant login', 'cannot login', 'cant sign in'],
     question: 'How do I log in?',
     answer:
-      'On the sign-in page, enter your username (email address) and password, then click "Login".\n\n• Admin → admin@concordia.edu.pk\n• Admissions → admissions@concordia.edu.pk\n• Accountant → accountant@concordia.edu.pk\n• Academic Office → academics@concordia.edu.pk\n\nStudents sign in with their Roll Number and the password the accountant issued. Teachers sign in with their Teacher ID and the issued password.',
+      'On the sign-in page, enter your username (email address) and password, then click "Login".\n\n• Admin → admin@riphah.edu.pk\n• Admissions → admissions@riphah.edu.pk\n• Accountant → accountant@riphah.edu.pk\n• Academic Office → academics@riphah.edu.pk\n\nStudents sign in with their Roll Number and the password the accountant issued. Teachers sign in with their Teacher ID and the issued password.',
     category: 'general',
     followUps: ['How do I change or reset my password?', 'Are there keyboard shortcuts?', 'How do I navigate between pages?'],
     intentBoost: ['how-to', 'troubleshooting'],
@@ -132,7 +132,7 @@ const KB: KBEntry[] = [
     keywords: ['roles', 'available roles', 'list roles', 'user types', 'account types', 'types of users', 'what roles'],
     question: 'What roles are available?',
     answer:
-      "Concordia has 8 roles:\n\n1. Super Admin — owns the institute, can do everything\n2. Admin — manages the branch, has all sub-portals (Admissions + Accountant + Academic)\n3. Admissions Office — enrolls students, locks base fees\n4. Accountant — fees, installments, charges, logins, salary slips\n5. Academic Office — classes, timetable, exams, results, teachers\n6. Teacher — marks attendance, enters marks, uploads materials, posts diary\n7. Student — views fees, results, attendance, materials, diary\n8. Parent — monitors their ward (child)\n\nEach role sees only the modules relevant to them.",
+      "Riphah has 8 roles:\n\n1. Super Admin — owns the institute, can do everything\n2. Admin — manages the branch, has all sub-portals (Admissions + Accountant + Academic)\n3. Admissions Office — enrolls students, locks base fees\n4. Accountant — fees, installments, charges, logins, salary slips\n5. Academic Office — classes, timetable, exams, results, teachers\n6. Teacher — marks attendance, enters marks, uploads materials, posts diary\n7. Student — views fees, results, attendance, materials, diary\n8. Parent — monitors their ward (child)\n\nEach role sees only the modules relevant to them.",
     category: 'general',
     followUps: ['How do I log in?', 'How do I switch roles or view another portal?', 'How do I change or reset my password?'],
   },
@@ -198,7 +198,7 @@ const KB: KBEntry[] = [
     keywords: ['is there an app', 'is there a mobile app', 'app available', 'mobile version', 'do you have an app', 'have an app'],
     question: 'Is there a mobile app?',
     answer:
-      "Yes! Concordia has an Android app (WebView). It loads the live portal inside a native shell, so every web update shows up automatically. Download it from the Download page (sign-in footer or user menu) — scan the QR or open the APK link. Requires Android 5.0+. An iOS version is not yet available; iPhone users can use the web portal in their browser.",
+      "Yes! Riphah has an Android app (WebView). It loads the live portal inside a native shell, so every web update shows up automatically. Download it from the Download page (sign-in footer or user menu) — scan the QR or open the APK link. Requires Android 5.0+. An iOS version is not yet available; iPhone users can use the web portal in their browser.",
     category: 'general',
     followUps: ['How do I download the mobile app?', 'How do I log in?', "What's new in this version?"],
   },
@@ -956,10 +956,10 @@ const SMALL_TALK: SmallTalk[] = [
     id: 'greet',
     triggers: ['hi', 'hello', 'hey', 'salam', 'assalam', 'aoa', 'assalamualaikum', 'salaam', 'hola', 'yo', 'hiya', 'heyy', 'hii', 'hiii'],
     replies: [
-      "Hi there! 👋 I'm the Concordia Assistant. How can I help you with the portal today?",
+      "Hi there! 👋 I'm the Riphah Assistant. How can I help you with the portal today?",
       "Hello! 😊 What would you like to do — enroll a student, check fees, enter marks, or something else?",
       "Hey! I can guide you through any portal (Admin, Admissions, Accountant, Academic, Teacher, Student, Parent). What do you need?",
-      "Salam! Welcome to Concordia. Tell me what you're trying to do and I'll point you to the right page.",
+      "Salam! Welcome to Riphah. Tell me what you're trying to do and I'll point you to the right page.",
     ],
     continueToKB: true,
   },
@@ -1064,14 +1064,14 @@ const SMALL_TALK: SmallTalk[] = [
     id: 'who-are-you',
     triggers: ['who are you', 'what are you', 'what can you do', 'what can you do for me', 'what do you do', 'your purpose', 'what is your purpose', 'tell me about you'],
     replies: [
-      "I'm the Concordia Assistant — a built-in guide for the Concordia College portal. I can help you navigate any of the 7 portals: Admin, Admissions, Accountant, Academic Office, Teacher, Student, and Parent. Just ask me how to do something in plain words and I'll point you to the right page. 😊",
+      "I'm the Riphah Assistant — a built-in guide for the Riphah International College portal. I can help you navigate any of the 7 portals: Admin, Admissions, Accountant, Academic Office, Teacher, Student, and Parent. Just ask me how to do something in plain words and I'll point you to the right page. 😊",
     ],
     continueToKB: false,
   },
   {
     id: 'your-name',
     triggers: ['your name', 'whats your name', "what's your name", 'what is your name', 'who am i talking to', 'your fullname'],
-    replies: ["I'm the Concordia Assistant — your in-portal guide. 😊"],
+    replies: ["I'm the Riphah Assistant — your in-portal guide. 😊"],
     continueToKB: false,
   },
   {
@@ -1182,7 +1182,7 @@ type Msg = { role: 'bot' | 'user'; text: string; ts: number; followUps?: string[
 const WELCOME: Msg = {
   role: 'bot',
   text:
-    "Hi! 👋 I'm the Concordia Assistant — your in-portal guide.\n\nI can walk you through anything across the Admin, Admissions, Accountant, Academic, Teacher, Student, and Parent portals. Just type your question in your own words, or tap a suggestion below to get started.",
+    "Hi! 👋 I'm the Riphah Assistant — your in-portal guide.\n\nI can walk you through anything across the Admin, Admissions, Accountant, Academic, Teacher, Student, and Parent portals. Just type your question in your own words, or tap a suggestion below to get started.",
   ts: Date.now(),
   followUps: [
     'How do I enroll a new student?',
@@ -1308,8 +1308,8 @@ export function HelpWidget() {
       {/* ─── Floating Action Button ─── */}
       <motion.button
         onClick={() => setOpen(true)}
-        aria-label="Concordia Assistant"
-        className="fixed bottom-5 right-5 z-40 h-12 w-12 rounded-full bg-gradient-to-br from-[#F26522] to-[#D4541E] shadow-lg hover:shadow-xl grid place-items-center text-white transition-shadow"
+        aria-label="Riphah Assistant"
+        className="fixed bottom-5 right-5 z-40 h-12 w-12 rounded-full bg-gradient-to-br from-[#1E50A2] to-[#163C7C] shadow-lg hover:shadow-xl grid place-items-center text-white transition-shadow"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         initial={{ scale: 0, opacity: 0 }}
@@ -1317,7 +1317,7 @@ export function HelpWidget() {
         transition={{ delay: 0.5, type: 'spring' }}
       >
         <LifeBuoy className="h-6 w-6" />
-        <span className="absolute inset-0 rounded-full bg-[#F26522] animate-ping opacity-20" />
+        <span className="absolute inset-0 rounded-full bg-[#1E50A2] animate-ping opacity-20" />
         {/* Unread-style dot to draw the eye */}
         {!open && (
           <span className="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 border-2 border-white" />
@@ -1346,19 +1346,19 @@ export function HelpWidget() {
               className="fixed bottom-5 right-5 z-50 w-[min(92vw,420px)] h-[min(80vh,600px)] bg-white border border-gray-200 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
             >
               {/* Header */}
-              <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-gradient-to-r from-[#F26522] to-[#D4541E]">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-gradient-to-r from-[#1E50A2] to-[#163C7C]">
                 <div className="flex items-center gap-2.5">
                   <div className="h-9 w-9 rounded-lg bg-white/15 grid place-items-center">
                     <Bot className="h-5 w-5 text-white" />
                   </div>
                   <div>
                     <div className="text-white font-bold text-sm flex items-center gap-1.5">
-                      Concordia Assistant
+                      Riphah Assistant
                       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/90 px-1.5 py-0.5 text-[9px] font-semibold text-white">
                         <span className="h-1.5 w-1.5 rounded-full bg-white" /> ONLINE
                       </span>
                     </div>
-                    <div className="text-white/70 text-[11px]">Concordia College · Built by Faisal Khan</div>
+                    <div className="text-white/70 text-[11px]">Riphah International College · Built by Faisal Khan</div>
                   </div>
                 </div>
                 <button
@@ -1379,14 +1379,14 @@ export function HelpWidget() {
                     animate={{ opacity: 1, y: 0 }}
                     className={`flex items-end gap-2 ${m.role === 'user' ? 'flex-row-reverse' : ''}`}
                   >
-                    <div className={`h-7 w-7 rounded-full grid place-items-center shrink-0 ${m.role === 'bot' ? 'bg-[#F26522]/10 text-[#F26522]' : 'bg-gray-200 text-gray-500'}`}>
+                    <div className={`h-7 w-7 rounded-full grid place-items-center shrink-0 ${m.role === 'bot' ? 'bg-[#1E50A2]/10 text-[#1E50A2]' : 'bg-gray-200 text-gray-500'}`}>
                       {m.role === 'bot' ? <Bot className="h-4 w-4" /> : <User className="h-4 w-4" />}
                     </div>
                     <div
                       className={`max-w-[78%] px-3.5 py-2.5 rounded-2xl text-sm whitespace-pre-wrap leading-relaxed ${
                         m.role === 'bot'
                           ? 'bg-white border border-gray-200 text-gray-800 rounded-bl-sm shadow-sm'
-                          : 'bg-[#F26522] text-white rounded-br-sm'
+                          : 'bg-[#1E50A2] text-white rounded-br-sm'
                       }`}
                     >
                       {m.text}
@@ -1394,7 +1394,7 @@ export function HelpWidget() {
                       {m.role === 'bot' && m.followUps && m.followUps.length > 0 && (
                         <div className="mt-2 pt-2 border-t border-gray-100">
                           <div className="flex items-center gap-1 mb-1.5">
-                            <Sparkles className="h-2.5 w-2.5 text-[#F26522]" />
+                            <Sparkles className="h-2.5 w-2.5 text-[#1E50A2]" />
                             <span className="text-[9px] font-bold uppercase tracking-wider text-gray-400">You might also ask</span>
                           </div>
                           <div className="flex flex-wrap gap-1.5">
@@ -1402,7 +1402,7 @@ export function HelpWidget() {
                               <button
                                 key={q}
                                 onClick={() => handleSuggestion(q)}
-                                className="px-2 py-1 rounded-full border border-gray-200 bg-gray-50 text-[11px] text-gray-700 hover:border-[#F26522]/40 hover:bg-[#F26522]/5 hover:text-[#F26522] transition-colors text-left"
+                                className="px-2 py-1 rounded-full border border-gray-200 bg-gray-50 text-[11px] text-gray-700 hover:border-[#1E50A2]/40 hover:bg-[#1E50A2]/5 hover:text-[#1E50A2] transition-colors text-left"
                               >
                                 {q}
                               </button>
@@ -1417,7 +1417,7 @@ export function HelpWidget() {
                 {/* Typing indicator */}
                 {typing && (
                   <div className="flex items-end gap-2">
-                    <div className="h-7 w-7 rounded-full grid place-items-center shrink-0 bg-[#F26522]/10 text-[#F26522]">
+                    <div className="h-7 w-7 rounded-full grid place-items-center shrink-0 bg-[#1E50A2]/10 text-[#1E50A2]">
                       <Bot className="h-4 w-4" />
                     </div>
                     <div className="px-4 py-3 rounded-2xl rounded-bl-sm bg-white border border-gray-200 shadow-sm">
@@ -1440,7 +1440,7 @@ export function HelpWidget() {
               {!typing && (
                 <div className="border-t border-gray-100 bg-gray-50/80 px-3 pt-2.5 pb-1">
                   <div className="flex items-center gap-1.5 mb-1.5 px-0.5">
-                    <Sparkles className="h-3 w-3 text-[#F26522]" />
+                    <Sparkles className="h-3 w-3 text-[#1E50A2]" />
                     <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Quick questions</span>
                   </div>
                   <div className="flex gap-1.5 overflow-x-auto pb-2 scroll-fancy" style={{ scrollbarWidth: 'thin' }}>
@@ -1448,7 +1448,7 @@ export function HelpWidget() {
                       <button
                         key={q}
                         onClick={() => handleSuggestion(q)}
-                        className="shrink-0 px-2.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs text-gray-600 hover:border-[#F26522]/40 hover:text-[#F26522] transition-colors"
+                        className="shrink-0 px-2.5 py-1.5 rounded-full border border-gray-200 bg-white text-xs text-gray-600 hover:border-[#1E50A2]/40 hover:text-[#1E50A2] transition-colors"
                       >
                         {q}
                       </button>
@@ -1468,13 +1468,13 @@ export function HelpWidget() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Ask me anything about the portal…"
-                    className="flex-1 h-10 rounded-full border border-gray-200 bg-gray-50 px-4 text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12 outline-none transition"
+                    className="flex-1 h-10 rounded-full border border-gray-200 bg-gray-50 px-4 text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12 outline-none transition"
                   />
                   <button
                     type="submit"
                     disabled={!input.trim()}
                     aria-label="Send message"
-                    className="h-10 w-10 rounded-full bg-[#F26522] hover:bg-[#D4541E] text-white grid place-items-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
+                    className="h-10 w-10 rounded-full bg-[#1E50A2] hover:bg-[#163C7C] text-white grid place-items-center disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
                   >
                     <Send className="h-4 w-4" />
                   </button>
@@ -1486,7 +1486,7 @@ export function HelpWidget() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Instagram"
-                      className="text-gray-400 hover:text-[#F26522] transition-colors"
+                      className="text-gray-400 hover:text-[#1E50A2] transition-colors"
                     >
                       <Instagram className="h-3.5 w-3.5" />
                     </a>

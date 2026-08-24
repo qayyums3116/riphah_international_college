@@ -1,13 +1,13 @@
 // ─────────────────────────────────────────────────────────────
-// Concordia College — Fee Challan (exact 3-copy Star Rise format)
+// Riphah International College — Fee Challan (exact 3-copy Star Rise format)
 //
 // Replicates the "Fee Challan Template.pdf": three identical copies
 // (Student / College / Bank) side by side on a landscape A4, with the
-// Concordia logo, Faisal Bank / Star Rise Education account block, the
+// Riphah logo, Faisal Bank / Star Rise Education account block, the
 // student details, particulars + amount, QR code, payable-within / after,
 // due date, arrears, the 3 notes, and the copy-label footer.
 //
-// Assets (in /public): challan-logo.jpg (Concordia logo), challan-qr.png (QR).
+// Assets (in /public): challan-logo.jpg (Riphah logo), challan-qr.png (QR).
 // ─────────────────────────────────────────────────────────────
 import jsPDF from 'jspdf';
 
@@ -145,8 +145,8 @@ function drawCopy(
     } catch {}
   }
   doc.line(dividerH, y, dividerH, y + hHeader);
-  T(d.collegeName || 'Concordia College', dividerH + 3, y + 7.5, { size: 9.5, bold: true });
-  T(d.campus || 'Canal Campus Lahore', dividerH + 3, y + 12.5, { size: 9.5, bold: true });
+  T(d.collegeName || 'Riphah International College', dividerH + 3, y + 7.5, { size: 9.5, bold: true });
+  T(d.campus || 'Harbanspura Campus Lahore', dividerH + 3, y + 12.5, { size: 9.5, bold: true });
   y += hHeader;
 
   // 2 ── Bank block

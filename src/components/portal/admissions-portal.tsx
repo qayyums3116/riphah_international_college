@@ -1,7 +1,7 @@
 'use client';
 
 // ============================================================================
-// Concordia College — Admission Office Portal
+// Riphah International College — Admission Office Portal
 //
 // Responsibilities:
 //   1. Dashboard — KPI cards + recharts analytics (Enrollments by Program)
@@ -10,7 +10,7 @@
 //      hierarchy, plus per-student document manager (upload / download /
 //      delete). Search bar bypasses the hierarchy for quick lookups.
 //
-// Design language: Concordia orange (#F26522) accent on a clean gray/white
+// Design language: Riphah blue (#1E50A2) accent on a clean gray/white
 // base. shadcn/ui components, framer-motion entrance animations.
 // ============================================================================
 
@@ -135,7 +135,7 @@ const genTempPassword = () =>
 
 // A default login password the Accountant/Academic hands out; student changes it.
 const genStudentPassword = () =>
-  'concordia' + Math.floor(1000 + Math.random() * 9000).toString();
+  'riphah' + Math.floor(1000 + Math.random() * 9000).toString();
 
 // Whether a student already has a REAL login (not the tmp- placeholder created
 // by admissions / Excel import). Matches the accountant portal's hasRealLogin.
@@ -305,7 +305,7 @@ function PageHeader({
   return (
     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
       <div>
-        <div className="h-0.5 w-8 bg-[#F26522] mb-3" />
+        <div className="h-0.5 w-8 bg-[#1E50A2] mb-3" />
         <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
         <p className="text-sm text-gray-500 mt-1">{subtitle}</p>
       </div>
@@ -328,8 +328,8 @@ function KpiCard({
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-3 sm:p-4 transition-all hover:shadow-md hover:border-gray-300 hover:-translate-y-0.5 active:scale-[0.98] group min-h-[88px] sm:min-h-[104px] flex flex-col justify-between">
       <div className="flex items-start justify-between">
-        <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-[#FFF4ED] grid place-items-center shrink-0 group-hover:bg-[#F26522] transition-colors">
-          <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#F26522] group-hover:text-white transition-colors" />
+        <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-[#FFF4ED] grid place-items-center shrink-0 group-hover:bg-[#1E50A2] transition-colors">
+          <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#1E50A2] group-hover:text-white transition-colors" />
         </div>
       </div>
       <div className="min-w-0 mt-1.5">
@@ -425,7 +425,7 @@ function Field({
     <div>
       <Label className="text-xs font-semibold text-gray-700 mb-1.5">
         {label}
-        {required && <span className="text-[#F26522] ml-0.5">*</span>}
+        {required && <span className="text-[#1E50A2] ml-0.5">*</span>}
       </Label>
       {children}
     </div>
@@ -446,7 +446,7 @@ function Row({ label, value, mono }: { label: string; value: string; mono?: bool
 }
 
 const inputCls =
-  'h-10 rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12';
+  'h-10 rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12';
 
 // Custom scrollbar utility for long lists.
 const scrollListCls =
@@ -458,8 +458,8 @@ const scrollListCls =
 function ComingSoon({ title }: { title: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-20 text-center">
-      <div className="h-12 w-12 rounded-xl bg-[#FFF0E8] grid place-items-center mb-4">
-        <Inbox className="h-6 w-6 text-[#F26522]" />
+      <div className="h-12 w-12 rounded-xl bg-[#EAF1FB] grid place-items-center mb-4">
+        <Inbox className="h-6 w-6 text-[#1E50A2]" />
       </div>
       <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
       <p className="text-sm text-gray-500 mt-1 max-w-sm">
@@ -603,7 +603,7 @@ function OverviewView({
                 Register a new student with the 3-step enrollment wizard
               </div>
             </div>
-            <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#F26522] transition-colors">
+            <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#1E50A2] transition-colors">
               <UserPlus className="h-4 w-4 text-amber-700 group-hover:text-white transition-colors" />
             </div>
           </div>
@@ -625,7 +625,7 @@ function OverviewView({
                 Browse, search, and manage enrolled student records
               </div>
             </div>
-            <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#F26522] transition-colors">
+            <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#1E50A2] transition-colors">
               <Users className="h-4 w-4 text-amber-700 group-hover:text-white transition-colors" />
             </div>
           </div>
@@ -953,7 +953,7 @@ function NewEnrollmentView({
       rollNo: rollNoTrim || ('TMP-' + Date.now().toString(36).toUpperCase()),
       password: genTempPassword(),
       // Unique pending email → no real login yet (Accountant provisions later).
-      email: `pending-${Date.now()}-${Math.random().toString(36).slice(2, 6)}@pending.concordia.edu.pk`,
+      email: `pending-${Date.now()}-${Math.random().toString(36).slice(2, 6)}@pending.riphah.edu.pk`,
       role: 'student',
       instituteId: user?.instituteId,
       branchId: user?.branchId,
@@ -1117,7 +1117,7 @@ function NewEnrollmentView({
           }}
         />
         <div className="print-receipt rounded-xl border border-gray-200 bg-white p-8 text-center">
-          <div className="h-0.5 w-8 bg-[#F26522] mx-auto mb-4" />
+          <div className="h-0.5 w-8 bg-[#1E50A2] mx-auto mb-4" />
           <CheckCircle2 className="h-9 w-9 text-emerald-600 mx-auto mb-4" />
           <h2 className="text-xl font-bold text-gray-900">Enrollment Confirmed</h2>
           <p className="text-sm text-gray-500 mt-1.5">
@@ -1180,7 +1180,7 @@ function NewEnrollmentView({
               </Button>
             </div>
             <Button
-              className="bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-9 px-4 text-sm font-medium w-full mt-1"
+              className="bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-9 px-4 text-sm font-medium w-full mt-1"
               onClick={reset}
             >
               <Plus className="h-4 w-4 mr-1.5" /> Enroll Another
@@ -1197,7 +1197,7 @@ function NewEnrollmentView({
       <div className="relative max-w-md mx-auto">
         <div className="absolute left-4 right-4 top-[18px] h-px bg-gray-200" />
         <div
-          className="absolute left-4 top-[18px] h-px bg-[#F26522] transition-all duration-300"
+          className="absolute left-4 top-[18px] h-px bg-[#1E50A2] transition-all duration-300"
           style={{
             width:
               step === 1
@@ -1216,7 +1216,7 @@ function NewEnrollmentView({
                 <div
                   className={`h-9 w-9 rounded-full grid place-items-center text-sm font-semibold border-2 bg-white shrink-0 ${
                     isActive || isDone
-                      ? 'bg-[#F26522] text-white border-[#F26522]'
+                      ? 'bg-[#1E50A2] text-white border-[#1E50A2]'
                       : 'bg-white text-gray-400 border-gray-200'
                   }`}
                 >
@@ -1334,7 +1334,7 @@ function NewEnrollmentView({
                   onChange={(e) => set('address', e.target.value)}
                   placeholder="House #, Street, Area, City"
                   rows={2}
-                  className="rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12"
+                  className="rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12"
                 />
               </Field>
             </div>
@@ -1344,7 +1344,7 @@ function NewEnrollmentView({
             <Button
               type="button"
               onClick={goNext}
-              className="bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-9 px-5 text-sm font-medium min-w-32"
+              className="bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-9 px-5 text-sm font-medium min-w-32"
             >
               Continue
             </Button>
@@ -1404,7 +1404,7 @@ function NewEnrollmentView({
             <Button
               type="button"
               onClick={goNext}
-              className="bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-9 px-5 text-sm font-medium min-w-32"
+              className="bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-9 px-5 text-sm font-medium min-w-32"
             >
               Continue
             </Button>
@@ -1454,7 +1454,7 @@ function NewEnrollmentView({
               </Field>
               <Button
                 type="button"
-                className="bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-10 px-5 text-sm font-medium"
+                className="bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-10 px-5 text-sm font-medium"
                 onClick={lockFeeNow}
                 disabled={feeLocked}
               >
@@ -1508,7 +1508,7 @@ function NewEnrollmentView({
               Back
             </Button>
             <Button
-              className="bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-9 px-4 text-sm font-medium min-w-40"
+              className="bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-9 px-4 text-sm font-medium min-w-40"
               onClick={submit}
               disabled={saving}
             >
@@ -1697,7 +1697,7 @@ export function StudentRecordsView({
         <Button
           variant="outline"
           onClick={() => setAddOpen(true)}
-          className="border border-[#F26522]/40 bg-white hover:bg-[#FFF7F2] text-[#F26522] rounded-lg h-9 px-4 text-sm font-medium"
+          className="border border-[#1E50A2]/40 bg-white hover:bg-[#FFF7F2] text-[#1E50A2] rounded-lg h-9 px-4 text-sm font-medium"
         >
           <UserPlus className="h-4 w-4 mr-1.5" />
           Add Student
@@ -1706,7 +1706,7 @@ export function StudentRecordsView({
       {canImport && (
         <Button
           onClick={() => setImportOpen(true)}
-          className="bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-9 px-4 text-sm font-medium"
+          className="bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-9 px-4 text-sm font-medium"
         >
           <Upload className="h-4 w-4 mr-1.5" />
           Import Students
@@ -1798,7 +1798,7 @@ export function StudentRecordsView({
           <div>
             <h2 className="text-sm font-semibold text-gray-900">Select a Department</h2>
             <p className="text-xs text-gray-500 mt-0.5">
-              Browse the 6 Concordia departments to drill into their classes and students.
+              Browse the 6 Riphah departments to drill into their classes and students.
             </p>
           </div>
           {loading ? (
@@ -2047,7 +2047,7 @@ function AddStudentManualDialog({
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <UserPlus className="h-5 w-5 text-[#F26522]" /> Add Student
+            <UserPlus className="h-5 w-5 text-[#1E50A2]" /> Add Student
           </DialogTitle>
           <DialogDescription>
             Filed into <span className="font-medium text-gray-700">{deptLabel(program || '')} · Part {part} · Section {section}</span>. Record only — the Accountant issues the login after the first fee.
@@ -2084,7 +2084,7 @@ function AddStudentManualDialog({
           </div>
           <div className="col-span-2">
             <label className="flex items-start gap-2.5 cursor-pointer rounded-lg border border-gray-200 bg-gray-50 p-2.5">
-              <input type="checkbox" checked={genInstallments} onChange={(e) => setGenInstallments(e.target.checked)} className="h-4 w-4 mt-0.5 accent-[#F26522]" />
+              <input type="checkbox" checked={genInstallments} onChange={(e) => setGenInstallments(e.target.checked)} className="h-4 w-4 mt-0.5 accent-[#1E50A2]" />
               <span className="text-xs text-gray-600">
                 Auto-create 3 fee installments (Rs 10,000 admission fee + first third, then two equal) so the student appears in Fee &amp; Installments ready to collect.
               </span>
@@ -2093,7 +2093,7 @@ function AddStudentManualDialog({
         </div>
         <div className="flex justify-end gap-2 pt-1">
           <Button variant="ghost" onClick={onClose} disabled={saving}>Cancel</Button>
-          <Button onClick={submit} disabled={saving || !name.trim()} className="bg-[#F26522] hover:bg-[#D4541E] text-white">
+          <Button onClick={submit} disabled={saving || !name.trim()} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white">
             {saving ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <UserPlus className="h-4 w-4 mr-1.5" />}
             Add Student
           </Button>
@@ -2197,7 +2197,7 @@ function StudentTable({
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-8 px-2.5 text-xs text-[#F26522] hover:text-[#D4541E] hover:bg-[#FFF0E8] font-semibold"
+                    className="h-8 px-2.5 text-xs text-[#1E50A2] hover:text-[#163C7C] hover:bg-[#EAF1FB] font-semibold"
                     onClick={() => onDocs(s)}
                   >
                     <FolderOpen className="h-3.5 w-3.5 mr-1" /> Documents
@@ -2504,10 +2504,10 @@ function DocumentManagerDialog({
         {/* ── Header: gradient accent + student identity + summary stats ── */}
         <DialogHeader className="px-6 pt-6 pb-5 border-b border-gray-100 shrink-0 relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-[#FFF4ED] via-white to-white pointer-events-none" />
-          <div className="absolute top-0 left-0 right-0 h-0.5 bg-[#F26522]" />
+          <div className="absolute top-0 left-0 right-0 h-0.5 bg-[#1E50A2]" />
           <div className="relative flex items-start justify-between gap-4">
             <div className="flex items-start gap-3 min-w-0">
-              <div className="h-12 w-12 rounded-xl bg-[#F26522] grid place-items-center shrink-0 shadow-sm shadow-[#F26522]/30">
+              <div className="h-12 w-12 rounded-xl bg-[#1E50A2] grid place-items-center shrink-0 shadow-sm shadow-[#1E50A2]/30">
                 <FolderOpen className="h-6 w-6 text-white" />
               </div>
               <div className="min-w-0">
@@ -2541,7 +2541,7 @@ function DocumentManagerDialog({
           {/* Summary stat chips */}
           <div className="relative flex flex-wrap items-center gap-2 mt-4">
             <div className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5">
-              <Paperclip className="h-3.5 w-3.5 text-[#F26522]" />
+              <Paperclip className="h-3.5 w-3.5 text-[#1E50A2]" />
               <span className="text-xs font-semibold text-gray-900 tabular-nums">{docs.length}</span>
               <span className="text-[11px] text-gray-500">{docs.length === 1 ? 'document' : 'documents'}</span>
             </div>
@@ -2564,7 +2564,7 @@ function DocumentManagerDialog({
             <div className="lg:col-span-3 p-5 sm:p-6 lg:border-r border-gray-100">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-[#F26522]" />
+                  <FileText className="h-4 w-4 text-[#1E50A2]" />
                   Uploaded Documents
                 </h3>
                 {docs.length > 0 && (
@@ -2599,12 +2599,12 @@ function DocumentManagerDialog({
                     return (
                       <div
                         key={d.id}
-                        className="group rounded-xl border border-gray-200 bg-white hover:border-[#F26522]/40 hover:shadow-sm transition-all overflow-hidden"
+                        className="group rounded-xl border border-gray-200 bg-white hover:border-[#1E50A2]/40 hover:shadow-sm transition-all overflow-hidden"
                       >
                         <div className="p-3.5">
                           <div className="flex items-start gap-3">
-                            <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-[#FFF4ED] to-[#FFF0E8] border border-[#F26522]/10 grid place-items-center shrink-0">
-                              <Icon className="h-5 w-5 text-[#F26522]" />
+                            <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-[#FFF4ED] to-[#EAF1FB] border border-[#1E50A2]/10 grid place-items-center shrink-0">
+                              <Icon className="h-5 w-5 text-[#1E50A2]" />
                             </div>
                             <div className="min-w-0 flex-1">
                               <p className="text-sm font-semibold text-gray-900 truncate" title={d.name}>
@@ -2635,7 +2635,7 @@ function DocumentManagerDialog({
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-7 px-2 text-[11px] font-medium text-gray-600 hover:text-[#F26522] hover:bg-[#FFF0E8]"
+                              className="h-7 px-2 text-[11px] font-medium text-gray-600 hover:text-[#1E50A2] hover:bg-[#EAF1FB]"
                               onClick={() => onPreview(d.id)}
                               disabled={downloadingId === d.id}
                             >
@@ -2681,7 +2681,7 @@ function DocumentManagerDialog({
             {/* Right: upload panel */}
             <div className="lg:col-span-2 p-5 sm:p-6 bg-gray-50/40">
               <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2 mb-3">
-                <FileUp className="h-4 w-4 text-[#F26522]" />
+                <FileUp className="h-4 w-4 text-[#1E50A2]" />
                 Upload New Document
               </h3>
 
@@ -2699,8 +2699,8 @@ function DocumentManagerDialog({
                   <label
                     className={`block cursor-pointer rounded-xl border-2 border-dashed transition-all ${
                       file
-                        ? 'border-[#F26522]/40 bg-[#FFF0E8]/40'
-                        : 'border-gray-300 bg-white hover:border-[#F26522]/50 hover:bg-[#FFF4ED]/30'
+                        ? 'border-[#1E50A2]/40 bg-[#EAF1FB]/40'
+                        : 'border-gray-300 bg-white hover:border-[#1E50A2]/50 hover:bg-[#FFF4ED]/30'
                     } px-4 py-5 text-center`}
                   >
                     <input
@@ -2712,7 +2712,7 @@ function DocumentManagerDialog({
                     />
                     {file ? (
                       <div className="flex items-center justify-center gap-2.5">
-                        <div className="h-9 w-9 rounded-lg bg-[#F26522] grid place-items-center shrink-0">
+                        <div className="h-9 w-9 rounded-lg bg-[#1E50A2] grid place-items-center shrink-0">
                           <CheckCircle2 className="h-5 w-5 text-white" />
                         </div>
                         <div className="min-w-0 text-left">
@@ -2771,7 +2771,7 @@ function DocumentManagerDialog({
             </Button>
             <Button
               type="button"
-              className="bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-9 px-5 text-sm font-medium shadow-sm shadow-[#F26522]/30"
+              className="bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-9 px-5 text-sm font-medium shadow-sm shadow-[#1E50A2]/30"
               onClick={onUpload}
               disabled={uploading || !file}
             >
@@ -2884,7 +2884,7 @@ function StudentFeeLoginPanel({
   return (
     <div className="rounded-xl border border-gray-200 bg-gray-50/70 p-4 space-y-3">
       <div className="flex items-center gap-2">
-        <KeyRound className="h-4 w-4 text-[#F26522]" />
+        <KeyRound className="h-4 w-4 text-[#1E50A2]" />
         <h4 className="text-sm font-semibold text-gray-900">Fees &amp; Login</h4>
       </div>
       <div className="flex items-center gap-2 flex-wrap text-xs">
@@ -2915,7 +2915,7 @@ function StudentFeeLoginPanel({
               <span className="text-gray-500">Password</span>
               <span className="flex items-center gap-2">
                 <span className="font-mono font-bold text-gray-900">{showPwd ? (pwd ?? 'loading…') : '••••••••'}</span>
-                <button onClick={() => setShowPwd((s) => !s)} className="text-[#F26522] hover:underline inline-flex items-center gap-1">
+                <button onClick={() => setShowPwd((s) => !s)} className="text-[#1E50A2] hover:underline inline-flex items-center gap-1">
                   <Eye className="h-3.5 w-3.5" />{showPwd ? 'Hide' : 'Show'}
                 </button>
               </span>
@@ -2954,7 +2954,7 @@ function StudentFeeLoginPanel({
               <button
                 onClick={() => issueLogin()}
                 disabled={busy}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#F26522] hover:bg-[#D4541E] text-white px-3 py-2 text-xs font-semibold h-10 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#1E50A2] hover:bg-[#163C7C] text-white px-3 py-2 text-xs font-semibold h-10 disabled:opacity-60"
               >
                 {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <KeyRound className="h-3.5 w-3.5" />}
                 Provide Login
@@ -3153,7 +3153,7 @@ function EditStudentSheet({
               value={form.address}
               onChange={(e) => set('address', e.target.value)}
               rows={2}
-              className="rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12"
+              className="rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12"
             />
           </Field>
 
@@ -3171,7 +3171,7 @@ function EditStudentSheet({
               Cancel
             </Button>
             <Button
-              className="bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-9 px-4 text-sm font-medium flex-1"
+              className="bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-9 px-4 text-sm font-medium flex-1"
               onClick={save}
               disabled={saving}
             >

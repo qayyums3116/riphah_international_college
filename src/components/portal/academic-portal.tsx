@@ -1,7 +1,7 @@
 'use client';
 
 // ============================================================================
-// Concordia College — Academic Office Portal (WEB-ACADEMIC-1 rewrite)
+// Riphah International College — Academic Office Portal (WEB-ACADEMIC-1 rewrite)
 //
 // Six modules (router at the bottom):
 //   1. academic-overview    → Dashboard with KPIs + recharts analytics
@@ -23,7 +23,7 @@
 //                             student results table with per-row PDF download
 //                             + print.
 //
-// Design language: Concordia orange (#F26522) accent on a clean gray/white
+// Design language: Riphah blue (#1E50A2) accent on a clean gray/white
 // base. shadcn/ui components, framer-motion entrance animations. Uses the
 // shared concordia-hierarchy + concordia-charts components.
 // ============================================================================
@@ -122,7 +122,7 @@ function PageHeader({ title, subtitle, action }: { title: string; subtitle?: str
   return (
     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
       <div className="min-w-0">
-        <div className="h-0.5 w-8 bg-[#F26522] mb-3" />
+        <div className="h-0.5 w-8 bg-[#1E50A2] mb-3" />
         <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{title}</h1>
         {subtitle && <p className="text-sm text-gray-500 mt-1">{subtitle}</p>}
       </div>
@@ -135,8 +135,8 @@ function StatCard({ icon: Icon, label, value, sub }: { icon: any; label: string;
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-3 sm:p-4 transition-all hover:shadow-md hover:border-gray-300 hover:-translate-y-0.5 active:scale-[0.98] group min-h-[88px] sm:min-h-[104px] flex flex-col justify-between">
       <div className="flex items-start justify-between">
-        <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-[#FFF4ED] grid place-items-center shrink-0 group-hover:bg-[#F26522] transition-colors">
-          <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#F26522] group-hover:text-white transition-colors" />
+        <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-[#FFF4ED] grid place-items-center shrink-0 group-hover:bg-[#1E50A2] transition-colors">
+          <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#1E50A2] group-hover:text-white transition-colors" />
         </div>
       </div>
       <div className="min-w-0 mt-1.5">
@@ -190,7 +190,7 @@ function Field({ label, required, children }: { label?: string; required?: boole
     <div>
       <Label className="text-xs font-semibold text-gray-700 mb-1.5 block">
         {label}
-        {required && <span className="text-[#F26522] ml-0.5">*</span>}
+        {required && <span className="text-[#1E50A2] ml-0.5">*</span>}
       </Label>
       {children}
     </div>
@@ -203,7 +203,7 @@ function CopyButton({ text }: { text: string }) {
     <button
       type="button"
       onClick={() => { try { navigator.clipboard?.writeText(text); } catch {} setCopied(true); setTimeout(() => setCopied(false), 1500); }}
-      className="inline-flex items-center gap-1 text-[11px] text-gray-500 hover:text-[#F26522] font-medium"
+      className="inline-flex items-center gap-1 text-[11px] text-gray-500 hover:text-[#1E50A2] font-medium"
     >
       {copied ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
       {copied ? 'Copied' : 'Copy'}
@@ -211,8 +211,8 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-const inputCls = 'h-10 rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12';
-const btnPrimary = 'bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-9 px-4 text-sm font-medium inline-flex items-center gap-1.5 transition-colors disabled:opacity-60';
+const inputCls = 'h-10 rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12';
+const btnPrimary = 'bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-9 px-4 text-sm font-medium inline-flex items-center gap-1.5 transition-colors disabled:opacity-60';
 const btnSecondary = 'border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 rounded-lg h-9 px-4 text-sm font-medium inline-flex items-center gap-1.5 transition-colors';
 const btnGhost = 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg h-9 px-3 text-sm font-medium inline-flex items-center gap-1.5 transition-colors';
 
@@ -311,7 +311,7 @@ function AcademicOverview({ user }: { user: any }) {
         action={
           <button
             onClick={() => setImportOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#F26522] hover:bg-[#D4541E] text-white px-4 py-2 text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#1E50A2] hover:bg-[#163C7C] text-white px-4 py-2 text-sm font-semibold transition-colors"
           >
             <FileSpreadsheet className="h-4 w-4" />
             Import Students from Excel
@@ -368,7 +368,7 @@ function AcademicOverview({ user }: { user: any }) {
                 Add a new class or section to the academic structure
               </div>
             </div>
-            <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#F26522] transition-colors">
+            <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#1E50A2] transition-colors">
               <BookOpen className="h-4 w-4 text-amber-700 group-hover:text-white transition-colors" />
             </div>
           </div>
@@ -390,7 +390,7 @@ function AcademicOverview({ user }: { user: any }) {
                 Register a new faculty member and assign subjects
               </div>
             </div>
-            <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#F26522] transition-colors">
+            <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#1E50A2] transition-colors">
               <UserPlus className="h-4 w-4 text-amber-700 group-hover:text-white transition-colors" />
             </div>
           </div>
@@ -412,7 +412,7 @@ function AcademicOverview({ user }: { user: any }) {
                 Schedule a new exam and build its date sheet
               </div>
             </div>
-            <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#F26522] transition-colors">
+            <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#1E50A2] transition-colors">
               <CalendarPlus className="h-4 w-4 text-amber-700 group-hover:text-white transition-colors" />
             </div>
           </div>
@@ -423,7 +423,7 @@ function AcademicOverview({ user }: { user: any }) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <ChartCard
           title="Students per Program"
-          subtitle="Enrollment across the 6 Concordia departments"
+          subtitle="Enrollment across the 6 Riphah departments"
           className="lg:col-span-2"
         >
           {loading ? (
@@ -553,7 +553,7 @@ function AnnouncementsView({ user }: { user: any }) {
             <Input value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Monthly Test 1 Schedule" className={inputCls} />
           </Field>
           <Field label="Message" required>
-            <Textarea value={msg} onChange={e => setMsg(e.target.value)} placeholder="Write your announcement…" rows={3} className="w-full rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12 resize-none" />
+            <Textarea value={msg} onChange={e => setMsg(e.target.value)} placeholder="Write your announcement…" rows={3} className="w-full rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12 resize-none" />
           </Field>
           <div className="space-y-1.5">
             <div className="flex items-center gap-3 flex-wrap">
@@ -567,7 +567,7 @@ function AnnouncementsView({ user }: { user: any }) {
                   <SelectItem value="admin">Admins</SelectItem>
                 </SelectContent>
               </Select>
-              <Button onClick={submit} disabled={saving} className="ml-auto bg-[#F26522] hover:bg-[#D4541E] text-white h-9">
+              <Button onClick={submit} disabled={saving} className="ml-auto bg-[#1E50A2] hover:bg-[#163C7C] text-white h-9">
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Megaphone className="h-4 w-4" />}
                 Publish
               </Button>
@@ -821,12 +821,12 @@ function ClassesAndTeachersView({ user }: { user: any }) {
       });
       return;
     }
-    const plannedEmail = teacherForm.email || `${rollNoTrim.toLowerCase()}@concordia.edu.pk`;
+    const plannedEmail = teacherForm.email || `${rollNoTrim.toLowerCase()}@riphah.edu.pk`;
     setSavingTeacher(true);
     try {
-      // Every teacher's first-time password is the same default (concordia1234);
+      // Every teacher's first-time password is the same default (riphah1234);
       // they change it on first login — matching how student logins work.
-      const password = teacherForm.password || 'concordia1234';
+      const password = teacherForm.password || 'riphah1234';
       await api.createPlatformUser({
         name: teacherForm.name,
         email: plannedEmail,
@@ -1186,11 +1186,11 @@ function ClassesAndTeachersView({ user }: { user: any }) {
               {bulkProgress && (
                 <div className="mt-3 rounded-lg border border-gray-200 bg-gray-50 p-3">
                   <div className="flex items-center gap-2 text-xs text-gray-700">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#F26522]" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#1E50A2]" />
                     <span>Creating {bulkProgress.current} of {bulkProgress.total}…</span>
                   </div>
                   <div className="mt-2 h-1.5 w-full rounded-full bg-gray-200 overflow-hidden">
-                    <div className="h-full bg-[#F26522] transition-all" style={{ width: `${(bulkProgress.current / bulkProgress.total) * 100}%` }} />
+                    <div className="h-full bg-[#1E50A2] transition-all" style={{ width: `${(bulkProgress.current / bulkProgress.total) * 100}%` }} />
                   </div>
                 </div>
               )}
@@ -1205,7 +1205,7 @@ function ClassesAndTeachersView({ user }: { user: any }) {
           title="All Teachers"
           desc="View, edit or delete a teacher, or assign their courses & sections."
           action={
-            <button onClick={load} disabled={loading} className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-[#F26522] font-medium disabled:opacity-60">
+            <button onClick={load} disabled={loading} className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-[#1E50A2] font-medium disabled:opacity-60">
               <Loader2 className={cn('h-3.5 w-3.5', loading && 'animate-spin')} /> Refresh
             </button>
           }
@@ -1245,10 +1245,10 @@ function ClassesAndTeachersView({ user }: { user: any }) {
                       <TableCell className="text-sm text-gray-700 text-center tabular-nums">{aCount}</TableCell>
                       <TableCell className="text-right">
                         <div className="inline-flex items-center gap-1">
-                          <Button size="sm" className="h-8 px-2.5 text-xs bg-[#F26522] hover:bg-[#D4541E] text-white" onClick={() => { setAssignForm({ program: DEPARTMENTS[0], part: '1', section: '', course: '', incharge: false }); setAssignTarget(t); }}>
+                          <Button size="sm" className="h-8 px-2.5 text-xs bg-[#1E50A2] hover:bg-[#163C7C] text-white" onClick={() => { setAssignForm({ program: DEPARTMENTS[0], part: '1', section: '', course: '', incharge: false }); setAssignTarget(t); }}>
                             <BookOpen className="h-3.5 w-3.5 mr-1" /> Assign Course
                           </Button>
-                          <button onClick={() => setViewTarget(t)} className="h-8 px-2 text-xs text-gray-600 hover:text-[#F26522] hover:bg-orange-50 rounded inline-flex items-center gap-1">
+                          <button onClick={() => setViewTarget(t)} className="h-8 px-2 text-xs text-gray-600 hover:text-[#1E50A2] hover:bg-orange-50 rounded inline-flex items-center gap-1">
                             <ClipboardList className="h-3.5 w-3.5" /> View
                           </button>
                           <button onClick={() => openEditTeacher(t)} className="h-8 px-2 text-xs text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded inline-flex items-center gap-1">
@@ -1274,7 +1274,7 @@ function ClassesAndTeachersView({ user }: { user: any }) {
           <SheetHeader>
             <SheetTitle className="text-base font-semibold text-gray-900">Add Teacher</SheetTitle>
             <SheetDescription className="text-sm text-gray-500">
-              Default password is <span className="font-semibold">concordia1234</span> — the teacher changes it on first login. Assign courses & sections after creating.
+              Default password is <span className="font-semibold">riphah1234</span> — the teacher changes it on first login. Assign courses & sections after creating.
             </SheetDescription>
           </SheetHeader>
           <div className="px-4 pb-6 space-y-4">
@@ -1293,7 +1293,7 @@ function ClassesAndTeachersView({ user }: { user: any }) {
               </Field>
             </div>
             <Field label="Password (optional)">
-              <Input value={teacherForm.password} onChange={(e) => setTeacherForm({ ...teacherForm, password: e.target.value })} className={inputCls} placeholder="Defaults to concordia1234" />
+              <Input value={teacherForm.password} onChange={(e) => setTeacherForm({ ...teacherForm, password: e.target.value })} className={inputCls} placeholder="Defaults to riphah1234" />
             </Field>
             <div className="flex gap-2 pt-1">
               <button onClick={submitTeacher} disabled={savingTeacher} className={cn(btnPrimary, 'flex-1 h-10 justify-center')}>
@@ -1344,7 +1344,7 @@ function ClassesAndTeachersView({ user }: { user: any }) {
               </Field>
             </div>
             <label className="flex items-start gap-2.5 cursor-pointer rounded-lg border border-gray-200 bg-gray-50 p-3">
-              <input type="checkbox" checked={assignForm.incharge} onChange={(e) => setAssignForm((f) => ({ ...f, incharge: e.target.checked }))} className="h-4 w-4 mt-0.5 accent-[#F26522]" />
+              <input type="checkbox" checked={assignForm.incharge} onChange={(e) => setAssignForm((f) => ({ ...f, incharge: e.target.checked }))} className="h-4 w-4 mt-0.5 accent-[#1E50A2]" />
               <span className="text-xs text-gray-600">
                 <span className="font-semibold text-gray-900">This teacher is the In-charge of this section.</span> Only section in-charges can mark attendance for it.
               </span>
@@ -1452,7 +1452,7 @@ function ClassesAndTeachersView({ user }: { user: any }) {
                           </div>
                         ))}
                         {enrolled.length > 20 && (
-                          <button onClick={() => setShowAllStudents((v) => !v)} className="mt-2 w-full text-center text-xs text-[#F26522] hover:underline font-medium py-1">
+                          <button onClick={() => setShowAllStudents((v) => !v)} className="mt-2 w-full text-center text-xs text-[#1E50A2] hover:underline font-medium py-1">
                             {showAllStudents ? 'Show less' : `View all ${enrolled.length}`}
                           </button>
                         )}
@@ -1537,7 +1537,7 @@ function ClassesAndTeachersView({ user }: { user: any }) {
                                         {unassignedCourses.map((cc) => {
                                           const checked = extraCourseIds.includes(cc.id);
                                           return (
-                                            <label key={cc.id} className={cn('flex items-center gap-2 rounded border px-2 py-1.5 cursor-pointer transition-colors', checked ? 'border-[#F26522] bg-white' : 'border-gray-200 bg-white hover:bg-gray-50')}>
+                                            <label key={cc.id} className={cn('flex items-center gap-2 rounded border px-2 py-1.5 cursor-pointer transition-colors', checked ? 'border-[#1E50A2] bg-white' : 'border-gray-200 bg-white hover:bg-gray-50')}>
                                               <Checkbox
                                                 checked={checked}
                                                 onCheckedChange={(v) => {
@@ -1563,7 +1563,7 @@ function ClassesAndTeachersView({ user }: { user: any }) {
                                 <button
                                   onClick={() => { setAddClassTeacherId(t.id); setExtraCourseIds([]); }}
                                   disabled={classCourses.length === 0}
-                                  className="mt-2 h-6 px-2 text-[10px] font-medium text-[#F26522] hover:bg-orange-50 border border-orange-200 rounded inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
+                                  className="mt-2 h-6 px-2 text-[10px] font-medium text-[#1E50A2] hover:bg-orange-50 border border-orange-200 rounded inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
                                 >
                                   <Plus className="h-3 w-3" /> Add courses
                                 </button>
@@ -1577,7 +1577,7 @@ function ClassesAndTeachersView({ user }: { user: any }) {
                     {/* Assign NEW teacher — now requires course selection */}
                     <div className="mt-3 rounded-md border border-gray-200 bg-gray-50/50 p-3">
                       <div className="flex items-center gap-2 mb-2">
-                        <UserPlus className="h-3.5 w-3.5 text-[#F26522]" />
+                        <UserPlus className="h-3.5 w-3.5 text-[#1E50A2]" />
                         <span className="text-xs font-semibold text-gray-700">Assign Teacher</span>
                       </div>
                       {(() => {
@@ -1611,7 +1611,7 @@ function ClassesAndTeachersView({ user }: { user: any }) {
                                 {classCourses.map((cc) => {
                                   const checked = assignCourseIds.includes(cc.id);
                                   return (
-                                    <label key={cc.id} className={cn('flex items-center gap-2 rounded border px-2 py-1.5 cursor-pointer transition-colors', checked ? 'border-[#F26522] bg-white' : 'border-gray-200 bg-white hover:bg-gray-50')}>
+                                    <label key={cc.id} className={cn('flex items-center gap-2 rounded border px-2 py-1.5 cursor-pointer transition-colors', checked ? 'border-[#1E50A2] bg-white' : 'border-gray-200 bg-white hover:bg-gray-50')}>
                                       <Checkbox
                                         checked={checked}
                                         onCheckedChange={(v) => {
@@ -2007,7 +2007,7 @@ function TimetableView({ user, classes, teachers }: { user: any; classes: any[];
       <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} className="space-y-4">
         <div>
           <h2 className="text-sm font-semibold text-gray-900">Select a Department</h2>
-          <p className="text-xs text-gray-500 mt-0.5">Browse the 6 Concordia departments to drill into their class timetables.</p>
+          <p className="text-xs text-gray-500 mt-0.5">Browse the 6 Riphah departments to drill into their class timetables.</p>
         </div>
         <DeptCardGrid onSelect={handleSelectDept} />
       </motion.div>
@@ -2156,7 +2156,7 @@ function TimetableView({ user, classes, teachers }: { user: any; classes: any[];
                   </div>
                 ))}
                 {!editingId && (
-                  <button onClick={addPair} className="text-sm text-[#F26522] hover:underline inline-flex items-center gap-1 mt-1">
+                  <button onClick={addPair} className="text-sm text-[#1E50A2] hover:underline inline-flex items-center gap-1 mt-1">
                     <Plus className="h-3.5 w-3.5" /> Add another subject &amp; teacher
                   </button>
                 )}
@@ -2215,9 +2215,9 @@ function TimetableView({ user, classes, teachers }: { user: any; classes: any[];
                                 {es.length > 0 ? (
                                   <div className="space-y-1.5">
                                     {es.map((e) => (
-                                      <div key={e.id} className="group relative rounded-lg border border-gray-200 bg-gradient-to-br from-orange-50/60 to-white p-2.5 pr-7 hover:border-[#F26522]/40 transition-colors">
+                                      <div key={e.id} className="group relative rounded-lg border border-gray-200 bg-gradient-to-br from-orange-50/60 to-white p-2.5 pr-7 hover:border-[#1E50A2]/40 transition-colors">
                                         <div className="absolute top-1.5 right-1.5 flex flex-col gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                                          <button onClick={() => editEntry(e)} title="Edit" className="h-5 w-5 grid place-items-center text-gray-400 hover:text-[#F26522] rounded"><Pencil className="h-3 w-3" /></button>
+                                          <button onClick={() => editEntry(e)} title="Edit" className="h-5 w-5 grid place-items-center text-gray-400 hover:text-[#1E50A2] rounded"><Pencil className="h-3 w-3" /></button>
                                           <button onClick={() => removeEntry(e)} disabled={deletingId === e.id} title="Delete" className="h-5 w-5 grid place-items-center text-gray-400 hover:text-rose-600 rounded">{deletingId === e.id ? <Loader2 className="h-3 w-3 animate-spin" /> : <Trash2 className="h-3 w-3" />}</button>
                                         </div>
                                         <div className="text-sm font-semibold text-gray-900 leading-tight">{e.subject || '—'}</div>
@@ -2228,14 +2228,14 @@ function TimetableView({ user, classes, teachers }: { user: any; classes: any[];
                                     ))}
                                     {/* Split the period — add a parallel subject */}
                                     <button onClick={() => openAdd(d, p)} title="Add another subject in this period"
-                                      className="w-full rounded-lg border border-dashed border-gray-200 text-[10px] text-gray-400 hover:text-[#F26522] hover:border-[#F26522]/40 py-1 inline-flex items-center justify-center gap-1">
+                                      className="w-full rounded-lg border border-dashed border-gray-200 text-[10px] text-gray-400 hover:text-[#1E50A2] hover:border-[#1E50A2]/40 py-1 inline-flex items-center justify-center gap-1">
                                       <Plus className="h-3 w-3" /> Split
                                     </button>
                                   </div>
                                 ) : (
                                   <button
                                     onClick={() => openAdd(d, p)}
-                                    className="w-full h-full min-h-[52px] rounded-lg border border-dashed border-gray-200 text-gray-300 hover:text-[#F26522] hover:border-[#F26522]/40 grid place-items-center"
+                                    className="w-full h-full min-h-[52px] rounded-lg border border-dashed border-gray-200 text-gray-300 hover:text-[#1E50A2] hover:border-[#1E50A2]/40 grid place-items-center"
                                     title={`Add ${d} P${p}`}
                                   >
                                     <Plus className="h-3.5 w-3.5" />
@@ -2263,7 +2263,7 @@ function TimetableView({ user, classes, teachers }: { user: any; classes: any[];
                       {dayEntries.map((e, i) => (
                         <div key={e.id || i} className="group relative rounded-lg border border-gray-200 bg-white p-3 pr-16 hover:border-gray-300 transition-colors">
                           <div className="absolute top-2 right-2 flex items-center gap-0.5">
-                            <button onClick={() => editEntry(e)} aria-label="Edit entry" className="h-6 w-6 inline-flex items-center justify-center text-gray-300 hover:text-[#F26522] hover:bg-orange-50 rounded">
+                            <button onClick={() => editEntry(e)} aria-label="Edit entry" className="h-6 w-6 inline-flex items-center justify-center text-gray-300 hover:text-[#1E50A2] hover:bg-orange-50 rounded">
                               <Pencil className="h-3.5 w-3.5" />
                             </button>
                             <button onClick={() => removeEntry(e)} disabled={deletingId === e.id} aria-label="Delete entry" className="h-6 w-6 inline-flex items-center justify-center text-gray-300 hover:text-rose-600 hover:bg-rose-50 rounded disabled:opacity-50">
@@ -2536,11 +2536,11 @@ function ExamsAndDateSheetsView({ user }: { user: any }) {
               const isConfirming = confirmDeleteExam === ex.id;
               const sheet = existingSheets[ex.id];
               return (
-                <div key={ex.id} className="group relative rounded-xl border border-gray-200 bg-white p-5 transition-all hover:border-[#F26522]/40 hover:shadow-sm flex flex-col">
-                  <div className="absolute left-0 top-4 bottom-4 w-1 rounded-r bg-[#F26522]/60 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div key={ex.id} className="group relative rounded-xl border border-gray-200 bg-white p-5 transition-all hover:border-[#1E50A2]/40 hover:shadow-sm flex flex-col">
+                  <div className="absolute left-0 top-4 bottom-4 w-1 rounded-r bg-[#1E50A2]/60 opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="flex items-start justify-between gap-2">
-                    <div className="h-10 w-10 rounded-lg bg-[#F26522]/10 grid place-items-center shrink-0">
-                      <FileText className="h-5 w-5 text-[#F26522]" />
+                    <div className="h-10 w-10 rounded-lg bg-[#1E50A2]/10 grid place-items-center shrink-0">
+                      <FileText className="h-5 w-5 text-[#1E50A2]" />
                     </div>
                     <span className="inline-flex items-center rounded-md border bg-gray-50 text-gray-600 border-gray-200 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
                       {ex.type || 'Exam'}
@@ -2552,7 +2552,7 @@ function ExamsAndDateSheetsView({ user }: { user: any }) {
                   </p>
 
                   <div className="mt-4 pt-4 border-t border-gray-100 flex items-center gap-2">
-                    <button onClick={() => openBuilder(ex)} className="inline-flex items-center gap-1.5 rounded-lg bg-[#F26522] hover:bg-[#D4541E] text-white text-xs font-medium h-8 px-3 transition-colors">
+                    <button onClick={() => openBuilder(ex)} className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E50A2] hover:bg-[#163C7C] text-white text-xs font-medium h-8 px-3 transition-colors">
                       <CalendarPlus className="h-3.5 w-3.5" /> {sheet ? 'Edit Date Sheet' : 'Build Date Sheet'}
                     </button>
                     <button onClick={() => setConfirmDeleteExam(ex.id)} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white hover:bg-rose-50 hover:border-rose-200 hover:text-rose-600 text-gray-500 text-xs font-medium h-8 px-3 transition-colors">
@@ -2633,7 +2633,7 @@ function ExamsAndDateSheetsView({ user }: { user: any }) {
           </SheetHeader>
           <div className="px-4 pb-6 space-y-4">
             {/* Program selector — the date sheet is scoped to this program */}
-            <div className="rounded-lg border border-[#F26522]/30 bg-[#FFF7F2] p-3">
+            <div className="rounded-lg border border-[#1E50A2]/30 bg-[#FFF7F2] p-3">
               <Field label="Program (date sheet is for this department)" required>
                 <Select value={builderProgram} onValueChange={changeBuilderProgram}>
                   <SelectTrigger className={cn(inputCls, 'h-10 bg-white')}><SelectValue /></SelectTrigger>
@@ -2894,8 +2894,8 @@ function ReportCardsView({ user, classes, students, teachers, exams }: { user: a
       const row = matrix[student.id] || {};
       const { obtained, total, pct, grade } = computeTotals(subjects, row);
       const doc = await buildReportCard({
-        instituteName: user?.instituteName || 'Concordia College',
-        branchName: user?.branchName || 'Main Campus',
+        instituteName: user?.instituteName || 'Riphah International College',
+        branchName: user?.branchName || 'Harbanspura Campus',
         docTitle: 'Result Card',
         docSubtitle: selectedExam,
         studentName: student.name,
@@ -2950,7 +2950,7 @@ function ReportCardsView({ user, classes, students, teachers, exams }: { user: a
       <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} className="space-y-4">
         <div>
           <h2 className="text-sm font-semibold text-gray-900">Select a Department</h2>
-          <p className="text-xs text-gray-500 mt-0.5">Browse the 6 Concordia departments to drill into their class result cards.</p>
+          <p className="text-xs text-gray-500 mt-0.5">Browse the 6 Riphah departments to drill into their class result cards.</p>
         </div>
         <DeptCardGrid onSelect={handleSelectDept} />
       </motion.div>

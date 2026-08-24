@@ -62,15 +62,15 @@ const stats = [
 const faqs = [
   {
     q: 'Is the app free to download?',
-    a: 'Yes — completely free. The Concordia College app is distributed directly via GitHub Releases with no cost, no ads, and no in-app purchases.',
+    a: 'Yes — completely free. The Riphah International College app is distributed directly via GitHub Releases with no cost, no ads, and no in-app purchases.',
   },
   {
     q: 'Will my login work on the app?',
-    a: 'Absolutely. The app uses the same login as the web portal. Your existing Concordia credentials work seamlessly — no separate sign-up needed.',
+    a: 'Absolutely. The app uses the same login as the web portal. Your existing Riphah credentials work seamlessly — no separate sign-up needed.',
   },
   {
     q: 'Is it available on iPhone?',
-    a: 'Apple doesn\'t allow APK-style sideloading, but iPhone/iPad users can add Concordia to their Home Screen from Safari. It opens full-screen like a native app — completely free, no App Store required.',
+    a: 'Apple doesn\'t allow APK-style sideloading, but iPhone/iPad users can add Riphah International College to their Home Screen from Safari. It opens full-screen like a native app — completely free, no App Store required.',
   },
   {
     q: 'How do updates work?',
@@ -78,7 +78,7 @@ const faqs = [
   },
   {
     q: 'Is my data secure?',
-    a: 'Yes. All data is encrypted in transit (HTTPS) and the app only communicates with the official Concordia College servers. No third-party trackers, no data selling.',
+    a: 'Yes. All data is encrypted in transit (HTTPS) and the app only communicates with the official Riphah International College servers. No third-party trackers, no data selling.',
   },
 ];
 
@@ -275,7 +275,7 @@ export default function DownloadPage() {
   }, [reduce]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#1A1A1A] antialiased selection:bg-[#F26522]/20 overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-white text-[#1A1A1A] antialiased selection:bg-[#1E50A2]/20 overflow-x-hidden">
       {/* ═══════════════════════════════════════════════════════════════
           STICKY HEADER — glass, minimal
       ═══════════════════════════════════════════════════════════════ */}
@@ -287,7 +287,7 @@ export default function DownloadPage() {
               href={GITHUB_RELEASES}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-gray-500 transition-colors hover:text-[#F26522]"
+              className="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-gray-500 transition-colors hover:text-[#1E50A2]"
             >
               <Star className="h-3.5 w-3.5" />
               Releases
@@ -312,13 +312,13 @@ export default function DownloadPage() {
         <div className="absolute inset-0 bg-gradient-to-br from-[#FFF8F2] via-white to-[#FFF4EC]" />
         <div className="pointer-events-none absolute inset-0 opacity-60"
           style={{
-            backgroundImage: 'radial-gradient(circle at 20% 20%, rgba(242,101,34,0.12) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(255,138,76,0.10) 0%, transparent 50%), radial-gradient(circle at 50% 100%, rgba(242,101,34,0.06) 0%, transparent 50%)',
+            backgroundImage: 'radial-gradient(circle at 20% 20%, rgba(30,80,162,0.12) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(255,138,76,0.10) 0%, transparent 50%), radial-gradient(circle at 50% 100%, rgba(30,80,162,0.06) 0%, transparent 50%)',
           }}
         />
         {/* Dot pattern */}
         <div className="pointer-events-none absolute inset-0 opacity-[0.35]"
           style={{
-            backgroundImage: 'radial-gradient(circle, rgba(242,101,34,0.08) 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(circle, rgba(30,80,162,0.08) 1px, transparent 1px)',
             backgroundSize: '28px 28px',
           }}
         />
@@ -328,7 +328,7 @@ export default function DownloadPage() {
             <motion.div
               animate={{ y: [0, -20, 0], x: [0, 10, 0] }}
               transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-              className="pointer-events-none absolute top-20 left-[10%] h-40 w-40 rounded-full bg-[#F26522]/20 blur-3xl"
+              className="pointer-events-none absolute top-20 left-[10%] h-40 w-40 rounded-full bg-[#1E50A2]/20 blur-3xl"
             />
             <motion.div
               animate={{ y: [0, 25, 0], x: [0, -15, 0] }}
@@ -349,12 +349,12 @@ export default function DownloadPage() {
                 transition={{ duration: 0.5 }}
                 className="flex justify-center lg:justify-start"
               >
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#F26522]/20 bg-white/80 backdrop-blur px-3.5 py-1.5 shadow-sm">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#1E50A2]/20 bg-white/80 backdrop-blur px-3.5 py-1.5 shadow-sm">
                   <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F26522] opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#F26522]" />
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1E50A2] opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#1E50A2]" />
                   </span>
-                  <span className="text-xs font-semibold uppercase tracking-wide text-[#D4541E]">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-[#163C7C]">
                     Latest Build · {apkVersion}
                   </span>
                 </div>
@@ -369,7 +369,7 @@ export default function DownloadPage() {
               >
                 Your college,
                 <br />
-                <span className="bg-gradient-to-r from-[#F26522] via-[#FF8A4C] to-[#F26522] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#1E50A2] via-[#FF8A4C] to-[#1E50A2] bg-clip-text text-transparent">
                   in your pocket.
                 </span>
               </motion.h1>
@@ -381,7 +381,7 @@ export default function DownloadPage() {
                 className="mt-4 text-base text-gray-600 sm:text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed"
               >
                 Admissions, academics, fees, attendance, and instant notifications —
-                one beautiful Android app for the entire Concordia community.
+                one beautiful Android app for the entire Riphah community.
               </motion.p>
 
               {/* CTA row */}
@@ -393,7 +393,7 @@ export default function DownloadPage() {
               >
                 <a
                   href={APK_DOWNLOAD_URL}
-                  className="group relative inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-[#F26522] px-7 py-4 text-base font-semibold text-white shadow-[0_12px_28px_-8px_rgba(242,101,34,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D4541E] hover:shadow-[0_16px_40px_-8px_rgba(242,101,34,0.6)]"
+                  className="group relative inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-[#1E50A2] px-7 py-4 text-base font-semibold text-white shadow-[0_12px_28px_-8px_rgba(30,80,162,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#163C7C] hover:shadow-[0_16px_40px_-8px_rgba(30,80,162,0.6)]"
                 >
                   <Download className="h-5 w-5" />
                   <span>{buttonLabel}</span>
@@ -403,7 +403,7 @@ export default function DownloadPage() {
                   href="#qr"
                   className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-gray-200 bg-white/80 backdrop-blur px-6 py-4 text-sm font-semibold text-gray-700 shadow-sm transition-all hover:border-gray-300 hover:bg-white"
                 >
-                  <QrCode className="h-4 w-4 text-[#F26522]" />
+                  <QrCode className="h-4 w-4 text-[#1E50A2]" />
                   Scan QR
                 </a>
               </motion.div>
@@ -441,12 +441,12 @@ export default function DownloadPage() {
             >
               {/* Glow behind phone */}
               <div className="pointer-events-none absolute inset-0 grid place-items-center">
-                <div className="h-80 w-80 rounded-full bg-[#F26522]/15 blur-3xl" />
+                <div className="h-80 w-80 rounded-full bg-[#1E50A2]/15 blur-3xl" />
               </div>
 
               {/* Phone frame */}
               <div className="relative">
-                <div className="relative h-[440px] w-[220px] rounded-[2.5rem] border-[6px] border-gray-900 bg-gray-900 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.4),0_0_0_2px_rgba(242,101,34,0.15)] overflow-hidden">
+                <div className="relative h-[440px] w-[220px] rounded-[2.5rem] border-[6px] border-gray-900 bg-gray-900 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.4),0_0_0_2px_rgba(30,80,162,0.15)] overflow-hidden">
                   {/* Notch */}
                   <div className="absolute left-1/2 top-0 z-30 h-5 w-24 -translate-x-1/2 rounded-b-2xl bg-gray-900" />
 
@@ -465,8 +465,8 @@ export default function DownloadPage() {
                     {/* App header bar */}
                     <div className="flex items-center justify-between px-3 py-1.5 border-b border-gray-100">
                       <div className="flex items-center gap-1">
-                        <div className="h-3.5 w-3.5 rounded bg-gradient-to-br from-[#F26522] to-[#D4541E]" />
-                        <span className="text-[7px] font-bold text-gray-900">CONCORDIA</span>
+                        <div className="h-3.5 w-3.5 rounded bg-gradient-to-br from-[#1E50A2] to-[#163C7C]" />
+                        <span className="text-[7px] font-bold text-gray-900">RIC</span>
                       </div>
                       <div className="h-3 w-3 rounded-full bg-gray-200" />
                     </div>
@@ -493,7 +493,7 @@ export default function DownloadPage() {
                         <button
                           key={i}
                           onClick={() => setActiveScreen(i)}
-                          className={`h-1.5 rounded-full transition-all ${i === activeScreen ? 'w-5 bg-[#F26522]' : 'w-1.5 bg-gray-200'}`}
+                          className={`h-1.5 rounded-full transition-all ${i === activeScreen ? 'w-5 bg-[#1E50A2]' : 'w-1.5 bg-gray-200'}`}
                         />
                       ))}
                     </div>
@@ -526,7 +526,7 @@ export default function DownloadPage() {
                 >
                   <div className="flex items-center gap-1.5">
                     <div className="grid place-items-center h-6 w-6 rounded-lg bg-orange-100">
-                      <CalendarCheck className="h-3 w-3 text-[#F26522]" />
+                      <CalendarCheck className="h-3 w-3 text-[#1E50A2]" />
                     </div>
                     <div>
                       <div className="text-[8px] font-bold text-gray-900 leading-tight">Attendance</div>
@@ -569,8 +569,8 @@ export default function DownloadPage() {
                 transition={{ duration: 0.4, delay: i * 0.08 }}
                 className="text-center"
               >
-                <div className="inline-grid place-items-center h-9 w-9 rounded-xl bg-[#FFF0E8] mb-2">
-                  <s.icon className="h-4 w-4 text-[#F26522]" />
+                <div className="inline-grid place-items-center h-9 w-9 rounded-xl bg-[#EAF1FB] mb-2">
+                  <s.icon className="h-4 w-4 text-[#1E50A2]" />
                 </div>
                 <div className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">{s.value}</div>
                 <div className="text-xs text-gray-500 mt-0.5">{s.label}</div>
@@ -586,7 +586,7 @@ export default function DownloadPage() {
       <section className="bg-gradient-to-b from-white to-[#FFF8F2]">
         <div className="mx-auto max-w-5xl px-5 sm:px-8 py-14 sm:py-20">
           <div className="text-center max-w-xl mx-auto mb-10 sm:mb-12">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#F26522]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#1E50A2]">
               Everything you need
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
@@ -605,7 +605,7 @@ export default function DownloadPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.4, delay: i * 0.06 }}
-                className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all hover:shadow-xl hover:-translate-y-1 hover:border-[#F26522]/20"
+                className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all hover:shadow-xl hover:-translate-y-1 hover:border-[#1E50A2]/20"
               >
                 {/* Hover gradient sheen */}
                 <div className={`pointer-events-none absolute -top-12 -right-12 h-24 w-24 rounded-full bg-gradient-to-br ${h.color} opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-20`} />
@@ -626,7 +626,7 @@ export default function DownloadPage() {
       ═══════════════════════════════════════════════════════════════ */}
       <section id="qr" className="bg-[#FFF8F2] relative overflow-hidden">
         {/* Decorative blobs */}
-        <div className="pointer-events-none absolute top-0 right-0 h-64 w-64 rounded-full bg-[#F26522]/8 blur-3xl" />
+        <div className="pointer-events-none absolute top-0 right-0 h-64 w-64 rounded-full bg-[#1E50A2]/8 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-amber-300/10 blur-3xl" />
 
         <div className="relative mx-auto max-w-4xl px-5 sm:px-8 py-14 sm:py-20">
@@ -638,15 +638,15 @@ export default function DownloadPage() {
             className="relative overflow-hidden rounded-3xl bg-white border border-gray-100 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.12)]"
           >
             {/* Top accent bar */}
-            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#F26522] via-[#FF8A4C] to-[#F26522]" />
+            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#1E50A2] via-[#FF8A4C] to-[#1E50A2]" />
 
             <div className="grid md:grid-cols-2 gap-0">
               {/* LEFT — QR code */}
               <div className="flex flex-col items-center justify-center p-8 sm:p-10 border-b md:border-b-0 md:border-r border-gray-100">
                 <div className="text-center mb-5">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0E8] px-3 py-1 mb-3">
-                    <QrCode className="h-3 w-3 text-[#F26522]" />
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#D4541E]">Scan to install</span>
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF1FB] px-3 py-1 mb-3">
+                    <QrCode className="h-3 w-3 text-[#1E50A2]" />
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[#163C7C]">Scan to install</span>
                   </div>
                   <p className="text-sm text-gray-500 max-w-[200px]">
                     Point your phone camera at the code to download instantly
@@ -655,17 +655,17 @@ export default function DownloadPage() {
 
                 <div className="relative p-4 bg-white rounded-2xl border-2 border-gray-100 shadow-sm">
                   {/* Corner brackets */}
-                  <div className="absolute -top-1 -left-1 h-4 w-4 border-t-2 border-l-2 border-[#F26522] rounded-tl-lg" />
-                  <div className="absolute -top-1 -right-1 h-4 w-4 border-t-2 border-r-2 border-[#F26522] rounded-tr-lg" />
-                  <div className="absolute -bottom-1 -left-1 h-4 w-4 border-b-2 border-l-2 border-[#F26522] rounded-bl-lg" />
-                  <div className="absolute -bottom-1 -right-1 h-4 w-4 border-b-2 border-r-2 border-[#F26522] rounded-br-lg" />
+                  <div className="absolute -top-1 -left-1 h-4 w-4 border-t-2 border-l-2 border-[#1E50A2] rounded-tl-lg" />
+                  <div className="absolute -top-1 -right-1 h-4 w-4 border-t-2 border-r-2 border-[#1E50A2] rounded-tr-lg" />
+                  <div className="absolute -bottom-1 -left-1 h-4 w-4 border-b-2 border-l-2 border-[#1E50A2] rounded-bl-lg" />
+                  <div className="absolute -bottom-1 -right-1 h-4 w-4 border-b-2 border-r-2 border-[#1E50A2] rounded-br-lg" />
 
                   {/* Scan line */}
                   {!reduce && (
                     <motion.div
                       animate={{ top: ['10%', '90%', '10%'] }}
                       transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-                      className="pointer-events-none absolute left-4 right-4 h-0.5 bg-gradient-to-r from-transparent via-[#F26522] to-transparent rounded-full z-10"
+                      className="pointer-events-none absolute left-4 right-4 h-0.5 bg-gradient-to-r from-transparent via-[#1E50A2] to-transparent rounded-full z-10"
                     />
                   )}
 
@@ -695,11 +695,11 @@ export default function DownloadPage() {
               <div className="flex flex-col justify-center p-8 sm:p-10 bg-gradient-to-br from-gray-50/50 to-white">
                 <div className="mb-5">
                   <div className="flex items-center gap-2 mb-2">
-                    <div className="relative h-12 w-12 overflow-hidden rounded-[22%] bg-[#F26522] shadow-lg ring-1 ring-black/5 shrink-0">
-                      <Image src="/app-icon-512.png" alt="Concordia app icon" fill className="object-cover" />
+                    <div className="relative h-12 w-12 overflow-hidden rounded-[22%] bg-[#1E50A2] shadow-lg ring-1 ring-black/5 shrink-0">
+                      <Image src="/app-icon-512.png" alt="Riphah app icon" fill className="object-cover" />
                     </div>
                     <div>
-                      <div className="text-base font-bold text-gray-900">Concordia College</div>
+                      <div className="text-base font-bold text-gray-900">Riphah International College</div>
                       <div className="text-xs text-gray-500">Management Portal</div>
                     </div>
                   </div>
@@ -718,7 +718,7 @@ export default function DownloadPage() {
 
                 <a
                   href={APK_DOWNLOAD_URL}
-                  className="group relative inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#F26522] px-6 py-4 text-base font-semibold text-white shadow-[0_12px_28px_-8px_rgba(242,101,34,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D4541E] hover:shadow-[0_16px_36px_-8px_rgba(242,101,34,0.6)]"
+                  className="group relative inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#1E50A2] px-6 py-4 text-base font-semibold text-white shadow-[0_12px_28px_-8px_rgba(30,80,162,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#163C7C] hover:shadow-[0_16px_36px_-8px_rgba(30,80,162,0.6)]"
                 >
                   <Download className="h-5 w-5" />
                   <span>{buttonLabel}</span>
@@ -744,7 +744,7 @@ export default function DownloadPage() {
                   href={GITHUB_RELEASES}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center justify-center gap-1 text-xs text-gray-400 hover:text-[#F26522] transition-colors"
+                  className="mt-4 inline-flex items-center justify-center gap-1 text-xs text-gray-400 hover:text-[#1E50A2] transition-colors"
                 >
                   View all releases <ChevronRight className="h-3 w-3" />
                 </a>
@@ -776,7 +776,7 @@ export default function DownloadPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.1 }}
               className={`mt-6 rounded-2xl border p-5 ${
-                isIos ? 'border-[#F26522]/40 bg-[#FFF7F2]' : 'border-gray-200 bg-white/60'
+                isIos ? 'border-[#1E50A2]/40 bg-[#FFF7F2]' : 'border-gray-200 bg-white/60'
               }`}
             >
               <div className="flex items-start gap-3">
@@ -788,20 +788,20 @@ export default function DownloadPage() {
                     {isIos ? "You're on iPhone / iPad" : 'On iPhone or iPad?'} — install free, no App Store
                   </p>
                   <p className="text-xs text-gray-500 mt-1">
-                    Apple doesn&rsquo;t allow APK-style installs, but you can add Concordia to your
+                    Apple doesn&rsquo;t allow APK-style installs, but you can add Riphah International College to your
                     Home Screen from Safari — it opens full-screen like a real app, completely free.
                   </p>
                   <ol className="mt-3 space-y-2 text-xs text-gray-700">
                     <li className="flex items-center gap-2">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F26522] text-white text-[10px] font-bold">1</span>
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1E50A2] text-white text-[10px] font-bold">1</span>
                       Open <span className="font-semibold">concordia-colleges.vercel.app</span> in <span className="font-semibold">Safari</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F26522] text-white text-[10px] font-bold">2</span>
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1E50A2] text-white text-[10px] font-bold">2</span>
                       Tap the <span className="inline-flex items-center gap-1 font-semibold"><Share2 className="h-3.5 w-3.5" /> Share</span> button
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F26522] text-white text-[10px] font-bold">3</span>
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1E50A2] text-white text-[10px] font-bold">3</span>
                       Choose <span className="inline-flex items-center gap-1 font-semibold"><Plus className="h-3.5 w-3.5" /> Add to Home Screen</span>
                     </li>
                   </ol>
@@ -826,7 +826,7 @@ export default function DownloadPage() {
       <section className="bg-white flex-1">
         <div className="mx-auto max-w-5xl px-5 sm:px-8 py-14 sm:py-20">
           <div className="text-center max-w-xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#F26522]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#1E50A2]">
               {mounted && isAndroid ? 'How to update' : 'How to install'}
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
@@ -841,7 +841,7 @@ export default function DownloadPage() {
 
           <div className="mt-12 relative grid gap-8 md:grid-cols-3">
             {/* Connecting line */}
-            <div className="pointer-events-none absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-[#F26522]/30 to-transparent md:block" />
+            <div className="pointer-events-none absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-[#1E50A2]/30 to-transparent md:block" />
 
             {[
               {
@@ -864,7 +864,7 @@ export default function DownloadPage() {
                 n: 3,
                 title: 'Sign in',
                 desc: mounted && isAndroid
-                  ? 'Open Concordia College — your previous login is preserved.'
+                  ? 'Open Riphah International College — your previous login is preserved.'
                   : 'Open the app and sign in with your existing portal credentials.',
                 icon: CheckCircle2,
               },
@@ -878,10 +878,10 @@ export default function DownloadPage() {
                 className="relative text-center"
               >
                 <div className="relative mx-auto inline-flex">
-                  <div className="grid place-items-center h-14 w-14 rounded-2xl bg-white border border-gray-100 shadow-md transition-all hover:shadow-lg hover:border-[#F26522]/30">
-                    <s.icon className="h-5 w-5 text-[#F26522]" strokeWidth={2} />
+                  <div className="grid place-items-center h-14 w-14 rounded-2xl bg-white border border-gray-100 shadow-md transition-all hover:shadow-lg hover:border-[#1E50A2]/30">
+                    <s.icon className="h-5 w-5 text-[#1E50A2]" strokeWidth={2} />
                   </div>
-                  <span className="absolute -top-1 -right-1 grid place-items-center h-5 w-5 rounded-full bg-[#F26522] text-[11px] font-bold text-white ring-2 ring-white">
+                  <span className="absolute -top-1 -right-1 grid place-items-center h-5 w-5 rounded-full bg-[#1E50A2] text-[11px] font-bold text-white ring-2 ring-white">
                     {s.n}
                   </span>
                 </div>
@@ -901,7 +901,7 @@ export default function DownloadPage() {
       <section className="bg-gradient-to-b from-white to-[#FFF8F2]">
         <div className="mx-auto max-w-3xl px-5 sm:px-8 py-14 sm:py-20">
           <div className="text-center mb-10">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#F26522]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#1E50A2]">
               Questions?
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
@@ -955,7 +955,7 @@ export default function DownloadPage() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F26522] via-[#D4541E] to-[#B8431A] px-6 py-12 sm:px-12 sm:py-16 text-center shadow-2xl"
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1E50A2] via-[#163C7C] to-[#B8431A] px-6 py-12 sm:px-12 sm:py-16 text-center shadow-2xl"
           >
             {/* Decorative pattern */}
             <div className="pointer-events-none absolute inset-0 opacity-10"
@@ -973,12 +973,12 @@ export default function DownloadPage() {
                 Ready to get started?
               </h2>
               <p className="mt-2 text-sm sm:text-base text-white/80 max-w-md mx-auto">
-                Download the Concordia College app now and carry your campus with you — anywhere, anytime.
+                Download the Riphah International College app now and carry your campus with you — anywhere, anytime.
               </p>
               <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a
                   href={APK_DOWNLOAD_URL}
-                  className="group inline-flex items-center justify-center gap-2.5 rounded-2xl bg-white px-8 py-4 text-base font-bold text-[#F26522] shadow-xl transition-all hover:-translate-y-0.5 hover:shadow-2xl"
+                  className="group inline-flex items-center justify-center gap-2.5 rounded-2xl bg-white px-8 py-4 text-base font-bold text-[#1E50A2] shadow-xl transition-all hover:-translate-y-0.5 hover:shadow-2xl"
                 >
                   <Download className="h-5 w-5" />
                   <span>{buttonLabel}</span>
@@ -1008,24 +1008,24 @@ export default function DownloadPage() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <BrandLogo size="sm" />
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0E8] px-2.5 py-1 text-[11px] font-semibold text-[#D4541E]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#F26522]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF1FB] px-2.5 py-1 text-[11px] font-semibold text-[#163C7C]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#1E50A2]" />
                 {apkVersion}
               </span>
             </div>
             <div className="flex items-center gap-5 text-sm text-gray-500">
-              <a href="/" className="hover:text-[#F26522] transition-colors">Web Portal</a>
+              <a href="/" className="hover:text-[#1E50A2] transition-colors">Web Portal</a>
               <a
                 href={GITHUB_RELEASES}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#F26522] transition-colors"
+                className="hover:text-[#1E50A2] transition-colors"
               >
                 Releases
               </a>
               <a
                 href={APK_DOWNLOAD_URL}
-                className="inline-flex items-center gap-1 font-medium text-[#F26522] hover:text-[#D4541E] transition-colors"
+                className="inline-flex items-center gap-1 font-medium text-[#1E50A2] hover:text-[#163C7C] transition-colors"
               >
                 <Download className="h-3.5 w-3.5" /> APK
               </a>
@@ -1033,7 +1033,7 @@ export default function DownloadPage() {
           </div>
           <div className="mt-5 pt-5 border-t border-gray-100 text-center">
             <p className="text-xs text-gray-400">
-              &copy; {new Date().getFullYear()} Concordia College · {apkVersion} · Updated {apkUpdated} · Android 5.0+
+              &copy; {new Date().getFullYear()} Riphah International College · {apkVersion} · Updated {apkUpdated} · Android 5.0+
             </p>
             <div className="mt-4 flex justify-center">
               <PoweredByFaq align="center" />
@@ -1050,7 +1050,7 @@ export default function DownloadPage() {
 function Chip({ icon: Icon, children }: { icon?: any; children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white/80 backdrop-blur px-2.5 py-1 text-[11px] font-medium text-gray-600 shadow-sm">
-      {Icon && <Icon className="h-3 w-3 text-[#F26522]" />}
+      {Icon && <Icon className="h-3 w-3 text-[#1E50A2]" />}
       {children}
     </span>
   );

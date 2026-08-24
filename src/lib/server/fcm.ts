@@ -293,8 +293,8 @@ async function sendToTokens(
         notification_count: 1,
         // The status bar icon — must be a white-on-transparent drawable.
         icon: '@drawable/ic_notification',
-        // Tint applied to the icon (Concordia orange).
-        color: '#F26522',
+        // Tint applied to the icon (Riphah blue).
+        color: '#1E50A2',
       },
     },
     apns: {
@@ -453,7 +453,7 @@ export async function sendTestPushToUser(
   errors: Array<{ tokenPreview: string; error: string }>;
   fcmEnabled: boolean;
 }> {
-  const title = '🔔 Concordia notifications are working!';
+  const title = '🔔 Riphah notifications are working!';
   const userName = await getUserName(userId);
   const body = `Hi ${userName} — this is a test push notification. You'll receive real ones when announcements, exams, marks, attendance, or fees are updated.`;
 
@@ -519,7 +519,7 @@ export async function sendTestPushToUser(
         notification_priority: 'PRIORITY_HIGH',
         notification_count: 1,
         icon: '@drawable/ic_notification',
-        color: '#F26522',
+        color: '#1E50A2',
       },
     },
     apns: {

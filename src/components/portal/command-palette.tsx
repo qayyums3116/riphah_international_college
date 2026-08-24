@@ -56,7 +56,7 @@ export type CommandPaletteProps = {
  * Three groups:
  *   - Modules        → every sidebar module for the user's role (fuzzy-filtered by cmdk)
  *   - Quick Actions  → Dashboard, Settings, Log out
- *   - Help           → Keyboard shortcuts, About Concordia College (toasts)
+ *   - Help           → Keyboard shortcuts, About Riphah International College (toasts)
  *
  * Selecting a module item calls onNavigate(id) and closes the palette.
  * "Log out" calls api.logout() (clears sessionStorage) then hard-redirects to "/".
@@ -112,9 +112,9 @@ export function CommandPalette({
   const showAboutToast = React.useCallback(() => {
     close();
     toast({
-      title: 'About Concordia College',
+      title: 'About Riphah International College',
       description:
-        'Concordia College · College Management Portal — by Cyber Advance Solutions (Pvt.) Ltd.',
+        'Riphah International College · College Management Portal — by Cyber Advance Solutions (Pvt.) Ltd.',
     });
   }, [close]);
 
@@ -194,11 +194,11 @@ export function CommandPalette({
             <span>Keyboard shortcuts</span>
           </CommandItem>
           <CommandItem
-            value="about concordia college version info"
+            value="about riphah international college version info"
             onSelect={showAboutToast}
           >
             <Info className="h-4 w-4 shrink-0 text-muted-foreground" />
-            <span>About Concordia College</span>
+            <span>About Riphah International College</span>
           </CommandItem>
         </CommandGroup>
       </CommandList>

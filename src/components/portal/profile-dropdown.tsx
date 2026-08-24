@@ -87,7 +87,7 @@ export function ProfileDropdown({
           className="group flex items-center gap-2 rounded-lg p-1 sm:pl-2 sm:pr-2.5 sm:py-1 hover:bg-accent transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
           aria-label="Open profile menu"
         >
-          <Avatar className="h-8 w-8 ring-1 ring-gray-200 group-hover:ring-[#F26522]/40 transition">
+          <Avatar className="h-8 w-8 ring-1 ring-gray-200 group-hover:ring-[#1E50A2]/40 transition">
             {photo ? (
               <AvatarImage src={photo} alt={name} className="object-cover" />
             ) : null}
@@ -95,7 +95,7 @@ export function ProfileDropdown({
               className="text-white text-[11px] font-bold"
               style={{
                 background:
-                  'linear-gradient(135deg, #F26522 0%, #D4541E 100%)',
+                  'linear-gradient(135deg, #1E50A2 0%, #163C7C 100%)',
               }}
             >
               {ini}
@@ -118,8 +118,8 @@ export function ProfileDropdown({
         className="w-72 p-0 rounded-xl shadow-lg border-border/80 overflow-hidden"
       >
         {/* ── User info card (header) ── */}
-        <div className="relative bg-gradient-to-br from-[#FFF0E8] via-white to-[#FFF7F1] px-4 pt-4 pb-4 border-b border-border">
-          <div className="absolute top-0 right-0 h-16 w-16 rounded-full bg-[#F26522]/8 blur-2xl" aria-hidden />
+        <div className="relative bg-gradient-to-br from-[#EAF1FB] via-white to-[#FFF7F1] px-4 pt-4 pb-4 border-b border-border">
+          <div className="absolute top-0 right-0 h-16 w-16 rounded-full bg-[#1E50A2]/8 blur-2xl" aria-hidden />
           <div className="flex items-center gap-3 relative">
             <Avatar className="h-12 w-12 ring-2 ring-white shadow-sm">
               {photo ? (
@@ -129,7 +129,7 @@ export function ProfileDropdown({
                 className="text-white text-sm font-bold"
                 style={{
                   background:
-                    'linear-gradient(135deg, #F26522 0%, #D4541E 100%)',
+                    'linear-gradient(135deg, #1E50A2 0%, #163C7C 100%)',
                 }}
               >
                 {ini}
@@ -145,7 +145,7 @@ export function ProfileDropdown({
               <div className="mt-1 flex items-center gap-1.5 flex-wrap">
                 <Badge
                   variant="secondary"
-                  className="text-[10px] py-0 px-1.5 font-semibold bg-[#F26522]/10 text-[#D4541E] border-[#F26522]/20 hover:bg-[#F26522]/15"
+                  className="text-[10px] py-0 px-1.5 font-semibold bg-[#1E50A2]/10 text-[#163C7C] border-[#1E50A2]/20 hover:bg-[#1E50A2]/15"
                 >
                   {user.roleLabel || user.role}
                 </Badge>
@@ -213,9 +213,9 @@ export function ProfileDropdown({
             }}
             className="rounded-md cursor-pointer py-2 px-2 focus:bg-accent"
           >
-            <Sparkles className="h-4 w-4 mr-2.5 text-[#F26522]" />
+            <Sparkles className="h-4 w-4 mr-2.5 text-[#1E50A2]" />
             <span className="text-sm font-medium">What&apos;s New</span>
-            <span className="ml-auto text-[10px] font-semibold text-white bg-[#F26522] rounded-full px-1.5 py-0.5">
+            <span className="ml-auto text-[10px] font-semibold text-white bg-[#1E50A2] rounded-full px-1.5 py-0.5">
               v4.5.2
             </span>
           </DropdownMenuItem>
@@ -249,7 +249,7 @@ export function ProfileDropdown({
 
         {/* ── Footer ── */}
         <div className="px-3 py-2 bg-muted/30 border-t border-border/60 text-[10px] text-gray-400 flex items-center justify-between">
-          <span>Concordia College</span>
+          <span>Riphah International College</span>
           <span className="font-mono">v4.5.2</span>
         </div>
       </DropdownMenuContent>

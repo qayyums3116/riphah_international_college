@@ -1,5 +1,5 @@
 // Role-scoped module catalogs — each role sees a different sidebar.
-// Concordia College structure per the Admin Management System spec (v1.0):
+// Riphah International College structure per the Admin Management System spec (v1.0):
 //   Admin, Admission Office, Accountant, Academic Office, Teacher, Student, Parent
 //
 // DESIGN PHILOSOPHY (per document v1.0):
@@ -44,13 +44,13 @@ export type RoleModules = {
   [role: string]: RoleModuleGroup[];
 };
 
-// Concordia orange professional palette.
+// Riphah blue professional palette.
 const PRIMARY = 'from-primary to-primary/80';
 const SECONDARY = 'from-primary/80 to-primary';
 
 export const ROLE_MODULES: RoleModules = {
   // ═══════════════════════════════════════════════════════════════
-  // Super Admin — PRODUCT OWNER for the Concordia College platform.
+  // Super Admin — PRODUCT OWNER for the Riphah International College platform.
   //
   // The single-institution model replaces the old multi-tenant SaaS
   // provisioning UI. The super admin now monitors the WHOLE college:

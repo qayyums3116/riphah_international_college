@@ -1,7 +1,7 @@
 'use client';
 
 // ─────────────────────────────────────────────────────────────
-// Concordia College — Theme Toggle
+// Riphah International College — Theme Toggle
 //
 // A compact icon button that cycles between light and dark mode.
 // Uses next-themes' useTheme hook. Renders a Sun icon in dark

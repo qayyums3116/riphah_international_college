@@ -101,15 +101,16 @@ function SidebarContent({ role, collapsed, groupOpen, setGroupOpen, activeModule
   const appUpdateAvailable = useApp((s: any) => s.appUpdateAvailable);
   return (
     <div className="flex flex-col h-full bg-sidebar text-sidebar-foreground border-r border-sidebar-border">
-      {/* ─── Brand header — fixed 64px height, perfectly aligned with the top bar ─── */}
+      {/* ─── Brand header — logo sized to span the sidebar width (matches the
+           nav buttons below). Collapsed rail keeps the compact mark. ─── */}
       <div className={cn(
-        'relative flex items-center h-16 border-b border-sidebar-border shrink-0',
-        collapsed ? 'justify-center px-2' : 'px-5'
+        'relative flex items-center border-b border-sidebar-border shrink-0',
+        collapsed ? 'justify-center px-2 h-16' : 'justify-center px-5 py-4'
       )}>
         {collapsed ? (
           <BrandLogo size="xs" />
         ) : (
-          <BrandLogo size="sidebar" />
+          <BrandLogo size="sidebar" className="!w-auto !h-[58px] max-w-[190px]" priority />
         )}
       </div>
 
@@ -149,25 +150,25 @@ function SidebarContent({ role, collapsed, groupOpen, setGroupOpen, activeModule
                             'group relative w-full flex items-center gap-3 rounded-lg text-[13px] font-medium transition-all duration-150',
                             collapsed ? 'justify-center px-2 py-2.5' : 'px-3 py-2.5',
                             isActive
-                              ? 'bg-[#F26522] text-white shadow-sm shadow-[#F26522]/20'
+                              ? 'bg-[#1E50A2] text-white shadow-sm shadow-[#1E50A2]/20'
                               : showUpdateBadge
-                                ? 'bg-[#FFF0E8] text-[#F26522] ring-1 ring-[#F26522]/30 font-bold'
-                                : 'text-gray-600 hover:bg-[#FFF0E8] hover:text-[#F26522]'
+                                ? 'bg-[#EAF1FB] text-[#1E50A2] ring-1 ring-[#1E50A2]/30 font-bold'
+                                : 'text-gray-600 hover:bg-[#EAF1FB] hover:text-[#1E50A2]'
                           )}
                         >
                           <m.icon className={cn(
                             'h-[17px] w-[17px] shrink-0 transition-colors',
-                            isActive ? 'text-white' : showUpdateBadge ? 'text-[#F26522]' : 'text-gray-400 group-hover:text-[#F26522]'
+                            isActive ? 'text-white' : showUpdateBadge ? 'text-[#1E50A2]' : 'text-gray-400 group-hover:text-[#1E50A2]'
                           )} />
                           {!collapsed && <span className="truncate flex-1 text-left">{m.name}</span>}
                           {/* Update Available badge */}
                           {showUpdateBadge && !collapsed && (
                             <span className="flex items-center gap-1 shrink-0">
                               <span className="relative flex h-1.5 w-1.5">
-                                <span className="absolute inline-flex h-full w-full rounded-full bg-[#F26522] opacity-75 animate-ping" />
-                                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#F26522]" />
+                                <span className="absolute inline-flex h-full w-full rounded-full bg-[#1E50A2] opacity-75 animate-ping" />
+                                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#1E50A2]" />
                               </span>
-                              <span className="text-[9px] font-bold uppercase tracking-wide text-[#F26522] bg-white px-1.5 py-0.5 rounded-full border border-[#F26522]/20">
+                              <span className="text-[9px] font-bold uppercase tracking-wide text-[#1E50A2] bg-white px-1.5 py-0.5 rounded-full border border-[#1E50A2]/20">
                                 New
                               </span>
                             </span>
@@ -175,8 +176,8 @@ function SidebarContent({ role, collapsed, groupOpen, setGroupOpen, activeModule
                           {/* Collapsed mode: just a dot */}
                           {showUpdateBadge && collapsed && (
                             <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
-                              <span className="absolute inline-flex h-full w-full rounded-full bg-[#F26522] opacity-75 animate-ping" />
-                              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#F26522] ring-1 ring-white" />
+                              <span className="absolute inline-flex h-full w-full rounded-full bg-[#1E50A2] opacity-75 animate-ping" />
+                              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#1E50A2] ring-1 ring-white" />
                             </span>
                           )}
                         </button>
@@ -193,14 +194,14 @@ function SidebarContent({ role, collapsed, groupOpen, setGroupOpen, activeModule
       {/* ─── User card — minimal, clean, aligned with nav ─── */}
       <div className="border-t border-sidebar-border p-3 shrink-0">
         {!collapsed ? (
-          <div className="flex items-center gap-2.5 rounded-lg px-2 py-2 hover:bg-[#FFF0E8] transition-colors group">
+          <div className="flex items-center gap-2.5 rounded-lg px-2 py-2 hover:bg-[#EAF1FB] transition-colors group">
             <Avatar className="h-9 w-9 shrink-0 ring-1 ring-gray-200">
               {user?.photoUrl ? (
                 <AvatarImage src={user.photoUrl} alt={user?.name || 'User'} className="object-cover" />
               ) : null}
               <AvatarFallback
                 className="text-white text-xs font-bold"
-                style={{ background: 'linear-gradient(135deg, #F26522 0%, #D4541E 100%)' }}
+                style={{ background: 'linear-gradient(135deg, #1E50A2 0%, #163C7C 100%)' }}
               >
                 {(user?.name || 'Admin').split(' ').map((w: string) => w[0]).slice(0, 2).join('').toUpperCase()}
               </AvatarFallback>
@@ -384,7 +385,7 @@ export function RolePortal() {
         for (const n of newOnes) {
           seenNotifIds.current.add(n.id);
           toast({
-            title: n.title || 'Concordia College',
+            title: n.title || 'Riphah International College',
             description: n.body || '',
           });
           // Play a subtle in-app chime for browser/PWA users when a new
@@ -402,7 +403,7 @@ export function RolePortal() {
           // sound, same high-importance heads-up banner.
           if (isNativeApp()) {
             showLocalNotification(
-              n.title || 'Concordia College',
+              n.title || 'Riphah International College',
               n.body || '',
               { route: (n as any).data?.route || 'notifications', notificationId: n.id },
             );
@@ -428,7 +429,7 @@ export function RolePortal() {
   }, []);
 
   // ── App version check: on mount, ask the server if the current app version
-  //    is outdated. If so, the server auto-creates an "Update your Concordia
+  //    is outdated. If so, the server auto-creates an "Update your Riphah
   //    app" notification for this user (de-duped per 24h). The notification
   //    then shows up via the poller above + the bell panel.
   useEffect(() => {
@@ -544,7 +545,7 @@ export function RolePortal() {
         } else if (res.tokenCount === 0) {
           toast({
             title: 'No device registered',
-            description: 'Your phone has not registered its FCM token yet. Open the Concordia app on your phone and sign in, then try again.',
+            description: 'Your phone has not registered its FCM token yet. Open the Riphah app on your phone and sign in, then try again.',
             variant: 'destructive',
           });
         } else if (res.fcmSuccess > 0) {
@@ -1144,14 +1145,14 @@ export function RolePortal() {
                         <button
                           onClick={onBroadcastAppUpdate}
                           disabled={broadcasting}
-                          className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 text-[11px] font-semibold text-white bg-[#F26522] hover:bg-[#D4541E] transition disabled:opacity-50"
+                          className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 text-[11px] font-semibold text-white bg-[#1E50A2] hover:bg-[#163C7C] transition disabled:opacity-50"
                         >
                           <Send className={cn('h-3 w-3', broadcasting && 'animate-pulse')} />
                           {broadcasting ? 'Broadcasting…' : 'Broadcast "Update App" to all users'}
                         </button>
                         <button
                           onClick={onOpenFcmDiag}
-                          className="w-full flex items-center justify-center gap-1.5 px-3 py-2 text-[11px] font-medium text-gray-600 hover:text-[#F26522] hover:bg-[#FFF4ED] transition border-t border-border"
+                          className="w-full flex items-center justify-center gap-1.5 px-3 py-2 text-[11px] font-medium text-gray-600 hover:text-[#1E50A2] hover:bg-[#FFF4ED] transition border-t border-border"
                         >
                           <Activity className="h-3 w-3" />
                           FCM Diagnostics
@@ -1212,7 +1213,7 @@ export function RolePortal() {
                       <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 sticky top-0 bg-white">
                         <div className="flex items-center gap-2">
                           <div className="h-8 w-8 rounded-lg bg-[#FFF4ED] grid place-items-center">
-                            <Activity className="h-4 w-4 text-[#F26522]" />
+                            <Activity className="h-4 w-4 text-[#1E50A2]" />
                           </div>
                           <div>
                             <h3 className="text-sm font-semibold text-gray-900">FCM Diagnostics</h3>
@@ -1230,7 +1231,7 @@ export function RolePortal() {
                       <div className="p-5 space-y-4">
                         {fcmDiagLoading ? (
                           <div className="flex flex-col items-center justify-center py-12 gap-3">
-                            <div className="h-8 w-8 rounded-full border-2 border-[#F26522] border-t-transparent animate-spin" />
+                            <div className="h-8 w-8 rounded-full border-2 border-[#1E50A2] border-t-transparent animate-spin" />
                             <p className="text-xs text-gray-500">Checking FCM status…</p>
                           </div>
                         ) : fcmDiag?.error ? (
@@ -1361,7 +1362,7 @@ export function RolePortal() {
                                 <button
                                   onClick={onReregisterToken}
                                   disabled={reregistering}
-                                  className="text-[11px] font-semibold text-white bg-[#F26522] hover:bg-[#D4541E] disabled:opacity-60 disabled:cursor-not-allowed px-2.5 py-1 rounded-md transition"
+                                  className="text-[11px] font-semibold text-white bg-[#1E50A2] hover:bg-[#163C7C] disabled:opacity-60 disabled:cursor-not-allowed px-2.5 py-1 rounded-md transition"
                                 >
                                   {reregistering ? 'Pulling…' : 'Re-register token'}
                                 </button>
@@ -1436,7 +1437,7 @@ export function RolePortal() {
                                 <button
                                   onClick={onSendTest}
                                   disabled={sendingTest}
-                                  className="text-[11px] font-semibold text-white bg-[#F26522] hover:bg-[#D4541E] disabled:opacity-60 disabled:cursor-not-allowed px-3 py-1.5 rounded-md transition inline-flex items-center gap-1.5"
+                                  className="text-[11px] font-semibold text-white bg-[#1E50A2] hover:bg-[#163C7C] disabled:opacity-60 disabled:cursor-not-allowed px-3 py-1.5 rounded-md transition inline-flex items-center gap-1.5"
                                 >
                                   <Sparkles className={cn('h-3 w-3', sendingTest && 'animate-spin')} />
                                   {sendingTest ? 'Sending…' : 'Send test push'}
@@ -1466,7 +1467,7 @@ export function RolePortal() {
                                   )}
                                   {testResult.tokenCount === 0 && (
                                     <div className="rounded-md bg-amber-50 border border-amber-200 px-2.5 py-2 text-[11px] text-amber-800 leading-relaxed">
-                                      <strong>No devices registered.</strong> Open the Concordia app on your phone, sign in, and wait 30 seconds. Then tap "Re-register token" above, followed by "Send test push" again.
+                                      <strong>No devices registered.</strong> Open the Riphah app on your phone, sign in, and wait 30 seconds. Then tap "Re-register token" above, followed by "Send test push" again.
                                     </div>
                                   )}
                                   {testResult.errors && testResult.errors.length > 0 && (
@@ -1516,33 +1517,33 @@ export function RolePortal() {
                                   <ol className="text-[11px] text-amber-900 leading-relaxed space-y-1.5 list-decimal list-inside">
                                     {isRealme && (
                                       <>
-                                        <li><strong>Settings → App management → Auto-start</strong> → find "Concordia College" → toggle it <strong>ON</strong>.</li>
-                                        <li><strong>Settings → App management → Concordia College → Battery</strong> → select "Allow background activity" (NOT "Optimize" or "Restrict").</li>
-                                        <li><strong>Settings → App management → Concordia College → Notifications</strong> → ensure "Concordia Notifications" channel is set to <strong>High importance</strong> with sound. Also enable "Allow notifications while screen off".</li>
-                                        <li>Recents screen: pull down on the Concordia app card → tap the <strong>🔒 lock icon</strong> to pin/lock it (prevents Realme from killing it).</li>
+                                        <li><strong>Settings → App management → Auto-start</strong> → find "Riphah International College" → toggle it <strong>ON</strong>.</li>
+                                        <li><strong>Settings → App management → Riphah International College → Battery</strong> → select "Allow background activity" (NOT "Optimize" or "Restrict").</li>
+                                        <li><strong>Settings → App management → Riphah International College → Notifications</strong> → ensure "Riphah Notifications" channel is set to <strong>High importance</strong> with sound. Also enable "Allow notifications while screen off".</li>
+                                        <li>Recents screen: pull down on the Riphah app card → tap the <strong>🔒 lock icon</strong> to pin/lock it (prevents Realme from killing it).</li>
                                       </>
                                     )}
                                     {isXiaomi && (
                                       <>
-                                        <li><strong>Security app → Permissions → Autostart</strong> → find "Concordia College" → toggle it <strong>ON</strong>.</li>
-                                        <li><strong>Settings → Apps → Concordia College → Battery saver</strong> → select "No restrictions".</li>
-                                        <li>Recents: long-press the Concordia card → tap the <strong>🔒 lock</strong> icon.</li>
+                                        <li><strong>Security app → Permissions → Autostart</strong> → find "Riphah International College" → toggle it <strong>ON</strong>.</li>
+                                        <li><strong>Settings → Apps → Riphah International College → Battery saver</strong> → select "No restrictions".</li>
+                                        <li>Recents: long-press the Riphah card → tap the <strong>🔒 lock</strong> icon.</li>
                                       </>
                                     )}
                                     {isHuawei && (
                                       <>
-                                        <li><strong>Phone Manager → Startup management</strong> → find "Concordia College" → toggle it <strong>ON</strong>.</li>
-                                        <li><strong>Settings → Apps → Concordia College → Battery</strong> → "App launch" → enable "Auto-launch", "Secondary launch", "Run in background".</li>
+                                        <li><strong>Phone Manager → Startup management</strong> → find "Riphah International College" → toggle it <strong>ON</strong>.</li>
+                                        <li><strong>Settings → Apps → Riphah International College → Battery</strong> → "App launch" → enable "Auto-launch", "Secondary launch", "Run in background".</li>
                                       </>
                                     )}
                                     {isVivo && (
                                       <>
-                                        <li><strong>i Manager → App manager → Auto-start manager</strong> → find "Concordia College" → toggle it <strong>ON</strong>.</li>
-                                        <li><strong>Settings → Battery → Background power consumption</strong> → find "Concordia College" → set to "Allow background".</li>
+                                        <li><strong>i Manager → App manager → Auto-start manager</strong> → find "Riphah International College" → toggle it <strong>ON</strong>.</li>
+                                        <li><strong>Settings → Battery → Background power consumption</strong> → find "Riphah International College" → set to "Allow background".</li>
                                       </>
                                     )}
                                     {!isRealme && !isXiaomi && !isHuawei && !isVivo && (
-                                      <li>Open your phone's <strong>Security</strong> or <strong>Phone Manager</strong> app → find <strong>Auto-start</strong> or <strong>Startup management</strong> → enable Concordia College.</li>
+                                      <li>Open your phone's <strong>Security</strong> or <strong>Phone Manager</strong> app → find <strong>Auto-start</strong> or <strong>Startup management</strong> → enable Riphah International College.</li>
                                     )}
                                   </ol>
                                   <div className="flex items-center gap-2 pt-1">
@@ -1564,17 +1565,17 @@ export function RolePortal() {
                             })()}
 
                             {/* Help text */}
-                            <div className="rounded-lg bg-[#FFF4ED] border border-[#F26522]/20 p-3 space-y-2">
-                              <p className="text-[11px] text-[#D4541E] leading-relaxed">
+                            <div className="rounded-lg bg-[#FFF4ED] border border-[#1E50A2]/20 p-3 space-y-2">
+                              <p className="text-[11px] text-[#163C7C] leading-relaxed">
                                 <strong>How push notifications work:</strong> When the mobile app opens, Flutter gets an FCM token from Firebase and passes it to this web app, which POSTs it to the server. The server then uses that token to send pushes via Firebase Cloud Messaging — these arrive even when the app is closed (WhatsApp-style).
                               </p>
-                              <p className="text-[11px] text-[#D4541E] leading-relaxed">
-                                <strong>If "Registered Devices" is 0:</strong> The phone hasn't registered its token yet. Open the Concordia app on the phone, sign in, then tap "Re-register token" above. If "FCM token received from Flutter" shows No, the Flutter shell couldn't get a token (check notification permission + Google Play Services on the phone).
+                              <p className="text-[11px] text-[#163C7C] leading-relaxed">
+                                <strong>If "Registered Devices" is 0:</strong> The phone hasn't registered its token yet. Open the Riphah app on the phone, sign in, then tap "Re-register token" above. If "FCM token received from Flutter" shows No, the Flutter shell couldn't get a token (check notification permission + Google Play Services on the phone).
                               </p>
-                              <p className="text-[11px] text-[#D4541E] leading-relaxed">
+                              <p className="text-[11px] text-[#163C7C] leading-relaxed">
                                 <strong>If FCM push is DISABLED:</strong> The <code className="font-mono bg-white/50 px-1 rounded">FIREBASE_SERVICE_ACCOUNT</code> env var is missing or invalid on Vercel. Download the firebase-adminsdk JSON from Firebase Console → Project Settings → Service Accounts → Generate new private key, then set the entire JSON as the env var value in Vercel.
                               </p>
-                              <p className="text-[11px] text-[#D4541E] leading-relaxed">
+                              <p className="text-[11px] text-[#163C7C] leading-relaxed">
                                 <strong>v3.9.0 improvements:</strong> The app now creates the notification channel BEFORE Firebase init (so it always exists), starts a foreground keep-alive service (prevents Realme/Xiaomi from killing the app — same as WhatsApp), and re-registers the token every time you resume the app. Make sure you've updated to v3.9.0 or later.
                               </p>
                             </div>
@@ -1681,7 +1682,7 @@ export function RolePortal() {
         </main>
 
         <footer className="mt-auto border-t border-border px-6 py-3 text-xs text-muted-foreground flex items-center justify-between gap-3">
-          <span>© {new Date().getFullYear()} Concordia College</span>
+          <span>© {new Date().getFullYear()} Riphah International College</span>
         </footer>
       </div>
 

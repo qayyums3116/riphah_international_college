@@ -57,7 +57,7 @@ const CHANGELOG: ReleaseNote[] = [
         icon: Settings,
         title: 'Profile Dropdown Menu',
         desc: 'Click your avatar in the top bar to access your profile, notifications, help, what\u2019s new, and sign out \u2014 all in one place.',
-        accent: 'bg-[#F26522]/10 text-[#D4541E]',
+        accent: 'bg-[#1E50A2]/10 text-[#163C7C]',
       },
       {
         icon: ImageIcon,
@@ -125,7 +125,7 @@ const CHANGELOG: ReleaseNote[] = [
         icon: Bell,
         title: 'Notification Preferences',
         desc: 'Mute specific notification types, set Do Not Disturb hours, and toggle the notification sound \u2014 all from Settings.',
-        accent: 'bg-[#F26522]/10 text-[#D4541E]',
+        accent: 'bg-[#1E50A2]/10 text-[#163C7C]',
       },
       {
         icon: Palette,
@@ -148,7 +148,7 @@ export function WhatsNewDialog({ open, onOpenChange }: Props) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg p-0 overflow-hidden gap-0">
         {/* Hero header */}
-        <div className="relative bg-gradient-to-br from-[#F26522] via-[#E85A1F] to-[#D4541E] px-6 pt-6 pb-8 text-white overflow-hidden">
+        <div className="relative bg-gradient-to-br from-[#1E50A2] via-[#E85A1F] to-[#163C7C] px-6 pt-6 pb-8 text-white overflow-hidden">
           <div className="absolute -top-8 -right-8 h-32 w-32 rounded-full bg-white/10 blur-2xl" aria-hidden />
           <div className="absolute -bottom-6 -left-6 h-24 w-24 rounded-full bg-white/5 blur-xl" aria-hidden />
           <button
@@ -166,7 +166,7 @@ export function WhatsNewDialog({ open, onOpenChange }: Props) {
             </span>
           </div>
           <h2 className="relative text-2xl font-extrabold mb-1">
-            Concordia v4.5.2
+            Riphah v4.5.2
           </h2>
           <p className="relative text-sm text-white/85 max-w-sm">
             A friendlier profile menu, smarter notifications, and a fresh new
@@ -180,7 +180,7 @@ export function WhatsNewDialog({ open, onOpenChange }: Props) {
             {CHANGELOG.map((release) => (
               <div key={release.version}>
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-white bg-[#F26522] rounded-full px-2 py-0.5">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-white bg-[#1E50A2] rounded-full px-2 py-0.5">
                     v{release.version}
                   </span>
                   <span className="text-[11px] text-gray-400">
@@ -229,7 +229,7 @@ export function WhatsNewDialog({ open, onOpenChange }: Props) {
           </p>
           <Button
             onClick={() => onOpenChange(false)}
-            className="bg-[#F26522] hover:bg-[#D4541E] text-white"
+            className="bg-[#1E50A2] hover:bg-[#163C7C] text-white"
           >
             Got it
           </Button>

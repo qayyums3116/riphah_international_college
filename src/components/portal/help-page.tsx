@@ -49,7 +49,7 @@ const FAQS: Array<{
       },
       {
         q: 'Why am I not receiving notifications when the app is closed?',
-        a: 'On Android (especially Realme, Xiaomi, Huawei, Oppo, Vivo), you must enable two settings: (1) Battery Optimization whitelist — Settings → "Enable Battery Whitelist". (2) Auto-start — Settings → "Open Auto-start Settings" → find Concordia College → enable it. Without these, the phone kills the app when closed and blocks notifications.',
+        a: 'On Android (especially Realme, Xiaomi, Huawei, Oppo, Vivo), you must enable two settings: (1) Battery Optimization whitelist — Settings → "Enable Battery Whitelist". (2) Auto-start — Settings → "Open Auto-start Settings" → find Riphah International College → enable it. Without these, the phone kills the app when closed and blocks notifications.',
       },
     ],
   },
@@ -105,7 +105,7 @@ const FAQS: Array<{
         a: 'DND mutes all non-critical notifications during a set time window (e.g., 10 PM to 7 AM). Critical notifications like app updates always come through. Enable it in Settings → Notification Preferences → Do Not Disturb.',
       },
       {
-        q: 'Why do I see a "Concordia notifications are active" notification?',
+        q: 'Why do I see a "Riphah notifications are active" notification?',
         a: 'That\'s the keep-alive service notification. It\'s a LOW-priority notification that stays in your shade to tell the Android OS that the app should stay alive for push delivery. It does NOT make a sound. This is the same mechanism WhatsApp and Telegram use. Do NOT swipe it away — if you do, the app might not receive notifications when closed.',
       },
       {
@@ -129,7 +129,7 @@ const FAQS: Array<{
       },
       {
         q: 'The app is slow or showing old data. What should I do?',
-        a: 'Pull down to refresh the page. If that doesn\'t help, close the app completely and reopen it. The app checks for updates automatically — if a new version is available, you\'ll see an "Update your Concordia app" notification.',
+        a: 'Pull down to refresh the page. If that doesn\'t help, close the app completely and reopen it. The app checks for updates automatically — if a new version is available, you\'ll see an "Update your Riphah app" notification.',
       },
     ],
   },
@@ -200,7 +200,7 @@ export function HelpPage({ user }: { user: any }) {
             </div>
             <div className="min-w-0">
               <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Email</div>
-              <div className="text-sm font-medium mt-0.5 truncate">admin@concordia.edu.pk</div>
+              <div className="text-sm font-medium mt-0.5 truncate">admin@riphah.edu.pk</div>
               <div className="text-[11px] text-muted-foreground mt-0.5">Response within 24 hours</div>
             </div>
           </div>

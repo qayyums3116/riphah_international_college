@@ -15,16 +15,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Concordia College — Management Portal",
-  description: "Concordia College management portal for administration, staff, teachers, and students. Admissions, attendance, fees, academics, HR, finance, library, transport & more — all in one place.",
-  keywords: ["Concordia College", "School Management", "Education Portal", "Admissions", "Attendance", "Fees", "Academics", "ERP"],
-  authors: [{ name: "Concordia College" }],
+  title: "Riphah International College — Management Portal",
+  description: "Riphah International College management portal for administration, staff, teachers, and students. Admissions, attendance, fees, academics, HR, finance, library, transport & more — all in one place.",
+  keywords: ["Riphah International College", "School Management", "Education Portal", "Admissions", "Attendance", "Fees", "Academics", "ERP"],
+  authors: [{ name: "Riphah International College" }],
   manifest: "/manifest.json",
-  applicationName: "Concordia College",
+  applicationName: "Riphah International College",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Concordia College",
+    title: "Riphah International College",
   },
   formatDetection: {
     telephone: false,
@@ -40,20 +40,20 @@ export const metadata: Metadata = {
     apple: "/favicon.png",
   },
   openGraph: {
-    title: "Concordia College — Management Portal",
+    title: "Riphah International College — Management Portal",
     description: "Manage your entire institution from a single platform.",
-    siteName: "Concordia College",
+    siteName: "Riphah International College",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Concordia College — Management Portal",
+    title: "Riphah International College — Management Portal",
     description: "Manage your entire institution from a single platform.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F26522",
+  themeColor: "#1E50A2",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,

@@ -1,14 +1,14 @@
 {
-  "name": "Concordia College — Management Portal",
-  "short_name": "Concordia",
-  "description": "Concordia College management portal for administration, staff, teachers, and students. Admissions, attendance, fees, academics, and notifications — all in one place.",
+  "name": "Riphah International College — Management Portal",
+  "short_name": "Riphah",
+  "description": "Riphah International College management portal for administration, staff, teachers, and students. Admissions, attendance, fees, academics, and notifications — all in one place.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#FCFBF9",
-  "theme_color": "#F26522",
+  "background_color": "#FCFCFD",
+  "theme_color": "#1E50A2",
   "categories": ["education", "productivity", "business"],
   "lang": "en",
   "dir": "ltr",
@@ -36,7 +36,7 @@
     {
       "name": "Download Android App",
       "short_name": "Get App",
-      "description": "Download the Concordia College Android app",
+      "description": "Download the Riphah International College Android app",
       "url": "/download",
       "icons": [
         {

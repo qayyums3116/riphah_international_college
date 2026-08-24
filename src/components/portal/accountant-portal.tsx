@@ -1,7 +1,7 @@
 'use client';
 
 // ============================================================================
-// Concordia College — Accountant Portal (spec §3)
+// Riphah International College — Accountant Portal (spec §3)
 //
 // Responsibilities:
 //   1. View every student's data class-wise (read-only personal info)
@@ -16,7 +16,7 @@
 // never change it. The Accountant only restructures HOW it is paid.
 //
 // Design language (matches admissions-portal Task 5b + admin-portal Task 5a):
-//   • Flat, restrained, grayscale + a single orange (#F26522) accent.
+//   • Flat, restrained, grayscale + a single orange (#1E50A2) accent.
 //   • No gradient welcome banners, no decorative blobs, no colored icon
 //     tiles, no glassmorphism, no framer-motion.
 //   • White cards on 1px gray borders, rounded-xl.
@@ -164,7 +164,7 @@ function PageHeader({
   return (
     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
       <div className="min-w-0">
-        <div className="h-0.5 w-8 bg-[#F26522] mb-3" />
+        <div className="h-0.5 w-8 bg-[#1E50A2] mb-3" />
         <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{title}</h1>
         {subtitle && <p className="text-sm text-gray-500 mt-1">{subtitle}</p>}
       </div>
@@ -189,8 +189,8 @@ function StatCard({
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-3 sm:p-4 transition-all hover:shadow-md hover:border-gray-300 hover:-translate-y-0.5 active:scale-[0.98] group min-h-[88px] sm:min-h-[104px] flex flex-col justify-between">
       <div className="flex items-start justify-between">
-        <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-[#FFF4ED] grid place-items-center shrink-0 group-hover:bg-[#F26522] transition-colors">
-          <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#F26522] group-hover:text-white transition-colors" />
+        <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-[#FFF4ED] grid place-items-center shrink-0 group-hover:bg-[#1E50A2] transition-colors">
+          <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#1E50A2] group-hover:text-white transition-colors" />
         </div>
       </div>
       <div className="min-w-0 mt-1.5">
@@ -299,7 +299,7 @@ function Field({
     <div>
       <Label className="text-xs font-semibold text-gray-700 mb-1.5 block">
         {label}
-        {required && <span className="text-[#F26522] ml-0.5">*</span>}
+        {required && <span className="text-[#1E50A2] ml-0.5">*</span>}
       </Label>
       {children}
     </div>
@@ -342,7 +342,7 @@ function CopyButton({ text }: { text: string }) {
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
-      className="inline-flex items-center gap-1 text-[11px] text-gray-500 hover:text-[#F26522] font-medium"
+      className="inline-flex items-center gap-1 text-[11px] text-gray-500 hover:text-[#1E50A2] font-medium"
     >
       {copied ? (
         <Check className="h-3 w-3 text-emerald-600" />
@@ -372,11 +372,11 @@ function LockedFeeCallout() {
 
 // Shared input className — keeps every input visually consistent.
 const inputCls =
-  'h-10 rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12';
+  'h-10 rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12';
 
 // Shared button class names — keeps every primary/secondary action consistent.
 const btnPrimary =
-  'bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-9 px-4 text-sm font-medium inline-flex items-center gap-1.5 transition-colors disabled:opacity-60';
+  'bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-9 px-4 text-sm font-medium inline-flex items-center gap-1.5 transition-colors disabled:opacity-60';
 const btnSecondary =
   'border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 rounded-lg h-9 px-4 text-sm font-medium inline-flex items-center gap-1.5 transition-colors';
 
@@ -443,11 +443,11 @@ const monthName = (m: string | number) => {
 };
 
 const genDefaultPassword = () =>
-  'concordia' + Math.floor(1000 + Math.random() * 9000).toString();
+  'riphah' + Math.floor(1000 + Math.random() * 9000).toString();
 
 // Whether a student already has a real login (not the admissions placeholder).
 // The admissions portal creates the row with a placeholder `tmp-…` password and
-// an `@pending.concordia.edu.pk` email — the accountant swaps them for the real
+// an `@pending.riphah.edu.pk` email — the accountant swaps them for the real
 // credentials when generating the login.
 const hasRealLogin = (s: any) => {
   if (!s) return false;
@@ -495,10 +495,10 @@ const sumOutstanding = (invoices: any[]) =>
 //        • the remaining fee is split into 3 equal installments
 //        • everything is editable (supports partial payment)
 //   4. once the first installment is paid, issues the login
-//        (username = roll number, password = concordia1234)
+//        (username = roll number, password = riphah1234)
 // After the login is issued the student drops off this page and can sign in.
 // ═══════════════════════════════════════════════════════════════════════
-const DEFAULT_STUDENT_PASSWORD = 'concordia1234';
+const DEFAULT_STUDENT_PASSWORD = 'riphah1234';
 const ADMISSION_FEE = 10000;
 
 // 10,000 admission fee folded into the first of 3 equal installments.
@@ -641,7 +641,7 @@ function ProcessEnrollmentCard({ student, allStudents, classes, invoices, user, 
         <div className="flex items-center gap-2 mb-1">
           {steps.map((s, i) => (
             <div key={s.n} className="flex items-center gap-2">
-              <div className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${wizStep >= s.n ? 'bg-[#F26522] text-white' : 'bg-gray-100 text-gray-400'}`}>
+              <div className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${wizStep >= s.n ? 'bg-[#1E50A2] text-white' : 'bg-gray-100 text-gray-400'}`}>
                 {wizStep > s.n ? <CheckCircle2 className="h-4 w-4" /> : s.n}
               </div>
               <span className={`text-xs font-medium ${wizStep === s.n ? 'text-gray-900' : 'text-gray-400'}`}>{s.label}</span>
@@ -670,7 +670,7 @@ function ProcessEnrollmentCard({ student, allStudents, classes, invoices, user, 
               )}
             </div>
             <div className="flex justify-end pt-1">
-              <Button onClick={savePlacement} disabled={savingPlacement || rollTaken || !rollTrim || !section} className="bg-[#F26522] hover:bg-[#D4541E] text-white">
+              <Button onClick={savePlacement} disabled={savingPlacement || rollTaken || !rollTrim || !section} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white">
                 {savingPlacement ? <Loader2 className="h-4 w-4 animate-spin" /> : null}<span className="ml-1.5">Continue</span><ChevronRight className="h-4 w-4 ml-1" />
               </Button>
             </div>
@@ -695,7 +695,7 @@ function ProcessEnrollmentCard({ student, allStudents, classes, invoices, user, 
                   <span className="text-xs text-gray-500">Total: <span className="font-semibold text-gray-800">{fmtMoney(totalPlanned)}</span></span>
                   <div className="flex gap-2">
                     <Button variant="outline" onClick={() => setWizStep(1)} className="h-9"><ArrowLeft className="h-4 w-4 mr-1" /> Back</Button>
-                    <Button onClick={generatePlan} disabled={generating} className="bg-[#F26522] hover:bg-[#D4541E] text-white h-9">
+                    <Button onClick={generatePlan} disabled={generating} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white h-9">
                       {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Receipt className="h-4 w-4" />}<span className="ml-1.5">Create Plan</span>
                     </Button>
                   </div>
@@ -723,7 +723,7 @@ function ProcessEnrollmentCard({ student, allStudents, classes, invoices, user, 
                   <Button variant="outline" onClick={printChallan} disabled={challanBusy} className="h-9"><Receipt className="h-4 w-4 mr-1.5" /> Print Challan</Button>
                   <div className="flex gap-2">
                     <Button variant="outline" onClick={downloadChallan} disabled={challanBusy} className="h-9">{challanBusy ? <Loader2 className="h-4 w-4 animate-spin mr-1.5" /> : <Download className="h-4 w-4 mr-1.5" />} Download</Button>
-                    <Button onClick={goToFees} className="bg-[#F26522] hover:bg-[#D4541E] text-white h-9">Done → Fee &amp; Installments <ChevronRight className="h-4 w-4 ml-1" /></Button>
+                    <Button onClick={goToFees} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white h-9">Done → Fee &amp; Installments <ChevronRight className="h-4 w-4 ml-1" /></Button>
                   </div>
                 </div>
               </>
@@ -806,13 +806,13 @@ function NewEnrollmentsView({ user, students, classes, invoices, loading, onRefr
           ) : (
             <div className="space-y-2">
               {inDept.map((s: any) => (
-                <div key={s.id} className="flex items-stretch gap-2 rounded-xl border border-gray-200 bg-white hover:border-[#F26522]/40 hover:shadow-sm transition-all">
+                <div key={s.id} className="flex items-stretch gap-2 rounded-xl border border-gray-200 bg-white hover:border-[#1E50A2]/40 hover:shadow-sm transition-all">
                   <button onClick={() => setOpenId(s.id)} className="flex-1 min-w-0 flex items-center justify-between gap-3 p-3 text-left">
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-gray-900 truncate">{s.name}</p>
                       <p className="text-xs text-gray-500 truncate">{s.fatherName || s.guardian || '—'} · {deptLabel(s.program)} · Base fee {fmtMoney(Number(s.baseFee || 0))}</p>
                     </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#F26522] shrink-0">Process <ChevronRight className="h-3.5 w-3.5" /></span>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1E50A2] shrink-0">Process <ChevronRight className="h-3.5 w-3.5" /></span>
                   </button>
                   <button
                     onClick={() => removeEnrollment(s)}
@@ -869,7 +869,7 @@ function SectionChip({ row, onRename, onDelete }: {
 
   if (editing) {
     return (
-      <div className="inline-flex items-center gap-1.5 rounded-xl border border-[#F26522]/40 bg-white px-2 py-1.5 shadow-sm">
+      <div className="inline-flex items-center gap-1.5 rounded-xl border border-[#1E50A2]/40 bg-white px-2 py-1.5 shadow-sm">
         <Input value={val} onChange={(e) => setVal(e.target.value)} maxLength={4} className={`${inputCls} h-8 w-20`} autoFocus onKeyDown={(e) => { if (e.key === 'Enter') save(); }} />
         <button onClick={save} disabled={busy} title="Save" className="text-emerald-600 hover:text-emerald-700 p-1">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}</button>
         <button onClick={() => { setEditing(false); setVal(row.section); }} className="text-xs text-gray-400 hover:text-gray-600 px-1">Cancel</button>
@@ -877,11 +877,11 @@ function SectionChip({ row, onRename, onDelete }: {
     );
   }
   return (
-    <div className="group inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 shadow-sm hover:border-[#F26522]/40 hover:shadow transition-all">
-      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F26522]/10 text-[#F26522] text-sm font-bold">{row.section}</span>
+    <div className="group inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 shadow-sm hover:border-[#1E50A2]/40 hover:shadow transition-all">
+      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E50A2]/10 text-[#1E50A2] text-sm font-bold">{row.section}</span>
       <span className="text-sm font-medium text-gray-800">Section {row.section}</span>
       <div className="flex items-center gap-0.5 ml-1 opacity-60 group-hover:opacity-100 transition-opacity">
-        <button onClick={() => { setVal(row.section); setEditing(true); }} title="Rename" className="p-1 rounded-md text-gray-400 hover:text-[#F26522] hover:bg-[#F26522]/10"><Pencil className="h-3.5 w-3.5" /></button>
+        <button onClick={() => { setVal(row.section); setEditing(true); }} title="Rename" className="p-1 rounded-md text-gray-400 hover:text-[#1E50A2] hover:bg-[#1E50A2]/10"><Pencil className="h-3.5 w-3.5" /></button>
         <button onClick={del} disabled={busy} title="Delete" className="p-1 rounded-md text-gray-400 hover:text-red-600 hover:bg-red-50">{busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}</button>
       </div>
     </div>
@@ -969,7 +969,7 @@ function AccountantClassesView({ user, classes, loading, onRefresh }: any) {
         title="Classes & Sections"
         subtitle="Add programs (Intermediate = Part 1/2, ADP = Semesters), then create their sections. New students are enrolled into these sections."
         action={
-          <Button onClick={() => setProgDialog({ mode: 'add' })} className="bg-[#F26522] hover:bg-[#D4541E] text-white">
+          <Button onClick={() => setProgDialog({ mode: 'add' })} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white">
             <Plus className="h-4 w-4 mr-1.5" /> Add Program
           </Button>
         }
@@ -985,12 +985,12 @@ function AccountantClassesView({ user, classes, loading, onRefresh }: any) {
                 <div key={prog.name} className="relative group">
                   <button
                     onClick={() => { setDept(prog.name); setLevel('1'); }}
-                    className={cn('w-full text-left rounded-2xl border border-gray-200 bg-gradient-to-br p-5 transition-all hover:shadow-lg hover:border-[#F26522]/40 hover:-translate-y-0.5',
+                    className={cn('w-full text-left rounded-2xl border border-gray-200 bg-gradient-to-br p-5 transition-all hover:shadow-lg hover:border-[#1E50A2]/40 hover:-translate-y-0.5',
                       prog.kind === 'adp' ? 'from-indigo-50 to-indigo-100/40' : 'from-orange-50/50 to-white')}
                   >
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white border border-gray-200 shadow-sm">
-                        {prog.kind === 'adp' ? <Layers className="h-5 w-5 text-indigo-600" /> : <BookOpen className="h-5 w-5 text-[#F26522]" />}
+                        {prog.kind === 'adp' ? <Layers className="h-5 w-5 text-indigo-600" /> : <BookOpen className="h-5 w-5 text-[#1E50A2]" />}
                       </div>
                       <span className={cn('text-[10px] font-bold px-2 py-0.5 rounded-full border', prog.kind === 'adp' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-white text-gray-500 border-gray-200')}>
                         {prog.kind === 'adp' ? `ADP · ${prog.levels} Sem` : `Part 1–${prog.levels}`}
@@ -1001,7 +1001,7 @@ function AccountantClassesView({ user, classes, loading, onRefresh }: any) {
                   </button>
                   {/* Edit / delete on hover */}
                   <div className="absolute top-3 right-3 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button onClick={(e) => { e.stopPropagation(); setProgDialog({ mode: 'edit', program: prog }); }} className="h-7 w-7 grid place-items-center rounded-lg bg-white border border-gray-200 hover:border-[#F26522] shadow-sm" title="Edit program"><Pencil className="h-3.5 w-3.5 text-gray-500" /></button>
+                    <button onClick={(e) => { e.stopPropagation(); setProgDialog({ mode: 'edit', program: prog }); }} className="h-7 w-7 grid place-items-center rounded-lg bg-white border border-gray-200 hover:border-[#1E50A2] shadow-sm" title="Edit program"><Pencil className="h-3.5 w-3.5 text-gray-500" /></button>
                     <button onClick={(e) => { e.stopPropagation(); deleteProgram(prog); }} className="h-7 w-7 grid place-items-center rounded-lg bg-white border border-gray-200 hover:border-rose-400 shadow-sm" title="Delete program"><Trash2 className="h-3.5 w-3.5 text-rose-500" /></button>
                   </div>
                 </div>
@@ -1034,7 +1034,7 @@ function AccountantClassesView({ user, classes, loading, onRefresh }: any) {
                 <label className="block text-[11px] text-gray-500 mb-1">New section</label>
                 <Input value={newSection} onChange={(e) => setNewSection(e.target.value)} maxLength={4} placeholder="A" className={inputCls} onKeyDown={(e) => { if (e.key === 'Enter') addSection(); }} />
               </div>
-              <Button onClick={addSection} disabled={saving} className="bg-[#F26522] hover:bg-[#D4541E] text-white h-10">
+              <Button onClick={addSection} disabled={saving} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white h-10">
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}<span className="ml-1.5">Add Section</span>
               </Button>
             </div>
@@ -1118,7 +1118,7 @@ function ProgramDialog({ state, onClose, onSaved }: {
             <div className="flex gap-2 mt-1">
               {(['intermediate', 'adp'] as const).map((k) => (
                 <button key={k} onClick={() => switchKind(k)}
-                  className={cn('flex-1 rounded-lg border px-3 py-2 text-sm font-medium', kind === k ? 'border-[#F26522] bg-orange-50 text-[#1A1A1A]' : 'border-gray-200 bg-white text-gray-600')}>
+                  className={cn('flex-1 rounded-lg border px-3 py-2 text-sm font-medium', kind === k ? 'border-[#1E50A2] bg-orange-50 text-[#1A1A1A]' : 'border-gray-200 bg-white text-gray-600')}>
                   {k === 'intermediate' ? 'Intermediate (Part)' : 'ADP (Semester)'}
                 </button>
               ))}
@@ -1136,7 +1136,7 @@ function ProgramDialog({ state, onClose, onSaved }: {
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>Cancel</Button>
-          <Button onClick={save} disabled={busy} className="bg-[#F26522] hover:bg-[#D4541E] text-white">
+          <Button onClick={save} disabled={busy} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : (editing ? 'Save' : 'Add Program')}
           </Button>
         </DialogFooter>
@@ -1376,7 +1376,7 @@ export function PromoteStudentsDialog({
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <GraduationCap className="h-5 w-5 text-[#F26522]" /> Promote Students
+            <GraduationCap className="h-5 w-5 text-[#1E50A2]" /> Promote Students
           </DialogTitle>
           <DialogDescription>
             Move students up a {levelWord.toLowerCase()} for the new term. Outgoing students at the target are kept as <b>Passed Out</b> records.
@@ -1395,14 +1395,14 @@ export function PromoteStudentsDialog({
             {result.graduated > 0 && (
               <p className="text-sm text-gray-600"><b>{result.graduated}</b> student{result.graduated === 1 ? '' : 's'} marked Passed Out.</p>
             )}
-            <DialogFooter className="pt-4"><Button onClick={close} className="bg-[#F26522] hover:bg-[#D4541E] text-white">Close</Button></DialogFooter>
+            <DialogFooter className="pt-4"><Button onClick={close} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white">Close</Button></DialogFooter>
           </div>
         ) : (
           <>
             {/* Step indicator */}
             <div className="flex items-center gap-2 text-xs text-gray-400">
               {[1, 2, 3].map((n) => (
-                <div key={n} className={cn('flex-1 h-1 rounded-full', step >= n ? 'bg-[#F26522]' : 'bg-gray-200')} />
+                <div key={n} className={cn('flex-1 h-1 rounded-full', step >= n ? 'bg-[#1E50A2]' : 'bg-gray-200')} />
               ))}
             </div>
 
@@ -1422,7 +1422,7 @@ export function PromoteStudentsDialog({
                     <div className="flex flex-wrap gap-2 mt-1">
                       {progs.levelValues(program).map((lv) => (
                         <button key={lv} onClick={() => { setFromLevel(lv); setFromSections([]); setToSection(''); }}
-                          className={cn('rounded-lg border px-3 py-1.5 text-sm font-medium', fromLevel === lv ? 'border-[#F26522] bg-orange-50 text-[#1A1A1A]' : 'border-gray-200 bg-white text-gray-600')}>
+                          className={cn('rounded-lg border px-3 py-1.5 text-sm font-medium', fromLevel === lv ? 'border-[#1E50A2] bg-orange-50 text-[#1A1A1A]' : 'border-gray-200 bg-white text-gray-600')}>
                           {levelWord} {lv}
                         </button>
                       ))}
@@ -1440,7 +1440,7 @@ export function PromoteStudentsDialog({
                         {sourceSections.map(({ section, count }) => (
                           <button key={section} onClick={() => toggleFrom(section)}
                             className={cn('flex items-center justify-between rounded-lg border px-3 py-2 text-sm',
-                              fromSections.includes(section) ? 'border-[#F26522] bg-orange-50 text-[#1A1A1A]' : 'border-gray-200 bg-white text-gray-600')}>
+                              fromSections.includes(section) ? 'border-[#1E50A2] bg-orange-50 text-[#1A1A1A]' : 'border-gray-200 bg-white text-gray-600')}>
                             <span className="font-medium">Section {section}</span>
                             <span className="text-xs text-gray-400">{count}</span>
                           </button>
@@ -1451,7 +1451,7 @@ export function PromoteStudentsDialog({
                 )}
                 <DialogFooter>
                   <Button variant="outline" onClick={close}>Cancel</Button>
-                  <Button disabled={!program || fromSections.length === 0} onClick={() => setStep(isFinalLevel ? 3 : 2)} className="bg-[#F26522] hover:bg-[#D4541E] text-white">{isFinalLevel ? 'Review' : 'Next'}</Button>
+                  <Button disabled={!program || fromSections.length === 0} onClick={() => setStep(isFinalLevel ? 3 : 2)} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white">{isFinalLevel ? 'Review' : 'Next'}</Button>
                 </DialogFooter>
               </div>
             )}
@@ -1470,13 +1470,13 @@ export function PromoteStudentsDialog({
                         {targetSections.map(({ section, count }) => (
                           <button key={section} onClick={() => setToSection(section)}
                             className={cn('flex items-center justify-between rounded-lg border px-3 py-2 text-sm',
-                              toSection === section ? 'border-[#F26522] bg-orange-50' : 'border-gray-200 bg-white text-gray-600')}>
+                              toSection === section ? 'border-[#1E50A2] bg-orange-50' : 'border-gray-200 bg-white text-gray-600')}>
                             <span className="font-medium">Section {section}</span>
                             <span className="text-xs text-gray-400">{count} now</span>
                           </button>
                         ))}
                       </div>
-                      <button onClick={() => { setCreatingNew(true); setToSection(''); }} className="mt-2 text-sm text-[#F26522] hover:underline inline-flex items-center gap-1">
+                      <button onClick={() => { setCreatingNew(true); setToSection(''); }} className="mt-2 text-sm text-[#1E50A2] hover:underline inline-flex items-center gap-1">
                         <Plus className="h-3.5 w-3.5" /> Create a new section
                       </button>
                     </>
@@ -1489,7 +1489,7 @@ export function PromoteStudentsDialog({
                 </div>
                 {targetSection && targetSections.some((s) => s.section === targetSection) && (
                   <label className="flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-100 p-3 cursor-pointer">
-                    <input type="checkbox" checked={graduateExisting} onChange={(e) => setGraduateExisting(e.target.checked)} className="h-4 w-4 mt-0.5 accent-[#F26522]" />
+                    <input type="checkbox" checked={graduateExisting} onChange={(e) => setGraduateExisting(e.target.checked)} className="h-4 w-4 mt-0.5 accent-[#1E50A2]" />
                     <span className="text-xs text-gray-700">
                       Mark the <b>{graduateCount}</b> current {levelWord} {toLevel} · {targetSection} student{graduateCount === 1 ? '' : 's'} as <b>Passed Out</b> (their records are kept). Uncheck to merge instead.
                     </span>
@@ -1497,7 +1497,7 @@ export function PromoteStudentsDialog({
                 )}
                 <DialogFooter>
                   <Button variant="outline" onClick={() => setStep(1)}>Back</Button>
-                  <Button disabled={!targetSection} onClick={() => setStep(3)} className="bg-[#F26522] hover:bg-[#D4541E] text-white">Review</Button>
+                  <Button disabled={!targetSection} onClick={() => setStep(3)} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white">Review</Button>
                 </DialogFooter>
               </div>
             )}
@@ -1506,7 +1506,7 @@ export function PromoteStudentsDialog({
             {step === 3 && (
               <div className="space-y-4 py-2">
                 <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm space-y-2">
-                  <div className="flex items-center gap-2 text-gray-900 font-semibold"><ArrowRightLeft className="h-4 w-4 text-[#F26522]" /> Confirm promotion</div>
+                  <div className="flex items-center gap-2 text-gray-900 font-semibold"><ArrowRightLeft className="h-4 w-4 text-[#1E50A2]" /> Confirm promotion</div>
                   {isFinalLevel ? (
                     <p className="text-gray-700"><b>{promoteCount}</b> student{promoteCount === 1 ? '' : 's'} · {progs.labelOf(program)} {levelWord} {fromLevel} ({fromSections.join(', ')}) → <b>Passed Out</b> (graduated). Records kept, login disabled.</p>
                   ) : (
@@ -1521,7 +1521,7 @@ export function PromoteStudentsDialog({
                 </div>
                 <DialogFooter>
                   <Button variant="outline" onClick={() => setStep(isFinalLevel ? 1 : 2)} disabled={busy}>Back</Button>
-                  <Button onClick={run} disabled={busy} className="bg-[#F26522] hover:bg-[#D4541E] text-white">
+                  <Button onClick={run} disabled={busy} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white">
                     {busy ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <GraduationCap className="h-4 w-4 mr-1.5" />} {isFinalLevel ? 'Graduate now' : 'Promote now'}
                   </Button>
                 </DialogFooter>
@@ -1660,7 +1660,7 @@ function OverviewView({
   }, [invoices]);
 
   // Students-per-program — counts of students whose `program` matches one
-  // of the canonical 6 Concordia departments (matches the Academic portal).
+  // of the canonical 6 Riphah departments (matches the Academic portal).
   const studentsByProgram = useMemo(() => {
     const map: Record<string, number> = {};
     for (const d of DEPARTMENTS) map[d] = 0;
@@ -1681,7 +1681,7 @@ function OverviewView({
         action={
           <Button
             onClick={() => setPromoteOpen(true)}
-            className="bg-[#F26522] hover:bg-[#D4541E] text-white"
+            className="bg-[#1E50A2] hover:bg-[#163C7C] text-white"
           >
             <GraduationCap className="h-4 w-4 mr-1.5" /> Promote Students
           </Button>
@@ -1734,7 +1734,7 @@ function OverviewView({
                   Split a student&apos;s locked fee into a payment plan
                 </div>
               </div>
-              <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#F26522] transition-colors">
+              <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#1E50A2] transition-colors">
                 <Plus className="h-4 w-4 text-amber-700 group-hover:text-white transition-colors" />
               </div>
             </div>
@@ -1756,7 +1756,7 @@ function OverviewView({
                   Review paid / outstanding balances per student
                 </div>
               </div>
-              <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#F26522] transition-colors">
+              <div className="h-9 w-9 rounded-lg bg-amber-100 grid place-items-center shrink-0 group-hover:bg-[#1E50A2] transition-colors">
                 <Receipt className="h-4 w-4 text-amber-700 group-hover:text-white transition-colors" />
               </div>
             </div>
@@ -1787,7 +1787,7 @@ function OverviewView({
                   <button
                     key={String(key)}
                     onClick={() => setDashInst(key as any)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${active ? 'bg-[#F26522] text-white shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${active ? 'bg-[#1E50A2] text-white shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
                   >
                     {lbl}
                   </button>
@@ -1815,14 +1815,14 @@ function OverviewView({
                   key={p}
                   type="button"
                   onClick={() => onNavigate('accountant-challans')}
-                  className="text-left rounded-xl border border-gray-200 bg-gradient-to-br from-gray-50 to-white p-4 hover:shadow-md hover:border-[#F26522]/40 transition-all"
+                  className="text-left rounded-xl border border-gray-200 bg-gradient-to-br from-gray-50 to-white p-4 hover:shadow-md hover:border-[#1E50A2]/40 transition-all"
                 >
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-sm font-bold text-gray-900">Part {p} <span className="font-medium text-gray-400">· {p === '1' ? '1st Year' : '2nd Year'}</span></span>
-                    <span className="text-xs font-semibold text-[#F26522]">{pct}% collected</span>
+                    <span className="text-xs font-semibold text-[#1E50A2]">{pct}% collected</span>
                   </div>
                   <div className="h-2 rounded-full bg-gray-200 overflow-hidden mb-3">
-                    <div className="h-full bg-[#F26522] rounded-full" style={{ width: `${pct}%` }} />
+                    <div className="h-full bg-[#1E50A2] rounded-full" style={{ width: `${pct}%` }} />
                   </div>
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div>
@@ -1904,7 +1904,7 @@ function OverviewView({
       >
         <ChartCard
           title="Students per Program"
-          subtitle="Enrollment across the 6 Concordia departments"
+          subtitle="Enrollment across the 6 Riphah departments"
         >
           {loading ? (
             <Skeleton className="h-[240px] w-full rounded-lg" />
@@ -2128,8 +2128,8 @@ function MarkPaidFineDialog({ inv, studentName, busy, onClose, onConfirm }: {
               ['carry', `Not paid — carry Rs ${fineNum.toLocaleString()} to the next installment`],
               ['waive', 'Forgive the fine (no charge)'],
             ] as const).map(([val, label]) => (
-              <label key={val} className={cn('flex items-start gap-2 rounded-lg border px-3 py-2 cursor-pointer', choice === val ? 'border-[#F26522] bg-orange-50' : 'border-gray-200')}>
-                <input type="radio" name="finechoice" checked={choice === val} onChange={() => setChoice(val)} className="mt-0.5 accent-[#F26522]" />
+              <label key={val} className={cn('flex items-start gap-2 rounded-lg border px-3 py-2 cursor-pointer', choice === val ? 'border-[#1E50A2] bg-orange-50' : 'border-gray-200')}>
+                <input type="radio" name="finechoice" checked={choice === val} onChange={() => setChoice(val)} className="mt-0.5 accent-[#1E50A2]" />
                 <span className="text-sm text-gray-700">{label}</span>
               </label>
             ))}
@@ -2143,7 +2143,7 @@ function MarkPaidFineDialog({ inv, studentName, busy, onClose, onConfirm }: {
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={busy}>Cancel</Button>
-          <Button onClick={confirm} disabled={busy} className="bg-[#F26522] hover:bg-[#D4541E] text-white">
+          <Button onClick={confirm} disabled={busy} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white">
             {busy ? <Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> : <CheckCircle2 className="h-4 w-4 mr-1.5" />} Mark Paid
           </Button>
         </DialogFooter>
@@ -2898,7 +2898,7 @@ function FeeInstallmentsView({
     if (!generatedLogin) return;
     const s: any = selected || {};
     const doc = new jsPDF();
-    doc.setFontSize(20); doc.setTextColor('#F26522'); doc.text('Concordia College', 20, 24);
+    doc.setFontSize(20); doc.setTextColor('#1E50A2'); doc.text('Riphah International College', 20, 24);
     doc.setTextColor('#111827'); doc.setFontSize(13); doc.text('Student Record & Login', 20, 35);
     doc.setDrawColor('#e5e7eb'); doc.line(20, 40, 190, 40);
     doc.setFontSize(11);
@@ -2921,7 +2921,7 @@ function FeeInstallmentsView({
     doc.text(`Roll No / Username:   ${generatedLogin.rollNo}`, 20, y); y += 11;
     doc.text(`Password:   ${generatedLogin.password}`, 20, y); y += 12;
     doc.setFontSize(9); doc.setTextColor('#6b7280');
-    doc.text('Sign in at the Concordia portal with the above. Keep these credentials safe — for a', 20, y); y += 6;
+    doc.text('Sign in at the Riphah portal with the above. Keep these credentials safe — for a', 20, y); y += 6;
     doc.text('reset, please contact the college Accountant office.', 20, y);
     savePdf(doc, `Student-${generatedLogin.rollNo}.pdf`);
   };
@@ -3068,7 +3068,7 @@ function FeeInstallmentsView({
                     className={cn(
                       'w-full text-left p-3 rounded-lg border transition-colors',
                       selected?.id === s.id
-                        ? 'border-[#F26522] bg-[#F26522]/5'
+                        ? 'border-[#1E50A2] bg-[#1E50A2]/5'
                         : 'border-gray-200 hover:bg-gray-50',
                     )}
                   >
@@ -3275,7 +3275,7 @@ function FeeInstallmentsView({
                     {manualPlanMode && ` (${rows.length}/5)`}
                   </Button>
                   <Button
-                    className="bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-9 px-4 text-sm font-medium ml-auto"
+                    className="bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-9 px-4 text-sm font-medium ml-auto"
                     onClick={createPlan}
                     disabled={savingPlan || rows.length === 0}
                   >
@@ -3490,7 +3490,7 @@ function FeeInstallmentsView({
                           {!isPaid ? (
                             <Button
                               size="sm"
-                              className="h-8 px-2.5 text-xs bg-[#F26522] hover:bg-[#D4541E] text-white"
+                              className="h-8 px-2.5 text-xs bg-[#1E50A2] hover:bg-[#163C7C] text-white"
                               onClick={() => markPaid(inv)}
                               disabled={markingId === inv.id}
                             >
@@ -3561,7 +3561,7 @@ function FeeInstallmentsView({
                     </div>
                     <div className="flex justify-between pt-1">
                       <Button variant="outline" onClick={downloadCredentialsPdf} className="h-9"><Download className="h-4 w-4 mr-1.5" /> Download PDF</Button>
-                      <Button onClick={() => setGeneratedLogin(null)} className="bg-[#F26522] hover:bg-[#D4541E] text-white h-9">Done</Button>
+                      <Button onClick={() => setGeneratedLogin(null)} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white h-9">Done</Button>
                     </div>
                   </div>
                 )}
@@ -3589,7 +3589,7 @@ function FeeInstallmentsView({
               Refresh
             </Button>
             <Button
-              className="bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-9 px-4 text-sm font-medium"
+              className="bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-9 px-4 text-sm font-medium"
               onClick={generateMonthly}
               disabled={generatingMonthly || students.length === 0}
             >
@@ -3664,7 +3664,7 @@ function FeeInstallmentsView({
           <div>
             <h2 className="text-sm font-semibold text-gray-900">Select a Department</h2>
             <p className="text-xs text-gray-500 mt-0.5">
-              Browse the 6 Concordia departments to find students with a locked base fee.
+              Browse the 6 Riphah departments to find students with a locked base fee.
             </p>
           </div>
           {loading ? (
@@ -3801,7 +3801,7 @@ function FeeInstallmentsView({
               </Button>
               <Button
                 size="sm"
-                className="h-8 px-3 text-xs bg-[#F26522] hover:bg-[#D4541E] text-white"
+                className="h-8 px-3 text-xs bg-[#1E50A2] hover:bg-[#163C7C] text-white"
                 onClick={() => setBulkPick({ open: true, mode: 'pdf' })}
                 disabled={sectionPdfDownloading || displayedStudents.length === 0}
               >
@@ -3820,7 +3820,7 @@ function FeeInstallmentsView({
               <Button
                 variant="outline"
                 size="sm"
-                className="h-8 px-3 text-xs border-[#F26522] text-[#F26522] hover:bg-[#F26522] hover:text-white"
+                className="h-8 px-3 text-xs border-[#1E50A2] text-[#1E50A2] hover:bg-[#1E50A2] hover:text-white"
                 onClick={() => setBulkPick({ open: true, mode: 'zip' })}
                 disabled={bulkDownloading || displayedStudents.length === 0}
               >
@@ -3908,10 +3908,10 @@ function FeeInstallmentsView({
               <Button
                 key={i}
                 variant="outline"
-                className="justify-start h-10 border-gray-200 hover:border-[#F26522] hover:bg-[#FFF7F2]"
+                className="justify-start h-10 border-gray-200 hover:border-[#1E50A2] hover:bg-[#FFF7F2]"
                 onClick={() => runBulkExport(i)}
               >
-                <FileText className="h-4 w-4 mr-2 text-[#F26522]" />
+                <FileText className="h-4 w-4 mr-2 text-[#1E50A2]" />
                 Installment {i + 1} only
               </Button>
             ))}
@@ -4417,7 +4417,7 @@ function MiscChargesView({
                 onChange={(e) => setBulkDesc(e.target.value)}
                 rows={2}
                 placeholder="e.g. Annual board registration — March 2025"
-                className="rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12"
+                className="rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12"
               />
             </Field>
           </div>
@@ -4434,7 +4434,7 @@ function MiscChargesView({
             .
           </p>
           <Button
-            className="bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-9 px-4 text-sm font-medium shrink-0"
+            className="bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-9 px-4 text-sm font-medium shrink-0"
             onClick={applyBulk}
             disabled={bulkSaving}
           >
@@ -4667,7 +4667,7 @@ function MiscChargesView({
             {/* Searchable student picker */}
             <Field label="Student" required>
               {selStudent ? (
-                <div className="flex items-center justify-between gap-2 p-3 rounded-lg border border-[#F26522] bg-[#F26522]/5">
+                <div className="flex items-center justify-between gap-2 p-3 rounded-lg border border-[#1E50A2] bg-[#1E50A2]/5">
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-gray-900 truncate">
                       {selectedStudent?.name || '—'}
@@ -4788,7 +4788,7 @@ function MiscChargesView({
                 onChange={(e) => setDesc(e.target.value)}
                 rows={2}
                 placeholder="e.g. Annual educational trip — Lahore"
-                className="rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12"
+                className="rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12"
               />
             </Field>
           </div>
@@ -5229,7 +5229,7 @@ function LoginsView({
         <div className="rounded-xl border border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50 p-4 sm:p-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-3">
-              <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-[#F26522] to-[#D4541E] grid place-items-center shrink-0 shadow-sm">
+              <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-[#1E50A2] to-[#163C7C] grid place-items-center shrink-0 shadow-sm">
                 <KeyRound className="h-5 w-5 text-white" />
               </div>
               <div className="min-w-0">
@@ -5243,7 +5243,7 @@ function LoginsView({
               </div>
             </div>
             <Button
-              className="bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-10 px-4 text-sm font-medium shadow-sm shrink-0"
+              className="bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-10 px-4 text-sm font-medium shadow-sm shrink-0"
               onClick={bulkGenerate}
               disabled={bulkBusy}
             >
@@ -5323,8 +5323,8 @@ function LoginsView({
                   className="flex items-center justify-between gap-3 p-2.5 rounded-lg border border-gray-100 bg-gray-50/50 hover:bg-white hover:border-gray-200 transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-7 w-7 rounded-md bg-gradient-to-br from-[#F26522]/10 to-[#F26522]/5 grid place-items-center shrink-0">
-                      <GraduationCap className="h-3.5 w-3.5 text-[#F26522]" />
+                    <div className="h-7 w-7 rounded-md bg-gradient-to-br from-[#1E50A2]/10 to-[#1E50A2]/5 grid place-items-center shrink-0">
+                      <GraduationCap className="h-3.5 w-3.5 text-[#1E50A2]" />
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-gray-900 truncate">{c.name}</p>
@@ -5468,11 +5468,11 @@ function LoginsView({
                             setRollInputs((prev) => ({ ...prev, [s.id]: e.target.value }))
                           }
                           placeholder="Roll # (auto)"
-                          className="h-8 w-[120px] rounded-lg border border-gray-200 bg-white px-2.5 text-xs text-gray-900 outline-none focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/30 placeholder:text-gray-400"
+                          className="h-8 w-[120px] rounded-lg border border-gray-200 bg-white px-2.5 text-xs text-gray-900 outline-none focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/30 placeholder:text-gray-400"
                         />
                         <Button
                           size="sm"
-                          className="bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-8 px-3 text-xs font-medium"
+                          className="bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-8 px-3 text-xs font-medium"
                           onClick={() => generate(s)}
                           disabled={creating === s.id}
                           title="Generate login. Leave roll # blank to auto-assign the next sequential number."
@@ -5578,7 +5578,7 @@ function LoginsView({
                   value={studentForm.email}
                   onChange={(e) => setStudentForm({ ...studentForm, email: e.target.value })}
                   className={inputCls}
-                  placeholder="username@concordia.edu.pk"
+                  placeholder="username@riphah.edu.pk"
                 />
               </Field>
               <Field label="Password">
@@ -5596,7 +5596,7 @@ function LoginsView({
                     type="button"
                     onClick={revealStudentPassword}
                     disabled={studentPwLoading}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 h-7 px-2 text-[11px] font-medium text-gray-500 hover:text-[#F26522] rounded-md hover:bg-gray-50 disabled:opacity-60"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 h-7 px-2 text-[11px] font-medium text-gray-500 hover:text-[#1E50A2] rounded-md hover:bg-gray-50 disabled:opacity-60"
                   >
                     {studentPwLoading ? (
                       <Loader2 className="h-3 w-3 animate-spin" />
@@ -5694,7 +5694,7 @@ function LoginsView({
         <AlertDialogContent className="max-w-md">
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2 text-gray-900">
-              <ShieldBan className="h-5 w-5 text-[#F26522]" />
+              <ShieldBan className="h-5 w-5 text-[#1E50A2]" />
               Manage Student Access
             </AlertDialogTitle>
             <AlertDialogDescription asChild>

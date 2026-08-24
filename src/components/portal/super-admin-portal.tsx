@@ -1,13 +1,13 @@
 'use client';
 
 // ============================================================================
-// Concordia College — Super Admin Portal (Product Owner)
+// Riphah International College — Super Admin Portal (Product Owner)
 //
 // ROLE
 //   The super admin (Faisal Khan — faisu577277@gmail.com) is the PRODUCT
-//   OWNER of the Concordia College platform. They monitor the WHOLE
-//   college (single-institution model — Concordia is THE institute,
-//   id: I-DEMO, branch: B-DEMO Main Campus) and manage every account.
+//   OWNER of the Riphah International College platform. They monitor the WHOLE
+//   college (single-institution model — Riphah is THE institute,
+//   id: I-DEMO, branch: B-DEMO Harbanspura Campus) and manage every account.
 //
 // SIDEBAR (matches the admin / teacher / student portals — clean & flat):
 //   MAIN
@@ -26,7 +26,7 @@
 //     • Settings           — change own password (handled by role-portal.tsx)
 //
 // DESIGN LANGUAGE (matches teacher / student / admin / academic portals):
-//   • Orange #F26522 used ONLY for: primary buttons, active row states,
+//   • Orange #1E50A2 used ONLY for: primary buttons, active row states,
 //     the h-0.5 w-8 section accent line, small active badges, focus rings.
 //   • NO gradients. NO glassmorphism. NO colored icon tiles. NO framer-motion.
 //   • White cards on border-gray-200 rounded-xl with hover:shadow-sm.
@@ -95,10 +95,10 @@ const SCROLLBAR_CLS =
   '[&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent';
 
 const inputCls =
-  'h-10 rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#F26522] focus:ring-2 focus:ring-[#F26522]/12';
+  'h-10 rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#1E50A2] focus:ring-2 focus:ring-[#1E50A2]/12';
 
 const btnPrimary =
-  'bg-[#F26522] hover:bg-[#D4541E] text-white rounded-lg h-9 px-4 text-sm font-medium inline-flex items-center gap-1.5 transition-colors disabled:opacity-60 disabled:cursor-not-allowed';
+  'bg-[#1E50A2] hover:bg-[#163C7C] text-white rounded-lg h-9 px-4 text-sm font-medium inline-flex items-center gap-1.5 transition-colors disabled:opacity-60 disabled:cursor-not-allowed';
 const btnSecondary =
   'border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 rounded-lg h-9 px-4 text-sm font-medium inline-flex items-center gap-1.5 transition-colors disabled:opacity-60';
 
@@ -163,7 +163,7 @@ function PageHeader({
   return (
     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
       <div className="min-w-0">
-        <div className="h-0.5 w-8 bg-[#F26522] mb-3" />
+        <div className="h-0.5 w-8 bg-[#1E50A2] mb-3" />
         <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{title}</h1>
         {subtitle && <p className="text-sm text-gray-500 mt-1">{subtitle}</p>}
       </div>
@@ -192,12 +192,12 @@ function StatCard({
       disabled={!onClick}
       className={cn(
         'w-full text-left rounded-2xl border border-gray-200 bg-white p-3 sm:p-4 transition-all group min-h-[88px] sm:min-h-[104px] flex flex-col justify-between',
-        onClick ? 'hover:border-[#F26522] hover:shadow-md hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer' : 'cursor-default hover:border-gray-300 hover:shadow-sm',
+        onClick ? 'hover:border-[#1E50A2] hover:shadow-md hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer' : 'cursor-default hover:border-gray-300 hover:shadow-sm',
       )}
     >
       <div className="flex items-start justify-between">
-        <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-[#FFF4ED] grid place-items-center shrink-0 group-hover:bg-[#F26522] transition-colors">
-          <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#F26522] group-hover:text-white transition-colors" />
+        <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-[#FFF4ED] grid place-items-center shrink-0 group-hover:bg-[#1E50A2] transition-colors">
+          <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#1E50A2] group-hover:text-white transition-colors" />
         </div>
       </div>
       <div className="min-w-0 mt-1.5">
@@ -326,7 +326,7 @@ function Field({
     <div>
       <Label className="text-xs font-semibold text-gray-700 mb-1.5 block">
         {label}
-        {required && <span className="text-[#F26522] ml-0.5">*</span>}
+        {required && <span className="text-[#1E50A2] ml-0.5">*</span>}
       </Label>
       {children}
       {hint && <p className="text-[11px] text-gray-400 mt-1">{hint}</p>}
@@ -583,10 +583,10 @@ function SuperAdminDashboard({
     <div className="space-y-6">
       <PageHeader
         title={`Welcome back, ${firstName}`}
-        subtitle="Product Owner — college-wide oversight of Concordia College."
+        subtitle="Product Owner — college-wide oversight of Riphah International College."
         action={
           <span className="inline-flex items-center gap-1.5 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-600">
-            <Crown className="h-3.5 w-3.5 text-[#F26522]" />
+            <Crown className="h-3.5 w-3.5 text-[#1E50A2]" />
             Product Owner
           </span>
         }
@@ -637,7 +637,7 @@ function SuperAdminDashboard({
             icon={Building2}
             label="Branches"
             value={overview?.branches ?? branches.length}
-            sub="Across Concordia College"
+            sub="Across Riphah International College"
             onClick={() => setActiveModule('super-branches')}
           />
           <StatCard
@@ -654,7 +654,7 @@ function SuperAdminDashboard({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <ChartCard
           title="Students per Program"
-          subtitle="Enrollment across the 6 Concordia departments"
+          subtitle="Enrollment across the 6 Riphah departments"
           className="lg:col-span-2"
         >
           {loading ? (
@@ -701,7 +701,7 @@ function SuperAdminDashboard({
             action={
               <button
                 onClick={() => setActiveModule('super-announcements')}
-                className="text-[11px] font-medium text-[#F26522] hover:underline inline-flex items-center gap-1"
+                className="text-[11px] font-medium text-[#1E50A2] hover:underline inline-flex items-center gap-1"
               >
                 View all <ChevronRight className="h-3 w-3" />
               </button>
@@ -738,7 +738,7 @@ function SuperAdminDashboard({
                         </span>
                       )}
                       {a.targetScope === 'all' && !a.targetRole && (
-                        <span className="text-[10px] uppercase tracking-wider text-[#F26522] border border-[#F26522]/20 bg-[#F26522]/5 rounded px-1.5 py-0.5">
+                        <span className="text-[10px] uppercase tracking-wider text-[#1E50A2] border border-[#1E50A2]/20 bg-[#1E50A2]/5 rounded px-1.5 py-0.5">
                           College-wide
                         </span>
                       )}
@@ -865,7 +865,7 @@ function SuperAdminDashboard({
               onClick={() => setActiveModule(a.target)}
               className="group text-left border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-5 hover:shadow-md hover:border-amber-300 hover:-translate-y-0.5 transition-all flex items-start gap-3"
             >
-              <div className="h-9 w-9 shrink-0 rounded-lg bg-amber-100 grid place-items-center group-hover:bg-[#F26522] transition-colors">
+              <div className="h-9 w-9 shrink-0 rounded-lg bg-amber-100 grid place-items-center group-hover:bg-[#1E50A2] transition-colors">
                 <a.icon className="h-4 w-4 text-amber-700 group-hover:text-white transition-colors" />
               </div>
               <div className="min-w-0 flex-1">
@@ -926,12 +926,12 @@ function SuperAdminDashboard({
               {activities.map((a) => (
                 <li key={a.id} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
                   <div className={`h-8 w-8 rounded-lg grid place-items-center shrink-0 ${a.type === 'signup' ? 'bg-emerald-50' : 'bg-[#FFF4ED]'}`}>
-                    <a.icon className={`h-4 w-4 ${a.type === 'signup' ? 'text-emerald-600' : 'text-[#F26522]'}`} />
+                    <a.icon className={`h-4 w-4 ${a.type === 'signup' ? 'text-emerald-600' : 'text-[#1E50A2]'}`} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium text-gray-900 truncate">{a.title}</span>
-                      <span className={`text-[10px] font-medium uppercase tracking-wider rounded px-1.5 py-0.5 ${a.type === 'signup' ? 'bg-emerald-50 text-emerald-700' : 'bg-[#FFF4ED] text-[#F26522]'}`}>
+                      <span className={`text-[10px] font-medium uppercase tracking-wider rounded px-1.5 py-0.5 ${a.type === 'signup' ? 'bg-emerald-50 text-emerald-700' : 'bg-[#FFF4ED] text-[#1E50A2]'}`}>
                         {a.type === 'signup' ? 'Signup' : 'Announcement'}
                       </span>
                     </div>
@@ -953,11 +953,11 @@ function SuperAdminDashboard({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <div className="h-10 w-10 shrink-0 rounded-xl bg-[#FFF4ED] grid place-items-center">
-              <Database className="h-5 w-5 text-[#F26522]" />
+              <Database className="h-5 w-5 text-[#1E50A2]" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F26522]">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#1E50A2]">
                   Database
                 </div>
                 {dbHealth && (
@@ -994,7 +994,7 @@ function SuperAdminDashboard({
           <button
             onClick={downloadBackup}
             disabled={backingUp}
-            className="shrink-0 rounded-lg h-10 px-4 text-sm font-medium inline-flex items-center gap-1.5 transition-colors text-white bg-[#F26522] hover:bg-[#D4541E] disabled:opacity-60 disabled:cursor-not-allowed"
+            className="shrink-0 rounded-lg h-10 px-4 text-sm font-medium inline-flex items-center gap-1.5 transition-colors text-white bg-[#1E50A2] hover:bg-[#163C7C] disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {backingUp ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
             {backingUp ? 'Backing up...' : 'Download Backup'}
@@ -1295,7 +1295,7 @@ function SuperBranches() {
   };
 
   const instName = (id?: string) =>
-    institutes.find((i) => i.id === id)?.name || 'Concordia College';
+    institutes.find((i) => i.id === id)?.name || 'Riphah International College';
 
   return (
     <div className="space-y-6">
@@ -1313,7 +1313,7 @@ function SuperBranches() {
           <EmptyState
             icon={Building2}
             title="No branches found"
-            desc="The Concordia College branch will appear here once initialized."
+            desc="The Riphah International College branch will appear here once initialized."
           />
         </div>
       ) : (
@@ -1339,7 +1339,7 @@ function SuperBranches() {
                         {b.name}
                       </div>
                       <div className="text-xs text-gray-500 mt-0.5">
-                        {instName(b.instituteId)} · {b.city || 'Main Campus'}
+                        {instName(b.instituteId)} · {b.city || 'Harbanspura Campus'}
                       </div>
                     </div>
                   </div>
@@ -1531,7 +1531,7 @@ function EditUserSheet({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className={inputCls}
-              placeholder="name@concordia.edu.pk"
+              placeholder="name@riphah.edu.pk"
               type="email"
             />
           </Field>
@@ -2309,7 +2309,7 @@ function SuperAnnouncements({ user }: { user: any }) {
                             {ROLE_LABELS[a.targetRole] || a.targetRole}
                           </span>
                         ) : (
-                          <span className="text-[10px] uppercase tracking-wider text-[#F26522] border border-[#F26522]/20 bg-[#F26522]/5 rounded px-1.5 py-0.5">
+                          <span className="text-[10px] uppercase tracking-wider text-[#1E50A2] border border-[#1E50A2]/20 bg-[#1E50A2]/5 rounded px-1.5 py-0.5">
                             College-wide
                           </span>
                         )}
@@ -3085,7 +3085,7 @@ function SuperInstitutes() {
           <div className="rounded-2xl border border-gray-200 bg-white p-4">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-xl bg-[#FFF4ED] grid place-items-center">
-                <Layers className="h-5 w-5 text-[#F26522]" />
+                <Layers className="h-5 w-5 text-[#1E50A2]" />
               </div>
               <div>
                 <div className="text-2xl font-bold text-gray-900 tabular-nums">{institutes.length}</div>
@@ -3128,7 +3128,7 @@ function SuperInstitutes() {
               className={cn(
                 'px-3 py-1.5 rounded-md text-xs font-medium capitalize transition-colors',
                 filter === f
-                  ? 'bg-[#F26522] text-white'
+                  ? 'bg-[#1E50A2] text-white'
                   : 'text-gray-600 hover:bg-gray-50',
               )}
             >
@@ -3189,7 +3189,7 @@ function SuperInstitutes() {
                       {isBlocked ? (
                         <ShieldOff className="h-5 w-5 text-rose-600" />
                       ) : (
-                        <Building2 className="h-5 w-5 text-[#F26522]" />
+                        <Building2 className="h-5 w-5 text-[#1E50A2]" />
                       )}
                     </div>
                     <div className="min-w-0">
@@ -3447,8 +3447,8 @@ function SuperInstitutes() {
 function ComingSoon({ title }: { title: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-20 text-center">
-      <div className="h-12 w-12 rounded-xl bg-[#FFF0E8] grid place-items-center mb-4">
-        <Inbox className="h-6 w-6 text-[#F26522]" />
+      <div className="h-12 w-12 rounded-xl bg-[#EAF1FB] grid place-items-center mb-4">
+        <Inbox className="h-6 w-6 text-[#1E50A2]" />
       </div>
       <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
       <p className="text-sm text-gray-500 mt-1 max-w-sm">

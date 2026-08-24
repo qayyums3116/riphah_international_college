@@ -1,7 +1,7 @@
 'use client';
 
 // ============================================================================
-// Concordia College — Shared PDF Document Builder
+// Riphah International College — Shared PDF Document Builder
 //
 // A single, reusable jsPDF toolkit that produces branded, aesthetic,
 // "educational-platform-grade" PDFs for every portal:
@@ -11,7 +11,7 @@
 //   - Result / report cards
 //
 // Design language:
-//   - Top accent bar in Concordia orange (#F26522)
+//   - Top accent bar in Riphah blue (#1E50A2)
 //   - Embedded logo (fetched once + cached) on every document
 //   - Institute name + branch + document title in a header band
 //   - Two-column info grid with uppercase micro-labels
@@ -25,10 +25,10 @@
 
 import { jsPDF } from 'jspdf';
 
-// Concordia brand palette
+// Riphah brand palette
 const BRAND = {
-  orange: [242, 101, 34] as [number, number, number], // #F26522
-  orangeDark: [212, 84, 30] as [number, number, number],
+  orange: [30, 80, 162] as [number, number, number], // #1E50A2
+  orangeDark: [22, 60, 124] as [number, number, number],
   ink: [17, 24, 39] as [number, number, number], // gray-900
   inkSoft: [55, 65, 81] as [number, number, number], // gray-700
   muted: [107, 114, 128] as [number, number, number], // gray-500
@@ -60,7 +60,7 @@ async function loadLogo(): Promise<typeof logoCache> {
   if (logoPromise) return logoPromise;
   logoPromise = (async () => {
     try {
-      const res = await fetch('/concordia-logo.png');
+      const res = await fetch('/riphah-logo.png');
       if (!res.ok) throw new Error('logo fetch failed');
       const blob = await res.blob();
       const dataUrl: string = await new Promise((resolve, reject) => {
@@ -187,12 +187,12 @@ async function drawHeader(ctx: LayoutCtx, meta: PdfMeta): Promise<number> {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(15);
   setText(doc, BRAND.ink);
-  doc.text(meta.instituteName || 'Concordia College', textX, y + 14);
+  doc.text(meta.instituteName || 'Riphah International College', textX, y + 14);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   setText(doc, BRAND.muted);
-  doc.text(meta.branchName || 'Main Campus', textX, y + 28);
+  doc.text(meta.branchName || 'Harbanspura Campus', textX, y + 28);
 
   if (meta.docSubtitle) {
     doc.setFontSize(8);
@@ -460,13 +460,13 @@ function drawFooter(ctx: LayoutCtx): number {
   doc.setFontSize(7.5);
   setText(doc, BRAND.faint);
   doc.text(
-    'This is a computer-generated document from the Concordia College portal and does not require a physical signature.',
+    'This is a computer-generated document from the Riphah International College portal and does not require a physical signature.',
     M,
     y + 14,
   );
   doc.setFont('helvetica', 'bold');
   setText(doc, BRAND.muted);
-  doc.text('Concordia College · Knowledge with Character', W - M, y + 14, {
+  doc.text('Riphah International College · Knowledge with Character', W - M, y + 14, {
     align: 'right',
   });
   return y;
@@ -795,7 +795,7 @@ export interface ReportCardData extends PdfMeta {
   remarks?: string;
 }
 
-/** Convert a percentage to a letter grade (Concordia grading scale). */
+/** Convert a percentage to a letter grade (Riphah grading scale). */
 export function gradeFromPct(pct: number | null | undefined): string {
   if (pct == null || isNaN(pct)) return '—';
   if (pct >= 90) return 'A+';
@@ -896,7 +896,7 @@ export interface StudentCredentialsData {
 
 export function buildStudentCredentialsSlip(d: StudentCredentialsData): jsPDF {
   const doc = new jsPDF();
-  doc.setFontSize(20); doc.setTextColor('#F26522'); doc.text('Concordia College', 20, 24);
+  doc.setFontSize(20); doc.setTextColor('#1E50A2'); doc.text('Riphah International College', 20, 24);
   doc.setTextColor('#111827'); doc.setFontSize(13); doc.text('Student Record & Portal Login', 20, 35);
   doc.setDrawColor('#e5e7eb'); doc.line(20, 40, 190, 40);
   doc.setFontSize(11);
@@ -919,7 +919,7 @@ export function buildStudentCredentialsSlip(d: StudentCredentialsData): jsPDF {
   doc.text(`Username / Roll No:   ${d.rollNo ?? '—'}`, 20, y); y += 11;
   doc.text(`Password:   ${d.password ?? '—'}`, 20, y); y += 12;
   doc.setFontSize(9); doc.setTextColor('#6b7280');
-  doc.text('Sign in at the Concordia portal (web or mobile app) with the above. Keep these safe —', 20, y); y += 6;
+  doc.text('Sign in at the Riphah portal (web or mobile app) with the above. Keep these safe —', 20, y); y += 6;
   doc.text('the password is managed by the college; for a reset, contact the Accountant office.', 20, y);
   return doc;
 }

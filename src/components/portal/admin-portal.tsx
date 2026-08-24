@@ -1,7 +1,7 @@
 'use client';
 
 // ============================================================================
-// Concordia College — Admin Portal (spec §1.1)
+// Riphah International College — Admin Portal (spec §1.1)
 //
 // SIDEBAR (clean & neat, per user spec):
 //   Main              → Admin Dashboard (flat single page)
@@ -75,7 +75,7 @@ function PageHeader({
   return (
     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
       <div className="min-w-0">
-        <div className="h-0.5 w-8 bg-[#F26522] mb-3" />
+        <div className="h-0.5 w-8 bg-[#1E50A2] mb-3" />
         <h1 className="text-2xl font-bold text-foreground tracking-tight">{title}</h1>
         {subtitle && <p className="text-sm text-muted-foreground mt-1">{subtitle}</p>}
       </div>
@@ -307,7 +307,7 @@ function AdminDashboard({ user, setActiveModule }: { user: any; setActiveModule:
         title={`Welcome back, ${firstName}`}
         subtitle="Monitor everything happening across the whole institute and all portals."
         action={
-          <Button onClick={() => setPromoteOpen(true)} className="bg-[#F26522] hover:bg-[#D4541E] text-white">
+          <Button onClick={() => setPromoteOpen(true)} className="bg-[#1E50A2] hover:bg-[#163C7C] text-white">
             <GraduationCap className="h-4 w-4 mr-1.5" /> Promote Students
           </Button>
         }
@@ -363,7 +363,7 @@ function AdminDashboard({ user, setActiveModule }: { user: any; setActiveModule:
         {/* Chart 1: Students per Program (bar, 2/3) */}
         <ChartCard
           title="Students per Program"
-          subtitle="Enrollment across the 6 Concordia departments"
+          subtitle="Enrollment across the 6 Riphah departments"
           className="lg:col-span-2"
         >
           {loading ? (
@@ -532,7 +532,7 @@ function AdminDashboard({ user, setActiveModule }: { user: any; setActiveModule:
             <button
               type="button"
               onClick={() => setActiveModule('admissions:admissions-students')}
-              className="text-[11px] font-semibold text-[#F26522] hover:text-[#D4541E] inline-flex items-center gap-1"
+              className="text-[11px] font-semibold text-[#1E50A2] hover:text-[#163C7C] inline-flex items-center gap-1"
             >
               View Student Records →
             </button>
@@ -565,28 +565,28 @@ function AdminDashboard({ user, setActiveModule }: { user: any; setActiveModule:
             <button
               type="button"
               onClick={() => setActiveModule('admissions:admissions-students')}
-              className="text-left rounded-lg border border-[#F26522]/30 bg-[#FFF4ED] p-4 hover:border-[#F26522] hover:bg-[#FFE5D8] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer"
+              className="text-left rounded-lg border border-[#1E50A2]/30 bg-[#FFF4ED] p-4 hover:border-[#1E50A2] hover:bg-[#FFE5D8] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer"
             >
-              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#D4541E]">
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#163C7C]">
                 <Clock className="h-3.5 w-3.5" /> Pending Lock
               </div>
-              <div className="text-xl font-bold text-[#D4541E] mt-1.5 tabular-nums">
+              <div className="text-xl font-bold text-[#163C7C] mt-1.5 tabular-nums">
                 {pendingBaseFee.length}
               </div>
-              <div className="text-[11px] text-[#D4541E]/70 mt-0.5">
+              <div className="text-[11px] text-[#163C7C]/70 mt-0.5">
                 {pendingBaseFee.length === 0 ? 'All finalized ✓' : 'Click to review →'}
               </div>
             </button>
             <button
               type="button"
               onClick={() => setActiveModule('admissions:admissions-new')}
-              className="text-left rounded-lg border border-[#F26522]/30 bg-[#FFF0E8] p-4 hover:border-[#F26522] hover:bg-[#FFE5D8] transition-colors cursor-pointer"
+              className="text-left rounded-lg border border-[#1E50A2]/30 bg-[#EAF1FB] p-4 hover:border-[#1E50A2] hover:bg-[#FFE5D8] transition-colors cursor-pointer"
             >
-              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#D4541E]">
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#163C7C]">
                 <UserPlus className="h-3.5 w-3.5" /> New Enrollment
               </div>
-              <div className="text-xl font-bold text-[#D4541E] mt-1.5">Open</div>
-              <div className="text-[11px] text-[#D4541E]/70 mt-0.5">Click to enroll →</div>
+              <div className="text-xl font-bold text-[#163C7C] mt-1.5">Open</div>
+              <div className="text-[11px] text-[#163C7C]/70 mt-0.5">Click to enroll →</div>
             </button>
           </div>
         )}
@@ -664,7 +664,7 @@ function AdminDashboard({ user, setActiveModule }: { user: any; setActiveModule:
                           <Lock className="h-3 w-3" /> Locked
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-md border border-[#F26522]/30 bg-[#FFF4ED] px-2 py-0.5 text-[11px] font-medium text-[#D4541E]">
+                        <span className="inline-flex items-center gap-1 rounded-md border border-[#1E50A2]/30 bg-[#FFF4ED] px-2 py-0.5 text-[11px] font-medium text-[#163C7C]">
                           <Clock className="h-3 w-3" /> Pending
                         </span>
                       )}
@@ -685,8 +685,8 @@ function AdminDashboard({ user, setActiveModule }: { user: any; setActiveModule:
 function ComingSoon({ title }: { title: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-20 text-center">
-      <div className="h-12 w-12 rounded-xl bg-[#FFF0E8] grid place-items-center mb-4">
-        <Inbox className="h-6 w-6 text-[#F26522]" />
+      <div className="h-12 w-12 rounded-xl bg-[#EAF1FB] grid place-items-center mb-4">
+        <Inbox className="h-6 w-6 text-[#1E50A2]" />
       </div>
       <h2 className="text-lg font-semibold text-foreground">{title}</h2>
       <p className="text-sm text-muted-foreground mt-1 max-w-sm">

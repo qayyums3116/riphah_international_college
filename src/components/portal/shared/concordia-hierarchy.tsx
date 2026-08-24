@@ -1,7 +1,7 @@
 'use client';
 
 // ─────────────────────────────────────────────────────────────
-// Concordia College — Department Hierarchy shared components
+// Riphah International College — Department Hierarchy shared components
 //
 // The 6-department navigation pattern used across Admissions,
 // Academic, and Accountant portals:
@@ -22,7 +22,7 @@ import type { LucideIcon } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '@/lib/api';
 
-// The canonical 6-department catalog for Concordia College.
+// The canonical 6-department catalog for Riphah International College.
 // NOTE: these are the STORED (canonical) values used across the DB and API.
 // The human-friendly labels shown in the UI live in DEPT_LABELS below — use
 // deptLabel(canonical) whenever rendering a program to the user.

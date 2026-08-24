@@ -25,7 +25,7 @@ import { PoweredByFaq } from '@/components/powered-by-faq';
 // FaQ logo REMOVED (both web + mobile). Sidebar FaQ logo shrunk further
 // (180→140px expanded, 84→64px collapsed).
 
-// ==================== Concordia College — Sign In ====================
+// ==================== Riphah International College — Sign In ====================
 // Layout (v4.7.6 — refined premium glass):
 //   • Full-page campus photograph as the background — clearly visible
 //   • LEFT  — stunning premium frosted-glass crystal card: logo, username,
@@ -100,7 +100,7 @@ export function LoginPage() {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: 'url(/concordia-campus-hd.jpg)',
+          backgroundImage: 'url(/riphah-campus.jpg)',
           filter: 'brightness(0.94) contrast(1.06) saturate(1.10)',
         }}
       />
@@ -115,7 +115,7 @@ export function LoginPage() {
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(135deg, rgba(242, 101, 34, 0.06) 0%, transparent 40%, rgba(15, 118, 110, 0.05) 100%)',
+            'linear-gradient(135deg, rgba(30, 80, 162, 0.06) 0%, transparent 40%, rgba(15, 118, 110, 0.05) 100%)',
         }}
       />
       {/* Bottom vignette so the copyright + bottom-right FaQ card read clearly */}
@@ -147,7 +147,7 @@ export function LoginPage() {
                 className="absolute -inset-1.5 rounded-[28px] opacity-40 blur-md lg:opacity-70 lg:blur-lg"
                 style={{
                   background:
-                    'linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(242,101,34,0.15) 35%, rgba(255,255,255,0.25) 65%, rgba(15,118,110,0.18) 100%)',
+                    'linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(30,80,162,0.15) 35%, rgba(255,255,255,0.25) 65%, rgba(15,118,110,0.18) 100%)',
                 }}
               />
 
@@ -187,7 +187,7 @@ export function LoginPage() {
                   className="text-[13px] lg:text-sm text-white/80 mt-1.5 lg:mt-2 text-center tracking-wide"
                   style={{ textShadow: '0 1px 6px rgba(0, 0, 0, 0.3)' }}
                 >
-                  Use your Concordia account to continue
+                  Use your Riphah account to continue
                 </p>
 
                 {/* Subtle accent divider */}
@@ -213,7 +213,7 @@ export function LoginPage() {
                       onChange={e => setEmail(e.target.value)}
                       autoComplete="username"
                       placeholder="Enter Username"
-                      className="w-full h-12 pl-12 pr-4 rounded-xl border border-white/20 bg-white/10 text-white text-sm outline-none transition-all focus:border-[#F26522] focus:bg-white/15 focus:ring-2 focus:ring-[#F26522]/40 placeholder:text-white/55"
+                      className="w-full h-12 pl-12 pr-4 rounded-xl border border-white/20 bg-white/10 text-white text-sm outline-none transition-all focus:border-[#1E50A2] focus:bg-white/15 focus:ring-2 focus:ring-[#1E50A2]/40 placeholder:text-white/55"
                     />
                   </div>
 
@@ -227,7 +227,7 @@ export function LoginPage() {
                       onChange={e => setPassword(e.target.value)}
                       autoComplete="current-password"
                       placeholder="Enter Password"
-                      className="w-full h-12 pl-12 pr-12 rounded-xl border border-white/20 bg-white/10 text-white text-sm outline-none transition-all focus:border-[#F26522] focus:bg-white/15 focus:ring-2 focus:ring-[#F26522]/40 placeholder:text-white/55"
+                      className="w-full h-12 pl-12 pr-12 rounded-xl border border-white/20 bg-white/10 text-white text-sm outline-none transition-all focus:border-[#1E50A2] focus:bg-white/15 focus:ring-2 focus:ring-[#1E50A2]/40 placeholder:text-white/55"
                     />
                     <button
                       type="button"
@@ -248,9 +248,9 @@ export function LoginPage() {
                     className="w-full h-12 rounded-xl text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-60 disabled:cursor-not-allowed mt-2 relative overflow-hidden"
                     style={{
                       background:
-                        'linear-gradient(135deg, #F26522 0%, #D4541E 100%)',
+                        'linear-gradient(135deg, #1E50A2 0%, #163C7C 100%)',
                       boxShadow:
-                        '0 10px 28px rgba(242, 101, 34, 0.45), 0 2px 8px rgba(242, 101, 34, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25)',
+                        '0 10px 28px rgba(30, 80, 162, 0.45), 0 2px 8px rgba(30, 80, 162, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25)',
                     }}
                   >
                     {isLoading ? (
@@ -273,7 +273,7 @@ export function LoginPage() {
               className="text-center text-[11px] text-white/80 mt-5 tracking-wide"
               style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.4)' }}
             >
-              © {new Date().getFullYear()} Concordia College · All rights reserved
+              © {new Date().getFullYear()} Riphah International College · All rights reserved
             </p>
             {/* Mobile-only powered-by — aesthetic white card (matches the
                 desktop bottom-right corner credit). Right side FaQ is

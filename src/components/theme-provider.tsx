@@ -1,7 +1,7 @@
 'use client';
 
 // ─────────────────────────────────────────────────────────────
-// Concordia College — Theme Provider
+// Riphah International College — Theme Provider
 //
 // Wraps next-themes to enable light/dark mode across the app.
 // The dark mode CSS variables are already defined in globals.css

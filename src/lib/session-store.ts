@@ -1,4 +1,4 @@
-// Concordia College — session storage adapter
+// Riphah International College — session storage adapter
 //
 // ═══════════════════════════════════════════════════════════════════════
 // WHY THIS EXISTS — multi-tab portal isolation (v4.6.3)

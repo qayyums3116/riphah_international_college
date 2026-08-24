@@ -788,7 +788,7 @@ export function SettingsPage({ user }: { user: any }) {
                 <strong>Not receiving notifications when the app is closed?</strong>
                 <br />
                 On Realme/Xiaomi/Oppo devices, you must enable <strong>Auto-start</strong> +
-                <strong> Battery Whitelist</strong> for Concordia College in your phone's Settings.
+                <strong> Battery Whitelist</strong> for Riphah International College in your phone's Settings.
                 The app prompts you to do this on first launch — if you dismissed it, reinstall
                 or update to see the prompt again.
               </div>
@@ -1049,7 +1049,7 @@ export function SettingsPage({ user }: { user: any }) {
               <Wifi className="h-3 w-3" /> Platform
             </div>
             <div className="font-medium text-sm mt-1">
-              {nativeInfo.isNative ? 'Android · Concordia College' : 'Concordia Web Portal'}
+              {nativeInfo.isNative ? 'Android · Riphah International College' : 'Riphah Web Portal'}
             </div>
             <div className="text-[10px] text-muted-foreground mt-0.5">
               {nativeInfo.isNative ? 'Native shell + WebView' : 'Next.js web app'}
@@ -1062,8 +1062,8 @@ export function SettingsPage({ user }: { user: any }) {
               <Heart className="h-4 w-4 text-primary" />
             </div>
             <div className="text-xs text-muted-foreground leading-relaxed">
-              <strong className="text-foreground">Concordia College Management Portal.</strong> Built for staff, students, and parents to manage academics, fees, attendance, and announcements in one place. For support, contact your institute administrator.
-              <div className="mt-2 text-[10px]">© {new Date().getFullYear()} Concordia College · All rights reserved.</div>
+              <strong className="text-foreground">Riphah International College Management Portal.</strong> Built for staff, students, and parents to manage academics, fees, attendance, and announcements in one place. For support, contact your institute administrator.
+              <div className="mt-2 text-[10px]">© {new Date().getFullYear()} Riphah International College · All rights reserved.</div>
             </div>
           </div>
         </div>

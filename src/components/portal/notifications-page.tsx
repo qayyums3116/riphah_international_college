@@ -1,7 +1,7 @@
 'use client';
 
 // ════════════════════════════════════════════════════════════════════════
-// Concordia College — Notifications Page (v4.3.0)
+// Riphah International College — Notifications Page (v4.3.0)
 //
 // A DEDICATED full-page view of ALL notifications for the logged-in user.
 // The bell dropdown in the navbar shows only the latest 5 — this page shows

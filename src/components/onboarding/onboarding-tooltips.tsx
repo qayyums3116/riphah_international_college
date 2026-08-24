@@ -89,7 +89,7 @@ export function OnboardingTips() {
       >
         <div className="relative overflow-hidden rounded-xl border border-orange-200/60 bg-white shadow-sm">
           {/* Subtle gradient accent bar on the left */}
-          <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#F26522] to-[#FF8A4C]" />
+          <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#1E50A2] to-[#FF8A4C]" />
 
           {/* Soft decorative gradient in the top-right */}
           <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-orange-50/80 blur-2xl" aria-hidden />
@@ -97,14 +97,14 @@ export function OnboardingTips() {
           <div className="relative flex items-center gap-3.5 py-3 pl-4 pr-3">
             {/* Icon with gradient background */}
             <div className="relative h-9 w-9 shrink-0">
-              <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-[#F26522] to-[#D4541E] shadow-sm" />
+              <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-[#1E50A2] to-[#163C7C] shadow-sm" />
               <TipIcon className="absolute inset-0 m-auto h-4 w-4 text-white" strokeWidth={2.2} />
             </div>
 
             {/* Text content */}
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#F26522]">
+                <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#1E50A2]">
                   {tip.label}
                 </span>
                 <span className="text-[10px] font-medium text-gray-300">·</span>
@@ -121,14 +121,14 @@ export function OnboardingTips() {
             <div className="flex items-center gap-1 shrink-0">
               <button
                 onClick={nextTip}
-                className="hidden sm:flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold text-gray-500 hover:text-[#F26522] hover:bg-orange-50 rounded-md transition-colors"
+                className="hidden sm:flex items-center gap-1 h-7 px-2.5 text-[11px] font-semibold text-gray-500 hover:text-[#1E50A2] hover:bg-orange-50 rounded-md transition-colors"
               >
                 Next
                 <ChevronRight className="h-3 w-3" />
               </button>
               <button
                 onClick={dismiss}
-                className="h-7 px-3 text-[11px] font-semibold text-white bg-[#F26522] hover:bg-[#D4541E] rounded-md transition-colors shadow-sm"
+                className="h-7 px-3 text-[11px] font-semibold text-white bg-[#1E50A2] hover:bg-[#163C7C] rounded-md transition-colors shadow-sm"
               >
                 Got it
               </button>
@@ -148,7 +148,7 @@ export function OnboardingTips() {
               <div
                 key={i}
                 className={`h-0.5 rounded-full transition-all duration-300 ${
-                  i === index ? 'w-6 bg-[#F26522]' : 'w-2 bg-gray-200'
+                  i === index ? 'w-6 bg-[#1E50A2]' : 'w-2 bg-gray-200'
                 }`}
               />
             ))}

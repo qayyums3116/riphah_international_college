@@ -1,13 +1,16 @@
 'use client';
 
-import Image from 'next/image';
-
 /**
- * Concordia College brand logo.
+ * Riphah International College brand logo.
  *
  * The logo image itself contains the college name in text, so we do NOT
  * render any additional text alongside it — just the logo, sized to fit
  * cleanly in navbars, sidebars, auth screens, and footers.
+ *
+ * The logo is served directly via a native <img> tag (NOT next/image, which
+ * re-encodes to webp/avif — that conversion rendered the RIC PNG blank in the
+ * browser). This matches how the FaQ credit logo is rendered and guarantees
+ * the browser receives the actual PNG.
  *
  * Usage:
  *   <BrandLogo size="sm" />   // sidebar / navbar
@@ -18,13 +21,14 @@ import Image from 'next/image';
 type LogoSize = 'xs' | 'sm' | 'sidebar' | 'md' | 'lg' | 'xl';
 type LogoVariant = 'default' | 'light' | 'mono';
 
+// The RIC wordmark is a wide horizontal logo (~2.13:1), so widths track height.
 const SIZES: Record<LogoSize, { h: number; w: number; className: string }> = {
-  xs:      { h: 22, w: 74,  className: 'h-[22px] w-[74px]' },   // tiny sidebar collapsed
-  sm:      { h: 30, w: 101, className: 'h-[30px] w-[101px]' },  // navbar
-  sidebar: { h: 38, w: 128, className: 'h-[38px] w-[128px]' },  // portal sidebar (larger, readable)
-  md:      { h: 36, w: 121, className: 'h-9 w-[121px]' },       // auth screens
-  lg:      { h: 48, w: 161, className: 'h-12 w-[161px]' },      // landing hero
-  xl:      { h: 64, w: 215, className: 'h-16 w-[215px]' },      // large hero
+  xs:      { h: 26, w: 55,  className: 'h-[26px] w-[55px]' },   // tiny sidebar collapsed
+  sm:      { h: 32, w: 68,  className: 'h-[32px] w-[68px]' },   // navbar
+  sidebar: { h: 40, w: 85,  className: 'h-[40px] w-[85px]' },   // portal sidebar
+  md:      { h: 52, w: 111, className: 'h-[52px] w-[111px]' },  // auth screens
+  lg:      { h: 74, w: 158, className: 'h-[74px] w-[158px]' },  // landing / login hero
+  xl:      { h: 96, w: 205, className: 'h-[96px] w-[205px]' },  // large hero
 };
 
 export function BrandLogo({
@@ -39,23 +43,25 @@ export function BrandLogo({
   priority?: boolean;
 }) {
   const dim = SIZES[size];
-  // For light variant on dark backgrounds, we use a CSS brightness filter
-  // to keep the logo visible. The source PNG has dark text, so on dark
-  // backgrounds we invert it.
+  // The RIC logo is a full-colour circular emblem on a white/transparent
+  // ground, so it reads cleanly on both light and dark backgrounds without a
+  // filter. The 'mono' variant flattens it to a single dark mark for places
+  // that need a monochrome treatment.
   const filterClass =
     variant === 'light'
-      ? 'brightness-0 invert opacity-95'
+      ? 'opacity-95'
       : variant === 'mono'
         ? 'brightness-0 opacity-80'
         : '';
 
   return (
-    <Image
-      src="/concordia-logo.png"
-      alt="Concordia College"
+    <img
+      src="/riphah-logo.png"
+      alt="Riphah International College"
       width={dim.w}
       height={dim.h}
-      priority={priority}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
       className={`${dim.className} ${filterClass} ${className} object-contain`}
     />
   );
@@ -68,11 +74,13 @@ export function BrandLogo({
  */
 export function BrandMark({ className = '', size = 32 }: { className?: string; size?: number }) {
   return (
-    <Image
-      src="/concordia-logo.png"
-      alt="Concordia College"
-      width={size * 3.35}
+    <img
+      src="/riphah-logo.png"
+      alt="Riphah International College"
+      width={Math.round(size * 2.13)}
       height={size}
+      loading="lazy"
+      decoding="async"
       className={`${className} object-contain`}
     />
   );

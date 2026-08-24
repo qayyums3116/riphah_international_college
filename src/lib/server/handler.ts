@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db, initDB } from './db';
 import { requireAuth, requireRole, createSession, buildUserProfile, nextId, registerFailedAttempt, genEasyPassword, ROLE_LABELS } from './auth';
 
-// Concordia API request handler — converts the previous Express service (~2200 lines, 81 endpoints)
+// Riphah API request handler — converts the previous Express service (~2200 lines, 81 endpoints)
 // into a single Next.js API dispatcher. Each Express `app.<method>('/api/<path>', ...)` block
 // is mapped to an `if (method === '...' && path === '...')` block here.
 //
@@ -84,10 +84,10 @@ export async function handleApiRequest(method: string, pathSegments: string[], r
           const r = registerFailedAttempt(rateKey);
           return NextResponse.json({ error: r.error }, { status: r.status });
         }
-        // Permanently block legacy roles that have been replaced by Concordia
+        // Permanently block legacy roles that have been replaced by Riphah
         // office roles (admin / admissions / accountant / academic).
         if (u.role === 'institute-admin' || u.role === 'branch-manager') {
-          return NextResponse.json({ error: 'This account type has been retired. Please use your Concordia office credentials.' }, { status: 403 });
+          return NextResponse.json({ error: 'This account type has been retired. Please use your Riphah office credentials.' }, { status: 403 });
         }
         if (u.status !== 'Active') return NextResponse.json({ error: 'Account is ' + u.status }, { status: 403 });
 
@@ -656,10 +656,10 @@ export async function handleApiRequest(method: string, pathSegments: string[], r
       const { sendPushToAll, fcmEnabled } = await import('./fcm');
       const version = (body?.version as string) || '';
       const DOWNLOAD_URL = 'https://concordia-colleges.vercel.app/download';
-      const title = 'Update your Concordia app';
+      const title = 'Update your Riphah app';
       const body_text = version
-        ? `A new version (${version}) of the Concordia app is available. Tap to update now.`
-        : 'A new version of the Concordia app is available. Tap to update now.';
+        ? `A new version (${version}) of the Riphah app is available. Tap to update now.`
+        : 'A new version of the Riphah app is available. Tap to update now.';
       const result = await sendPushToAll('app-update', title, body_text, {
         route: 'app-update',
         url: DOWNLOAD_URL,
@@ -1048,7 +1048,7 @@ export async function handleApiRequest(method: string, pathSegments: string[], r
           }
           // Email derived from roll number — ensures login by roll number
           // always works (login query matches email OR rollNo).
-          const email = `${String(rollNo).toLowerCase()}@concordia.edu.pk`;
+          const email = `${String(rollNo).toLowerCase()}@riphah.edu.pk`;
           // Easy name-based password (e.g. "Azan@4821"). mustChangePassword=0 —
           // students can't change it; the office owns and re-shares it.
           const password = genEasyPassword(name);
@@ -1433,7 +1433,7 @@ export async function handleApiRequest(method: string, pathSegments: string[], r
       }
 
       // 3) Build the email + password.
-      const email = `${String(rollNo).toLowerCase()}@concordia.edu.pk`;
+      const email = `${String(rollNo).toLowerCase()}@riphah.edu.pk`;
       const emailClash = await db.execute({
         sql: `SELECT id, name FROM users WHERE LOWER(email) = ? AND id != ?`,
         args: [email.toLowerCase(), target.id],
@@ -1564,7 +1564,7 @@ export async function handleApiRequest(method: string, pathSegments: string[], r
     // Iterates EVERY student in the caller's branch (or all branches for
     // super-admin) who is missing a rollNo OR an email OR has the placeholder
     // import password, and generates a real login for them — assigning a
-    // branch-sequential roll number, a `rollNo@concordia.edu.pk` email, and a
+    // branch-sequential roll number, a `rollNo@riphah.edu.pk` email, and a
     // random `concordia####` password. Skips students who already have a real
     // login (rollNo + email + non-placeholder password).
     //
@@ -1637,7 +1637,7 @@ export async function handleApiRequest(method: string, pathSegments: string[], r
           branchMaxRoll[brId] = (branchMaxRoll[brId] || 1000) + 1;
           rollNo = String(Math.max(1001, branchMaxRoll[brId]));
         }
-        const email = `${String(rollNo).toLowerCase()}@concordia.edu.pk`;
+        const email = `${String(rollNo).toLowerCase()}@riphah.edu.pk`;
         const password = genEasyPassword(s.name);
         try {
           await db.execute({
@@ -1753,18 +1753,18 @@ export async function handleApiRequest(method: string, pathSegments: string[], r
     // Returns: { classes: string[], sections: string[], subjects: string[], programs: string[] }
     // - classes: distinct class names from this branch (or all if super-admin)
     // - sections: distinct section letters used anywhere
-    // - subjects: curated Concordia subject list + any custom subjects from teachers
-    // - programs: curated Concordia program list (ICS, I.Com, F.Sc Pre-Medical, etc.)
+    // - subjects: curated Riphah subject list + any custom subjects from teachers
+    // - programs: curated Riphah program list (ICS, I.Com, F.Sc Pre-Medical, etc.)
     if (method === 'GET' && path === 'reference') {
       const user = await requireAuth(req);
       const { branchId } = query;
       const brId = branchId || user.branchId;
 
-      // Default sections (the canonical Concordia set) — augmented with any
+      // Default sections (the canonical Riphah set) — augmented with any
       // custom sections actually in use so existing data is always visible.
       const defaultSections = ['A', 'B', 'C', 'D'];
 
-      // Default subjects — the canonical Concordia subject list. Augmented
+      // Default subjects — the canonical Riphah subject list. Augmented
       // with any custom subjects teachers have been assigned.
       const defaultSubjects = [
         'Mathematics', 'Physics', 'Chemistry', 'Biology', 'English',
@@ -1774,7 +1774,7 @@ export async function handleApiRequest(method: string, pathSegments: string[], r
         'Fine Arts', 'Physical Education',
       ];
 
-      // Default programs — Concordia's 6-department HSSC catalog.
+      // Default programs — Riphah's 6-department HSSC catalog.
       // (Updated per user spec: FSC Pre Med, FSC Pre Eng, ICS Phy, ICS Stats, FA IT, I.Com.
       //  'FA' was retired and replaced by 'I.Com'.) These are canonical values;
       //  the UI renders them via deptLabel() (Fsc(Pre-Medical), I.Com, etc.).
@@ -2385,7 +2385,7 @@ export async function handleApiRequest(method: string, pathSegments: string[], r
       try {
         const { sendPushToRole, sendPushToAll, fcmEnabled } = await import('./fcm');
         if (fcmEnabled()) {
-          const senderName = user.name || 'Concordia';
+          const senderName = user.name || 'Riphah';
           const body_text = message.length > 100 ? message.slice(0, 100) + '…' : message;
           const data = { route: 'announcements', announcementId: id };
           if (targetRole) {

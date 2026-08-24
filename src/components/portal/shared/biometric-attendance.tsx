@@ -1,10 +1,10 @@
 'use client';
 
 // ============================================================================
-// Concordia College — Biometric Attendance (ZKTeco gate terminal)
+// Riphah International College — Biometric Attendance (ZKTeco gate terminal)
 //
 // One component, four role modes (design language matches the other portals:
-// flat, grayscale + single #F26522 orange accent, white cards on 1px borders,
+// flat, grayscale + single #1E50A2 orange accent, white cards on 1px borders,
 // uppercase muted table headers). Everything is responsive — the Flutter app
 // is a WebView of this same site.
 //
@@ -51,7 +51,7 @@ import {
 
 type Props = { user: any; mode: 'admin' | 'accountant' | 'academic' | 'admission' | 'student' };
 
-const ORANGE = '#F26522';
+const ORANGE = '#1E50A2';
 const DEPARTMENTS = ['FSC Pre Med', 'FSC Pre Eng', 'ICS Phy', 'ICS Stats', 'FA IT', 'I.Com'];
 const SCROLLBAR_CLS =
   '[&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-gray-300';
@@ -576,7 +576,7 @@ function AssignPinDialog({ pin, onClose, onDone }: { pin: string | null; onClose
         <div className={cn('max-h-72 overflow-y-auto space-y-1 mt-2', SCROLLBAR_CLS)}>
           {filtered.map((s) => (
             <button key={s.id} disabled={busy} onClick={() => assign(s.id)}
-              className="w-full flex items-center justify-between gap-3 text-left px-3 py-2 rounded-lg border border-gray-200 hover:border-[#F26522] hover:bg-orange-50/40 transition">
+              className="w-full flex items-center justify-between gap-3 text-left px-3 py-2 rounded-lg border border-gray-200 hover:border-[#1E50A2] hover:bg-orange-50/40 transition">
               <div className="min-w-0">
                 <p className="font-medium text-sm truncate">{s.name}</p>
                 <p className="text-xs text-gray-400 truncate">{s.rollNo || '—'} · {s.class || '—'} {s.section || ''} {s.pin ? `· PIN ${s.pin}` : ''}</p>
@@ -1374,7 +1374,7 @@ function PinInstructionsDialog({ info, onClose }: { info: any | null; onClose: (
           <p className="text-sm text-gray-500 mb-1">{info?.name}</p>
           <button onClick={copy} className="inline-flex items-center gap-3 group">
             <span className="text-4xl font-bold font-mono tracking-widest text-[#1A1A1A]">{info?.pin}</span>
-            <Copy className="w-5 h-5 text-gray-400 group-hover:text-[#F26522]" />
+            <Copy className="w-5 h-5 text-gray-400 group-hover:text-[#1E50A2]" />
           </button>
           <p className="text-[11px] text-gray-400 mt-1">Tap to copy</p>
         </div>
@@ -1567,7 +1567,7 @@ function StudentCalendarView({ user, navKey }: { user: any; navKey: string }) {
                 const cls = st ? (STATUS_STYLES[st]?.cls || 'border-gray-200') : 'bg-white border-gray-100';
                 return (
                   <button key={date} onClick={() => { setAnchor(date); setView('day'); }}
-                    className={cn('aspect-square rounded-lg border flex flex-col items-center justify-center text-xs hover:ring-2 hover:ring-[#F26522]/40 transition', cls)}
+                    className={cn('aspect-square rounded-lg border flex flex-col items-center justify-center text-xs hover:ring-2 hover:ring-[#1E50A2]/40 transition', cls)}
                     title={e ? `${STATUS_STYLES[st]?.label}${e.check_in_at ? ' · in ' + clockPK(e.check_in_at) : ''}${e.check_out_at ? ' · out ' + clockPK(e.check_out_at) : ''}` : ''}>
                     <span className="font-semibold">{Number(date.slice(-2))}</span>
                     {e?.check_in_at && <span className="text-[9px] opacity-70 leading-tight">{clockPK(e.check_in_at)}</span>}

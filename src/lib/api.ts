@@ -1,4 +1,4 @@
-// Concordia API client — talks to the in-process Next.js API routes directly (no port).
+// Riphah API client — talks to the in-process Next.js API routes directly (no port).
 import { readSessionToken, clearSession } from '@/lib/session-store';
 
 function apiUrl(path: string) {

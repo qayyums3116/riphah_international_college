@@ -40,7 +40,7 @@ export const ROLE_LABELS: Record<string, string> = {
   'parent': 'Parent / Guardian',
 };
 
-// Concordia role equivalence — new office roles inherit backend permissions
+// Riphah role equivalence — new office roles inherit backend permissions
 // from the legacy roles they replace, so all existing requireRole() checks
 // in handler.ts keep working without modification.
 //   admin       ≡ institute-admin + branch-manager  (top-level college oversight)
@@ -106,7 +106,7 @@ export async function createSession(user: any) {
 }
 
 export function buildUserProfile(u: any) {
-  const campus = u.branchName || u.instituteName || u.instituteShort || 'Concordia College';
+  const campus = u.branchName || u.instituteName || u.instituteShort || 'Riphah International College';
   return {
     id: u.id, name: u.name, email: u.email, rollNo: u.rollNo, role: u.role,
     roleLabel: ROLE_LABELS[u.role] || u.role, title: u.title || '',
